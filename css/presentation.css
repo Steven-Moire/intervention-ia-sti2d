@@ -202,6 +202,17 @@ body.js .diapo.active {
   font-size: 0.7em;
 }
 
+/* Projecteur (paysage) : toute la grille tient à l'écran, de 1024×768 à 1920×1080. */
+@media (min-width: 48em) and (orientation: landscape) {
+  .qr-grille {
+    grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr));
+  }
+
+  .qr-grille .qr-bloc img {
+    max-width: min(11em, 30vh);
+  }
+}
+
 .qr-bloc img {
   display: block;
   width: 100%;
