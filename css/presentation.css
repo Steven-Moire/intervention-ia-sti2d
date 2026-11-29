@@ -296,6 +296,89 @@ body.js .etape-cachee {
   }
 }
 
+/* ---------- Glossaire et bulles d'explication (js/bulles.js) ---------- */
+
+.glossaire {
+  margin: 0;
+  display: grid;
+  gap: 0.45em 1.5em;
+  grid-template-columns: 1fr;
+  font-size: 0.75em;
+}
+
+.glossaire > div {
+  min-width: 0;
+}
+
+.glossaire dt {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.glossaire dd {
+  margin: 0;
+}
+
+@media (min-width: 48em) {
+  .glossaire {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Un terme se lit comme le texte autour ; sans JavaScript, rien ne le distingue. */
+.terme {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+body.js .terme {
+  cursor: help;
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  border-radius: 0.2em;
+}
+
+body.js .terme:hover,
+body.js .terme[aria-expanded="true"] {
+  background: var(--accent-fond);
+}
+
+.bulle {
+  position: fixed;
+  z-index: 15; /* au-dessus de la barre de navigation, sous l'aide */
+  width: max-content;
+  max-width: min(22em, calc(100vw - 1rem));
+  display: grid;
+  gap: 0.2em;
+  padding: 0.5em 0.7em;
+  font-size: max(1rem, 0.72em);
+  line-height: 1.35;
+  background: var(--fond);
+  color: var(--texte);
+  border: 2px solid var(--accent);
+  border-radius: var(--rayon);
+  box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.35);
+  overflow-y: auto; /* hauteur limitée par bulles.js à la place disponible */
+}
+
+.bulle[hidden] {
+  display: none;
+}
+
+.bulle strong {
+  color: var(--accent);
+}
+
 /* ---------- Notes de l'orateur (touche N) ---------- */
 
 .notes {
@@ -502,8 +585,14 @@ body:not(.js) .progression {
 
   .navigation,
   .progression,
-  .aide {
+  .aide,
+  .bulle {
     display: none !important;
+  }
+
+  body.js .terme {
+    text-decoration: none;
+    background: none;
   }
 
   body.js .diapo,

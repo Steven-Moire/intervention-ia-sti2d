@@ -12,6 +12,7 @@
   <script src="js/config.js"></script>
   <script src="js/liens.js"></script>
   <script src="js/presentation.js"></script>
+  <script src="js/bulles.js"></script>
 </head>
 <body>
 
@@ -120,8 +121,8 @@
       </g>
     </svg>
     <ul>
-      <li><strong>1950</strong> — Alan Turing propose le «&nbsp;jeu de l'imitation&nbsp;» : si on ne distingue plus la machine d'un humain en discutant avec elle par écrit, peut-on dire qu'elle pense ?</li>
-      <li><strong>1956</strong> — À Dartmouth (États-Unis), John McCarthy, Marvin Minsky, Claude Shannon et d'autres lancent un projet de recherche sur l'«&nbsp;intelligence artificielle&nbsp;».</li>
+      <li><strong>1950</strong> — Alan Turing propose le «&nbsp;<button type="button" class="terme" data-terme="jeu-imitation">jeu de l'imitation</button>&nbsp;» : si on ne distingue plus la machine d'un humain en discutant avec elle par écrit, peut-on dire qu'elle pense ?</li>
+      <li><strong>1956</strong> — À Dartmouth (États-Unis), John McCarthy, Marvin Minsky, Claude Shannon et d'autres lancent un projet de recherche sur l'«&nbsp;<button type="button" class="terme" data-terme="ia">intelligence artificielle</button>&nbsp;».</li>
     </ul>
   </div>
   <div class="notes" role="note">
@@ -155,7 +156,7 @@
       <div class="carte accent etape">
         <h3>«&nbsp;Artificielle&nbsp;»</h3>
         <p class="etape">= <strong>fabriquée par l'humain</strong>, pas «&nbsp;fausse&nbsp;».</p>
-        <p class="etape">Une IA ne «&nbsp;pense&nbsp;» pas comme nous : elle <strong>calcule</strong>. Elle peut être très forte sur une tâche précise et ne rien savoir faire d'autre.</p>
+        <p class="etape">Une IA ne «&nbsp;pense&nbsp;» pas comme nous : elle <strong>calcule</strong>. Elle peut être très forte sur <button type="button" class="terme" data-terme="ia-etroite">une tâche précise</button> et ne rien savoir faire d'autre.</p>
       </div>
     </div>
   </div>
@@ -191,7 +192,7 @@
         <li><strong>naturaliste</strong> : observer, classer le vivant.</li>
       </ul>
     </div>
-    <p class="carte accent etape">Et une IA ? Elle peut <strong>produire</strong> un résultat qui tombe dans une case (une musique, une image)… sans <strong>posséder</strong> aucune de ces intelligences : elle calcule à partir d'exemples. Le mot «&nbsp;intelligence&nbsp;» vient du projet de 1956 : <strong>simuler</strong> l'intelligence, pas la posséder.</p>
+    <p class="carte accent etape">Et une IA ? Elle peut <strong>produire</strong> un résultat qui tombe dans une case (une musique, une image)… sans <strong>posséder</strong> aucune de ces intelligences : elle calcule à partir d'<button type="button" class="terme" data-terme="exemple">exemples</button>. Le mot «&nbsp;intelligence&nbsp;» vient du projet de 1956 : <strong>simuler</strong> l'intelligence, pas la posséder.</p>
     <p class="discret etape">Une théorie connue mais discutée : beaucoup de chercheurs estiment qu'elle manque de preuves expérimentales. Elle rappelle surtout qu'on n'est pas «&nbsp;intelligent&nbsp;» d'une seule façon.</p>
   </div>
   <div class="notes" role="note">
@@ -215,7 +216,7 @@
       <div>
         <p>12 objets du quotidien. Pour chacun, décide : <strong>IA</strong> ou <strong>pas IA</strong> ?</p>
         <p>Le critère qu'on va utiliser :</p>
-        <p class="carte accent">Le comportement est-il <strong>codé à la main</strong> par un humain, ou <strong>appris à partir de données</strong> ?</p>
+        <p class="carte accent">Le comportement est-il <strong><button type="button" class="terme" data-terme="code-main">codé à la main</button></strong> par un humain, ou <strong><button type="button" class="terme" data-terme="appris">appris</button> à partir de <button type="button" class="terme" data-terme="donnee">données</button></strong> ?</p>
       </div>
       <div class="qr-bloc qr-seul">
         <img src="assets/qr/quiz.svg" alt="QR code de l'activité IA ou pas IA" width="220" height="220">
@@ -264,7 +265,7 @@
         <rect x="760" y="250" width="220" height="50" rx="8" fill="#dbe6ff" stroke="#1d4ed8" stroke-width="2"/><text x="870" y="283">Règles (modèle)</text>
       </g>
     </svg>
-    <p>En apprentissage automatique, <strong>personne n'écrit les règles</strong> : on donne des exemples, l'ordinateur en déduit un <strong>modèle</strong>.</p>
+    <p>En <button type="button" class="terme" data-terme="machine-learning">apprentissage automatique</button>, <strong>personne n'écrit les règles</strong> : on donne des exemples, l'ordinateur en déduit un <strong><button type="button" class="terme" data-terme="modele">modèle</button></strong>.</p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -336,9 +337,9 @@
       <div class="carte accent">
         <h3>AlexNet — reconnaissance d'images</h3>
         <ul>
-          <li>Réseau de neurones entraîné sur plus d'un million de photos étiquetées.</li>
+          <li><button type="button" class="terme" data-terme="reseau-neurones">Réseau de neurones</button> entraîné sur plus d'un million de photos <button type="button" class="terme" data-terme="etiquette">étiquetées</button>.</li>
           <li>Personne n'écrit «&nbsp;un chat a des oreilles pointues&nbsp;» : le réseau <strong>trouve seul</strong> les indices utiles.</li>
-          <li>Rendu possible par les cartes graphiques (GPU).</li>
+          <li>Rendu possible par les cartes graphiques (<button type="button" class="terme" data-terme="gpu">GPU</button>).</li>
         </ul>
         <p><span class="etiquette">Apprentissage</span></p>
       </div>
@@ -366,7 +367,7 @@
       <div class="carte"><h3>Aujourd'hui</h3><p>«&nbsp;C'est juste un programme.&nbsp;»</p></div>
       <div class="carte accent"><h3>Conséquence</h3><p>Le mot «&nbsp;IA&nbsp;» désigne souvent… ce qui est encore nouveau.</p></div>
     </div>
-    <p class="discret">Formule attribuée à l'informaticien Larry Tesler : «&nbsp;l'IA, c'est tout ce qui n'a pas encore été fait&nbsp;». Réflexe face à une publicité «&nbsp;avec IA&nbsp;» : qu'est-ce qui est appris, et à partir de quelles données&nbsp;?</p>
+    <p class="discret">Formule attribuée à l'informaticien Larry Tesler : «&nbsp;l'IA, c'est tout ce qui n'a pas encore été fait&nbsp;». Réflexe face à une publicité «&nbsp;avec IA&nbsp;» : qu'est-ce qui est appris, et à partir de quelles <button type="button" class="terme" data-terme="donnee">données</button>&nbsp;?</p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -404,7 +405,7 @@
         <text x="845" y="180">Alerte sur la</text><text x="845" y="210">tablette du</text><text x="845" y="240">technicien</text>
       </g>
     </svg>
-    <p>Le modèle d'IA remplace une partie du <strong>traitement</strong>, à la place de seuils écrits à la main.</p>
+    <p>Le <button type="button" class="terme" data-terme="modele">modèle</button> d'IA remplace une partie du <strong>traitement</strong>, à la place de seuils écrits à la main.</p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -479,7 +480,7 @@
     </svg>
     <ol>
       <li>On enregistre des semaines de vibrations d'une machine <strong>en bon état</strong>.</li>
-      <li>Le modèle apprend à quoi ressemble le «&nbsp;normal&nbsp;».</li>
+      <li>Le <button type="button" class="terme" data-terme="modele">modèle</button> apprend à quoi ressemble le «&nbsp;normal&nbsp;».</li>
       <li>Quand le signal s'en écarte, il prévient <strong>avant</strong> la panne : on change la pièce au bon moment.</li>
     </ol>
   </div>
@@ -504,7 +505,7 @@
       <div class="carte accent">
         <h3>Supervisé</h3>
         <p>On donne des exemples <strong>avec la bonne réponse</strong>.</p>
-        <p class="discret">Photos étiquetées «&nbsp;chat&nbsp;» / «&nbsp;chien&nbsp;», mails «&nbsp;spam&nbsp;» / «&nbsp;normal&nbsp;».</p>
+        <p class="discret">Photos <button type="button" class="terme" data-terme="etiquette">étiquetées</button> «&nbsp;chat&nbsp;» / «&nbsp;chien&nbsp;», mails «&nbsp;spam&nbsp;» / «&nbsp;normal&nbsp;».</p>
       </div>
       <div class="carte">
         <h3>Non supervisé</h3>
@@ -566,7 +567,7 @@
         <ol>
           <li>Ouvre le jeu sur ton téléphone (QR code).</li>
           <li>Un mot s'affiche : tu as <strong>20 secondes</strong> pour le dessiner.</li>
-          <li>Un <strong>réseau de neurones</strong> essaie de deviner pendant que tu dessines.</li>
+          <li>Un <strong><button type="button" class="terme" data-terme="reseau-neurones">réseau de neurones</button></strong> essaie de deviner pendant que tu dessines.</li>
         </ol>
         <p class="discret">Tes dessins peuvent rejoindre une base publique : ne dessine et n'écris rien de personnel.</p>
       </div>
@@ -576,7 +577,7 @@
         <p class="credit">Projet de Google Creative Lab et Data Arts Team</p>
       </div>
     </div>
-    <p class="carte">Comment a-t-il appris ? Avec les dessins de millions de joueurs avant toi : <strong>les joueurs sont les données</strong>.</p>
+    <p class="carte">Comment a-t-il appris ? Avec les dessins de millions de joueurs avant toi : <strong>les joueurs sont les <button type="button" class="terme" data-terme="donnee">données</button></strong>.</p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -599,7 +600,7 @@
     <div class="colonnes deux">
       <div class="carte">
         <h3>Entraînement et test</h3>
-        <p>On met de côté une partie des exemples. Le modèle apprend sur les autres, puis on le teste sur ceux qu'il <strong>n'a jamais vus</strong>. C'est la seule façon de savoir s'il a vraiment appris.</p>
+        <p>On met de côté une partie des exemples. Le <button type="button" class="terme" data-terme="modele">modèle</button> apprend sur les autres, puis on le teste sur ceux qu'il <strong>n'a jamais vus</strong>. C'est la seule façon de savoir s'il a vraiment appris.</p>
       </div>
       <div class="carte accent">
         <h3>Le surapprentissage</h3>
@@ -655,7 +656,7 @@
         <text x="950" y="215">sortie</text>
       </g>
     </svg>
-    <p>Chaque entrée est multipliée par un <strong>poids</strong>. On additionne, puis l'activation décide «&nbsp;combien&nbsp;» le neurone s'allume. <strong>Apprendre = ajuster les poids.</strong></p>
+    <p>Chaque entrée est multipliée par un <strong><button type="button" class="terme" data-terme="poids">poids</button></strong>. On additionne, puis l'<button type="button" class="terme" data-terme="activation">activation</button> décide «&nbsp;combien&nbsp;» le neurone s'allume. <strong>Apprendre = ajuster les poids.</strong></p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -698,11 +699,11 @@
         </g>
       </svg>
       <div>
-        <p>Pendant l'entraînement :</p>
+        <p>Pendant l'<button type="button" class="terme" data-terme="entrainement">entraînement</button> :</p>
         <ol>
-          <li>le réseau fait une prédiction ;</li>
+          <li>le réseau fait une <button type="button" class="terme" data-terme="prediction">prédiction</button> ;</li>
           <li>on mesure son <strong>erreur</strong> ;</li>
-          <li>on corrige un peu tous les poids pour réduire l'erreur ;</li>
+          <li>on corrige un peu tous les <button type="button" class="terme" data-terme="poids">poids</button> pour réduire l'erreur ;</li>
           <li>on recommence des milliers de fois.</li>
         </ol>
         <p><a data-lien="tensorflow-playground" href="#">Essayer TensorFlow Playground</a></p>
@@ -750,7 +751,7 @@
         <text x="870" y="190">décision</text>
       </g>
     </svg>
-    <p>Des petits <strong>filtres</strong> glissent sur l'image. Les premières couches voient des traits, les suivantes des formes de plus en plus complexes.</p>
+    <p>Des petits <strong>filtres</strong> glissent sur l'image. Les premières <button type="button" class="terme" data-terme="reseau-neurones">couches</button> voient des traits, les suivantes des formes de plus en plus complexes.</p>
     <ul>
       <li><a data-lien="cnn-explainer" href="#">CNN Explainer</a> <span class="credit">— Polo Club of Data Science, Georgia Tech</span></li>
       <li><a data-lien="visualisation-3d-mnist" href="#">Réseau en 3D sur des chiffres manuscrits (MNIST)</a> <span class="credit">— Adam W. Harley</span></li>
@@ -788,10 +789,10 @@
       <ul>
         <li>Entraîné sur d'<strong>énormes quantités de textes</strong> à deviner le morceau de mot suivant.</li>
         <li>Il écrit <strong>mot après mot</strong>, en choisissant parmi les suites les plus probables.</li>
-        <li>C'est un <strong>réseau de neurones géant</strong> : des milliards de poids, comme ceux du neurone.</li>
+        <li>C'est un <strong><button type="button" class="terme" data-terme="reseau-neurones">réseau de neurones</button> géant</strong> : des milliards de <button type="button" class="terme" data-terme="poids">poids</button>, comme ceux du neurone.</li>
       </ul>
     </div>
-    <p class="carte accent"><strong>Plausible</strong> ne veut pas dire <strong>vrai</strong> : il peut inventer une réponse avec assurance. À toi de vérifier.</p>
+    <p class="carte accent"><strong>Plausible</strong> ne veut pas dire <strong>vrai</strong> : il peut <button type="button" class="terme" data-terme="erreur-credible">inventer une réponse</button> avec assurance. À toi de vérifier.</p>
   </div>
   <div class="notes" role="note">
     <ul>
@@ -811,7 +812,7 @@
     <h2>Bien utiliser un assistant IA</h2>
     <ul>
       <li><strong>Vérifie</strong> : recoupe avec une source fiable (manuel, site officiel, ton professeur).</li>
-      <li><strong>Protège</strong> : ne lui confie pas de données personnelles, les tiennes ou celles des autres.</li>
+      <li><strong>Protège</strong> : ne lui confie pas de <button type="button" class="terme" data-terme="donnees-personnelles">données personnelles</button>, les tiennes ou celles des autres.</li>
       <li><strong>Sois honnête</strong> : dis quand tu l'as utilisé, et respecte les règles de ton lycée pour les devoirs.</li>
       <li><strong>Apprends</strong> : demande-lui d'expliquer ou de donner un exemple, pas de faire à ta place.</li>
     </ul>
@@ -838,7 +839,7 @@
         <h3>Ce que ça apporte</h3>
         <ul>
           <li>Contrôle qualité par caméra.</li>
-          <li>Maintenance prédictive : moins de pannes.</li>
+          <li><button type="button" class="terme" data-terme="maintenance-predictive">Maintenance prédictive</button> : moins de pannes.</li>
           <li>Optimisation de l'énergie d'un bâtiment.</li>
           <li>Aide à la conception, robots plus adaptables.</li>
         </ul>
@@ -846,7 +847,7 @@
       <div class="carte ko">
         <h3>Points de vigilance</h3>
         <ul>
-          <li>Il faut des données fiables… et beaucoup.</li>
+          <li>Il faut des <button type="button" class="terme" data-terme="donnee">données</button> fiables… et beaucoup.</li>
           <li>Un modèle peut se tromper : qui est responsable ?</li>
           <li>Sécurité informatique des systèmes connectés.</li>
           <li>Dépendance à quelques fournisseurs.</li>
@@ -872,14 +873,14 @@
       <ul>
         <li><strong>Biais</strong> : un modèle reproduit les défauts de ses données.</li>
         <li><strong>Vie privée</strong> : nos photos, messages et trajets sont des données.</li>
-        <li><strong>Faux contenus</strong> : images, voix et vidéos truquées («&nbsp;deepfakes&nbsp;»).</li>
+        <li><strong>Faux contenus</strong> : images, voix et vidéos truquées («&nbsp;<button type="button" class="terme" data-terme="deepfake">deepfakes</button>&nbsp;»).</li>
         <li><strong>Erreurs crédibles</strong> : un assistant peut inventer une réponse avec assurance.</li>
         <li><strong>Travail</strong> : des tâches changent, des métiers évoluent.</li>
       </ul>
       <div class="carte accent">
         <h3>Des règles existent</h3>
-        <p>Le <strong>RGPD</strong> protège les données personnelles en Europe.</p>
-        <p>Le <strong>règlement européen sur l'IA</strong> (adopté en 2024) classe les usages selon leur niveau de risque.</p>
+        <p>Le <strong><button type="button" class="terme" data-terme="rgpd">RGPD</button></strong> protège les données personnelles en Europe.</p>
+        <p>Le <strong><button type="button" class="terme" data-terme="reglement-ia">règlement européen sur l'IA</button></strong> (adopté en 2024) classe les usages selon leur niveau de risque.</p>
         <p class="discret">Réflexe : vérifier la source, recouper, relire.</p>
       </div>
     </div>
@@ -902,16 +903,16 @@
     <div class="colonnes trois">
       <div class="carte">
         <h3>Électricité</h3>
-        <p>Les centres de données consomment environ <strong>1,5 % de l'électricité mondiale</strong> (2024), et cette part augmente avec l'IA.</p>
+        <p>Les <button type="button" class="terme" data-terme="centre-donnees">centres de données</button> consomment environ <strong>1,5 % de l'électricité mondiale</strong> (2024), et cette part augmente avec l'IA.</p>
         <p class="credit">Source : Agence internationale de l'énergie, rapport «&nbsp;Energy and AI&nbsp;», 2025</p>
       </div>
       <div class="carte">
         <h3>Eau et matériel</h3>
-        <p>Refroidir les serveurs demande souvent de l'eau. Les puces (GPU) demandent des métaux et beaucoup d'énergie à fabriquer.</p>
+        <p>Refroidir les serveurs demande souvent de l'eau. Les puces (<button type="button" class="terme" data-terme="gpu">GPU</button>) demandent des métaux et beaucoup d'énergie à fabriquer.</p>
       </div>
       <div class="carte">
         <h3>Entraîner vs utiliser</h3>
-        <p>Entraîner un grand modèle coûte cher une fois ; l'utiliser des millions de fois par jour coûte aussi, en continu.</p>
+        <p><button type="button" class="terme" data-terme="entrainement">Entraîner</button> un grand modèle coûte cher une fois ; l'utiliser des millions de fois par jour coûte aussi, en continu.</p>
       </div>
     </div>
     <p class="carte ok"><strong>Sobriété :</strong> choisir le plus petit modèle qui fait le travail, ne pas utiliser une IA géante pour une tâche qu'une règle simple résout.</p>
@@ -936,8 +937,8 @@
       <div class="carte">
         <h3>Exemples de métiers</h3>
         <ul>
-          <li>Technicien·ne en maintenance prédictive, en instrumentation</li>
-          <li>Développeur·se, ingénieur·e systèmes embarqués / IA embarquée</li>
+          <li>Technicien·ne en <button type="button" class="terme" data-terme="maintenance-predictive">maintenance prédictive</button>, en instrumentation</li>
+          <li>Développeur·se, ingénieur·e systèmes embarqués / <button type="button" class="terme" data-terme="ia-embarquee">IA embarquée</button></li>
           <li>Data analyst, data scientist, ingénieur·e machine learning</li>
           <li>Roboticien·ne, automaticien·ne</li>
           <li>Spécialiste cybersécurité, juriste du numérique, designer d'interfaces</li>
@@ -973,8 +974,8 @@
     <h2>Trois questions, trois réponses</h2>
     <ol class="grand">
       <li><span class="etiquette">C'est quoi&nbsp;?</span> Surtout des programmes qui <strong>apprennent à partir d'exemples</strong> au lieu de suivre des règles écrites à la main.</li>
-      <li><span class="etiquette">Comment ça apprend&nbsp;?</span> En ajustant beaucoup de petits calculs sur beaucoup d'exemples : un modèle n'est <strong>jamais meilleur que ses données</strong>.</li>
-      <li><span class="etiquette">Qu'est-ce que ça change&nbsp;?</span> Des <strong>usages et des métiers nouveaux</strong>, mais aussi des biais, des erreurs crédibles et un coût énergétique : <strong>ça se discute</strong>.</li>
+      <li><span class="etiquette">Comment ça apprend&nbsp;?</span> En ajustant beaucoup de petits calculs sur beaucoup d'exemples : un <button type="button" class="terme" data-terme="modele">modèle</button> n'est <strong>jamais meilleur que ses données</strong>.</li>
+      <li><span class="etiquette">Qu'est-ce que ça change&nbsp;?</span> Des <strong>usages et des métiers nouveaux</strong>, mais aussi des <button type="button" class="terme" data-terme="biais">biais</button>, des <button type="button" class="terme" data-terme="erreur-credible">erreurs crédibles</button> et un coût énergétique : <strong>ça se discute</strong>.</li>
     </ol>
     <p>Des questions ?</p>
   </div>
@@ -1024,8 +1025,8 @@
     <div class="colonnes schema-texte">
       <ol>
         <li>Créer 2 ou 3 <strong>classes</strong> (ex. : main ouverte, poing, rien).</li>
-        <li>Montrer des <strong>exemples</strong> à la webcam (50 à 100 images par classe).</li>
-        <li><strong>Entraîner</strong> (quelques secondes).</li>
+        <li>Montrer des <strong><button type="button" class="terme" data-terme="exemple">exemples</button></strong> à la webcam (50 à 100 images par classe).</li>
+        <li><strong><button type="button" class="terme" data-terme="entrainement">Entraîner</button></strong> (quelques secondes).</li>
         <li><strong>Tester</strong>… puis essayer de le piéger !</li>
       </ol>
       <div class="qr-bloc qr-seul">
@@ -1046,6 +1047,109 @@
     </ul>
     <h4>Version tableau</h4>
     <p>Dessiner 3 boîtes : «&nbsp;Exemples (photos)&nbsp;» → «&nbsp;Entraînement&nbsp;» → «&nbsp;Modèle&nbsp;» → «&nbsp;Prédiction : poing 92 %&nbsp;». Puis l'expérience de pensée : «&nbsp;si toutes les photos de poing sont prises devant un mur rouge, que va apprendre le modèle ?&nbsp;»</p>
+  </div>
+</section>
+
+<!-- ===================================================== 11 ter. GLOSSAIRE ===================================================== -->
+<!-- Les définitions ne sont écrites qu'ici : js/bulles.js les lit pour les bulles des termes.
+     Un terme de clé « poids » (attribut data-terme) lit le dt d'id « def-poids » et le dd qui le suit. -->
+<section class="diapo" id="glossaire-1" data-section="11" aria-label="Glossaire 1 sur 4 : c'est quoi ?">
+  <div class="contenu">
+    <p class="surtitre">Glossaire 1/4 · C'est quoi ?</p>
+    <h2>Les mots de base</h2>
+    <dl class="glossaire">
+      <div><dt id="def-ia">Intelligence artificielle (IA)</dt><dd>Domaine qui cherche à faire faire à une machine des tâches qu'on associe à l'intelligence humaine : reconnaître, traduire, décider, jouer.</dd></div>
+      <div><dt id="def-jeu-imitation">Jeu de l'imitation (test de Turing)</dt><dd>Proposé par Alan Turing en 1950 : si, en discutant par écrit, on ne distingue plus la machine d'un humain, peut-on dire qu'elle pense ?</dd></div>
+      <div><dt id="def-code-main">Codé à la main</dt><dd>Un humain écrit lui-même toutes les règles du programme («&nbsp;si la température dépasse 30&nbsp;°C, alors…&nbsp;»).</dd></div>
+      <div><dt id="def-appris">Appris</dt><dd>Personne n'écrit le comportement : la machine le déduit d'exemples.</dd></div>
+      <div><dt id="def-donnee">Donnée</dt><dd>Information enregistrée qu'une machine peut traiter : une mesure, une photo, un texte, un clic.</dd></div>
+      <div><dt id="def-exemple">Exemple</dt><dd>Donnée montrée à la machine pendant l'apprentissage, parfois avec la bonne réponse.</dd></div>
+      <div><dt id="def-modele">Modèle</dt><dd>Ce que produit l'apprentissage : un programme qui, devant une donnée nouvelle, donne une réponse (une prédiction).</dd></div>
+      <div><dt id="def-ia-etroite">IA étroite (ou faible)</dt><dd>Très forte sur une seule tâche précise, incapable du reste. Une IA «&nbsp;générale&nbsp;», capable de tout comme un humain, reste un sujet de recherche et de débat.</dd></div>
+    </dl>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Glossaire : pas présenté en séance. Les élèves y reviennent seuls ; chaque mot souligné en pointillés dans la présentation ouvre sa définition (survol, toucher ou touche Tab).</li>
+      <li>En 1 h, la touche <kbd>Fin</kbd> mène directement aux ressources.</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Écrire 3 mots et leur définition d'une ligne : donnée (une information enregistrée), modèle (ce que produit l'apprentissage), codé à la main / appris (qui écrit les règles ?).</p>
+  </div>
+</section>
+
+<section class="diapo" id="glossaire-2" data-section="11" aria-label="Glossaire 2 sur 4 : comment ça apprend ?">
+  <div class="contenu">
+    <p class="surtitre">Glossaire 2/4 · Comment ça apprend ?</p>
+    <h2>Apprendre</h2>
+    <dl class="glossaire">
+      <div><dt id="def-machine-learning">Machine learning (apprentissage automatique)</dt><dd>Partie de l'IA où la machine apprend à partir d'exemples au lieu de suivre des règles écrites.</dd></div>
+      <div><dt id="def-deep-learning">Deep learning (apprentissage profond)</dt><dd>Machine learning avec des réseaux de neurones à beaucoup de couches.</dd></div>
+      <div><dt id="def-entrainement">Entraînement</dt><dd>Phase où le modèle ajuste ses réglages, exemple après exemple, pour faire de moins en moins d'erreurs.</dd></div>
+      <div><dt id="def-etiquette">Étiquette</dt><dd>La bonne réponse attachée à un exemple : «&nbsp;chat&nbsp;», «&nbsp;spam&nbsp;», «&nbsp;défaut&nbsp;».</dd></div>
+      <div><dt id="def-supervise">Apprentissage supervisé</dt><dd>Apprendre avec des exemples étiquetés.</dd></div>
+      <div><dt id="def-non-supervise">Apprentissage non supervisé</dt><dd>Apprendre sans réponse fournie : la machine regroupe ce qui se ressemble.</dd></div>
+      <div><dt id="def-renforcement">Apprentissage par renforcement</dt><dd>Apprendre par essais : une récompense quand c'est bien, une pénalité sinon.</dd></div>
+      <div><dt id="def-prediction">Prédiction</dt><dd>La réponse du modèle pour une donnée nouvelle. C'est une estimation : elle peut être fausse.</dd></div>
+      <div><dt id="def-surapprentissage">Surapprentissage</dt><dd>Le modèle a «&nbsp;appris par cœur&nbsp;» : il réussit sur ses exemples mais se trompe sur des cas nouveaux. On le repère avec des exemples de test, mis de côté.</dd></div>
+    </dl>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Glossaire : pas présenté en séance, consultation libre.</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Trois colonnes «&nbsp;supervisé&nbsp;» (avec étiquettes), «&nbsp;non supervisé&nbsp;» (regrouper), «&nbsp;renforcement&nbsp;» (récompense / pénalité), et en dessous : entraînement → modèle → prédiction.</p>
+  </div>
+</section>
+
+<section class="diapo" id="glossaire-3" data-section="11" aria-label="Glossaire 3 sur 4 : sous le capot">
+  <div class="contenu">
+    <p class="surtitre">Glossaire 3/4 · Sous le capot</p>
+    <h2>Neurones et réseaux</h2>
+    <dl class="glossaire">
+      <div><dt id="def-neurone">Neurone artificiel</dt><dd>Petit calcul : il multiplie chaque entrée par un poids, additionne, puis l'activation décide de sa sortie.</dd></div>
+      <div><dt id="def-poids">Poids</dt><dd>Nombre réglable qui donne plus ou moins d'importance à une entrée. Apprendre, c'est ajuster les poids.</dd></div>
+      <div><dt id="def-activation">Activation</dt><dd>Règle qui décide «&nbsp;combien&nbsp;» le neurone s'allume selon la somme reçue.</dd></div>
+      <div><dt id="def-reseau-neurones">Réseau de neurones</dt><dd>Des neurones rangés en couches : les sorties d'une couche sont les entrées de la suivante.</dd></div>
+      <div><dt id="def-cnn">Réseau convolutif (CNN)</dt><dd>Réseau spécialisé dans les images : de petits filtres glissent sur l'image pour repérer des traits, puis des formes.</dd></div>
+      <div><dt id="def-gpu">GPU (carte graphique)</dt><dd>Puce qui fait des milliers de calculs en même temps. Elle a rendu possible l'entraînement des grands réseaux.</dd></div>
+      <div><dt id="def-assistant">Assistant conversationnel</dt><dd>Programme qui répond en langage courant. Il repose sur un très grand réseau de neurones entraîné à deviner le morceau de mot suivant.</dd></div>
+      <div><dt id="def-ia-embarquee">IA embarquée</dt><dd>Petit modèle qui tourne directement sur un microcontrôleur, sans serveur ni réseau.</dd></div>
+    </dl>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Glossaire : pas présenté en séance, consultation libre.</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Refaire le petit schéma du neurone : entrées × poids → somme → activation → sortie. Écrire à côté : «&nbsp;apprendre = ajuster les poids&nbsp;».</p>
+  </div>
+</section>
+
+<section class="diapo" id="glossaire-4" data-section="11" aria-label="Glossaire 4 sur 4 : qu'est-ce que ça change ?">
+  <div class="contenu">
+    <p class="surtitre">Glossaire 4/4 · Qu'est-ce que ça change ?</p>
+    <h2>Enjeux</h2>
+    <dl class="glossaire">
+      <div><dt id="def-biais">Biais</dt><dd>Un modèle reproduit les déséquilibres ou les erreurs de ses données.</dd></div>
+      <div><dt id="def-erreur-credible">Erreur crédible («&nbsp;hallucination&nbsp;»)</dt><dd>Réponse fausse donnée avec assurance. Plausible ne veut pas dire vrai.</dd></div>
+      <div><dt id="def-deepfake">Deepfake (hypertrucage)</dt><dd>Image, voix ou vidéo truquée par IA pour faire croire à quelque chose de faux.</dd></div>
+      <div><dt id="def-donnees-personnelles">Données personnelles</dt><dd>Toute information liée à une personne : nom, photo, voix, position, messages.</dd></div>
+      <div><dt id="def-rgpd">RGPD</dt><dd>Règlement européen, appliqué depuis 2018, qui encadre l'usage des données personnelles.</dd></div>
+      <div><dt id="def-reglement-ia">Règlement européen sur l'IA</dt><dd>Loi adoptée en 2024 qui classe les usages de l'IA selon leur niveau de risque.</dd></div>
+      <div><dt id="def-centre-donnees">Centre de données</dt><dd>Bâtiment rempli de serveurs. Il consomme de l'électricité, et souvent de l'eau pour se refroidir.</dd></div>
+      <div><dt id="def-maintenance-predictive">Maintenance prédictive</dt><dd>Surveiller une machine (vibrations, température) pour prévoir une panne et intervenir avant.</dd></div>
+      <div><dt id="def-sobriete">Sobriété</dt><dd>Choisir l'outil le plus simple qui fait le travail : une règle simple plutôt qu'une IA géante quand elle suffit.</dd></div>
+    </dl>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Glossaire : pas présenté en séance, consultation libre.</li>
+      <li>«&nbsp;Hypertrucage&nbsp;» : terme français recommandé pour «&nbsp;deepfake&nbsp;».</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Écrire «&nbsp;biais&nbsp;», «&nbsp;erreur crédible&nbsp;», «&nbsp;RGPD&nbsp;» avec une ligne chacun, et le réflexe : vérifier la source, recouper, relire.</p>
   </div>
 </section>
 

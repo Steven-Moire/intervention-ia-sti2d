@@ -9,6 +9,8 @@ Contrôles :
 1. Fichiers HTML et Markdown : chaque lien relatif (href, src, [texte](lien))
    pointe vers un fichier existant, et chaque ancre #id existe dans la page cible HTML.
 2. Attributs data-lien : chaque clé existe dans js/config.js.
+   Attributs data-terme (bulles du glossaire) : chaque clé a sa définition, id « def-<clé> »,
+   dans la même page.
 3. js/config.js : liste les adresses encore à compléter (TODO_URL).
 4. Avec --online : chaque adresse externe répond (requête HEAD, puis GET si refusée).
 
@@ -35,6 +37,7 @@ FICHIERS_IGNORES = {"CLAUDE.md"}
 SCHEMAS_EXTERNES = ("http://", "https://")
 SCHEMAS_IGNORES = ("mailto:", "tel:", "data:", "javascript:")
 DELAI_RESEAU_S = 10
+PREFIXE_DEFINITION = "def-"  # même préfixe que js/bulles.js
 PREMIER_CODE_ERREUR_HTTP = 400
 
 _LIEN_MD_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|!\[[^\]]*\]\(([^)\s]+)\)")
@@ -48,10 +51,11 @@ class PageHtml:
     liens: list[str] = field(default_factory=list)
     ids: set[str] = field(default_factory=set)
     cles_config: list[str] = field(default_factory=list)
+    cles_termes: list[str] = field(default_factory=list)
 
 
 class _Analyseur(HTMLParser):
-    """Relève href/src, id et data-lien d'une page HTML."""
+    """Relève href/src, id, data-lien et data-terme d'une page HTML."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -67,6 +71,8 @@ class _Analyseur(HTMLParser):
             self.page.ids.add(valeurs["id"])
         if "data-lien" in valeurs:
             self.page.cles_config.append(valeurs["data-lien"])
+        if "data-terme" in valeurs:
+            self.page.cles_termes.append(valeurs["data-terme"])
 
 
 def analyser_html(chemin: Path) -> PageHtml:
@@ -143,6 +149,11 @@ def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
                 f"{relatif} : clé data-lien inconnue dans js/config.js : {cle}"
                 for cle in page.cles_config
                 if cle not in cles_connues
+            )
+            erreurs.extend(
+                f"{relatif} : terme sans définition (id {PREFIXE_DEFINITION}{cle} absent) : {cle}"
+                for cle in page.cles_termes
+                if PREFIXE_DEFINITION + cle not in page.ids
             )
         else:
             liens = liens_markdown(fichier)

@@ -185,12 +185,19 @@
       history.replaceState(null, "", hash);
     }
     diapos[courante].scrollTop = 0;
+    signalerAvancee();
+  }
+
+  // Nouvelle diapositive ou nouvelle étape : bulles.js ferme la bulle ouverte.
+  function signalerAvancee() {
+    document.dispatchEvent(new CustomEvent("diapo-avancee"));
   }
 
   function suivante() {
     var etape = etapeSuivanteCachee();
     if (etape) {
       etape.classList.remove("etape-cachee");
+      signalerAvancee();
       return;
     }
     afficher(courante + 1, false);
@@ -200,6 +207,7 @@
     var etape = derniereEtapeVisible();
     if (etape) {
       etape.classList.add("etape-cachee");
+      signalerAvancee();
       return;
     }
     if (courante > 0) {
@@ -266,8 +274,13 @@
     }
   };
 
+  // Espace sur un terme du glossaire ouvre sa bulle (bulles.js) au lieu de changer de diapositive.
+  function estEspaceSurTerme(e) {
+    return e.key === " " && e.target && e.target.classList && e.target.classList.contains("terme");
+  }
+
   function surClavier(e) {
-    if (e.ctrlKey || e.metaKey || e.altKey || estChampDeSaisie(e.target)) {
+    if (e.ctrlKey || e.metaKey || e.altKey || estChampDeSaisie(e.target) || estEspaceSurTerme(e)) {
       return;
     }
     var action = ACTIONS_CLAVIER[e.key];
