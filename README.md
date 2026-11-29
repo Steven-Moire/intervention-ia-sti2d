@@ -66,6 +66,7 @@ Puis ouvrir <http://localhost:8000>. Depuis un téléphone sur le même réseau 
 - Le bouton **2 h** / **1 h** masque ou réaffiche les diapositives facultatives (marquées `data-parcours="2h"`). L'adresse affiche toujours le parcours (`?parcours=1h`, `?parcours=2h` ou `?parcours=complet`) et le garde en cas de rechargement.
 - **Parcours complet** (`?parcours=complet`) : pour les élèves, en autonomie et facultatif. Il ajoute 4 diapositives marquées `data-parcours="complet"` et rédigées pour être lues seules. On y entre par le lien et le QR code de la dernière diapositive, pas par le bouton ; le bouton ou la flèche « retour » du navigateur ramènent au parcours de la présentation.
 - Ajouter un parcours : l'ajouter à la liste `PARCOURS` en haut de `js/presentation.js` (et à `PARCOURS_BOUTON` s'il doit être proposé par le bouton), puis marquer ses diapositives. Une diapositive apparaît dans son parcours et dans tous les plus longs.
+- **Apparition une à une** : un élément marqué `class="etape"` est caché à l'arrivée sur la diapositive. Chaque « suivante » en révèle un, dans l'ordre de la page (un parent avant ses enfants), puis on passe à la diapositive suivante. « Précédente » masque d'abord le dernier élément révélé. En revenant d'une diapositive plus loin, tout est déjà affiché. Sans JavaScript et à l'impression, tout reste visible. Exemple : la diapositive « Qui a utilisé une IA aujourd'hui ? ».
 - `index.html#12` ouvre directement la diapositive 12.
 - Chaque note contient une **« Version tableau »** : quoi dessiner si le projecteur ou le réseau lâche.
 

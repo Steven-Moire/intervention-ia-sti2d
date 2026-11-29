@@ -140,8 +140,27 @@
     return Math.min(Math.max(n - 1, 0), diapos.length - 1);
   }
 
-  function afficher(index) {
+  // Étapes : éléments class="etape" révélés un à un par « suivante », dans l'ordre du document
+  // (un parent avant ses enfants). Sans JavaScript ou à l'impression, tout est visible.
+  function etapesDe(diapo) {
+    return Array.prototype.slice.call(diapo.querySelectorAll(".etape"));
+  }
+
+  function etapeSuivanteCachee() {
+    return diapos[courante].querySelector(".etape.etape-cachee");
+  }
+
+  function derniereEtapeVisible() {
+    var visibles = diapos[courante].querySelectorAll(".etape:not(.etape-cachee)");
+    return visibles.length ? visibles[visibles.length - 1] : null;
+  }
+
+  // etapesVisibles : true en revenant en arrière (on retrouve la diapositive complète).
+  function afficher(index, etapesVisibles) {
     courante = Math.min(Math.max(index, 0), diapos.length - 1);
+    etapesDe(diapos[courante]).forEach(function (e) {
+      e.classList.toggle("etape-cachee", !etapesVisibles);
+    });
     diapos.forEach(function (d, i) {
       var active = i === courante;
       d.classList.toggle("active", active);
@@ -169,11 +188,23 @@
   }
 
   function suivante() {
-    afficher(courante + 1);
+    var etape = etapeSuivanteCachee();
+    if (etape) {
+      etape.classList.remove("etape-cachee");
+      return;
+    }
+    afficher(courante + 1, false);
   }
 
   function precedente() {
-    afficher(courante - 1);
+    var etape = derniereEtapeVisible();
+    if (etape) {
+      etape.classList.add("etape-cachee");
+      return;
+    }
+    if (courante > 0) {
+      afficher(courante - 1, true);
+    }
   }
 
   function basculerNotes() {

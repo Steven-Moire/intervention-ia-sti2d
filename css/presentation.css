@@ -247,6 +247,11 @@ details.reponse[open] summary {
   margin-bottom: 0.3em;
 }
 
+/* Apparition une à une (class="etape") : la place reste réservée, rien ne saute à l'écran. */
+body.js .etape-cachee {
+  visibility: hidden;
+}
+
 .etiquette {
   display: inline-block;
   border-radius: 999px;
@@ -501,6 +506,10 @@ body:not(.js) .progression {
 
   body.js .diapo.hors-parcours {
     display: none !important;
+  }
+
+  body.js .etape-cachee {
+    visibility: visible !important;
   }
 
   .diapo > .contenu {
