@@ -9,7 +9,7 @@ Exception : quatre fichiers de docs/aller-plus-loin/kit/consignes/ sont
 adaptés du projet everything-claude-code (Affaan Mustafa, licence MIT) ;
 leur notice d'origine est reproduite dans docs/aller-plus-loin/kit/LICENCE-ECC.md.
 
-Les outils tiers cités et liés (Teachable Machine, CNN Explainer,
+Les outils tiers cités et liés (Quick, Draw!, Teachable Machine, CNN Explainer,
 TensorFlow Playground, visualisation 3D d'Adam W. Harley, Mentimeter,
 Kahoot!) ne font pas partie de ce dépôt et restent soumis à leurs propres
 conditions.

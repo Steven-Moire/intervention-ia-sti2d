@@ -53,6 +53,11 @@ window.LIENS = {
     url: "https://kahoot.it/",
     credit: "Kahoot!"
   },
+  "quick-draw": {
+    label: "Quick, Draw!",
+    url: "https://quickdraw.withgoogle.com/",
+    credit: "Google Creative Lab et Data Arts Team"
+  },
   "teachable-machine": {
     label: "Teachable Machine",
     url: "https://teachablemachine.withgoogle.com/",

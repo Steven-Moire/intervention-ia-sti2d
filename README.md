@@ -6,7 +6,7 @@ Support d'une intervention de **1 h à 2 h** sur l'intelligence artificielle, po
 - **Une activité sur téléphone** (`activites/ia-ou-pas-ia.html`) : 12 objets du quotidien, « IA ou pas IA ? ».
 - **Un support facultatif** (`docs/aller-plus-loin/`) pour les élèves qui veulent continuer seuls.
 
-Tout fonctionne **hors ligne** : HTML, CSS et JavaScript purs, sans framework, sans CDN, sans police externe, sans traceur. Aucune donnée personnelle n'est collectée. Seuls les liens vers des outils tiers (Teachable Machine, etc.) demandent une connexion.
+Tout fonctionne **hors ligne** : HTML, CSS et JavaScript purs, sans framework, sans CDN, sans police externe, sans traceur. Aucune donnée personnelle n'est collectée. Seuls les liens vers des outils tiers (Quick, Draw!, Teachable Machine, etc.) demandent une connexion.
 
 ## Arborescence
 
@@ -79,11 +79,11 @@ Puis ouvrir <http://localhost:8000>. Depuis un téléphone sur le même réseau 
 | 4. IA ⊃ ML ⊃ DL, Deep Blue / AlexNet | 6 min | 8 min |
 | 5. Chaîne d'information, maintenance prédictive (2 h) | 4 min | 10 min |
 | 6. Modes d'apprentissage | 4 min | 10 min |
-| 7. Démo Teachable Machine | 7 min | 12 min |
+| 7. Jeu Quick, Draw! (jouer, puis expliquer) | 7 min | 10 min |
 | 8. Neurone, réseau, CNN, assistant conversationnel (2 h) | 7 min | 22 min |
 | 9. Enjeux | 4 min | 10 min |
 | 10. Métiers | 2 min | 5 min |
-| 11. Conclusion, questions, ressources | 1 min (+ questions) | 9 min |
+| 11. Conclusion, questions, ressources (+ bonus Teachable Machine : 2 min s'il reste du temps, hors minutage) | 1 min (+ questions) | 9 min |
 
 Au-delà de 2 h, les élèves continuent en autonomie avec le **parcours complet** (annoncé sur la dernière diapositive), les ressources de fin et les fiches « Pour aller plus loin ».
 
@@ -153,4 +153,4 @@ Une diapositive par page. Les boutons et la barre de progression disparaissent, 
 - Cinq consignes de `docs/aller-plus-loin/kit/` sont adaptées du projet libre everything-claude-code (Affaan Mustafa, MIT) : voir [kit/LICENCE-ECC.md](docs/aller-plus-loin/kit/LICENCE-ECC.md).
 - Voir [LICENSE](LICENSE).
 
-Les outils externes cités appartiennent à leurs auteurs et ne sont pas inclus dans ce dépôt : Teachable Machine (Google Creative Lab), CNN Explainer (Polo Club of Data Science, Georgia Tech), TensorFlow Playground (Daniel Smilkov et Shan Carter), visualisation 3D de réseaux de neurones (Adam W. Harley), Mentimeter, Kahoot!. Chacun a ses propres conditions d'utilisation et d'âge minimum.
+Les outils externes cités appartiennent à leurs auteurs et ne sont pas inclus dans ce dépôt : Quick, Draw! (Google Creative Lab et Data Arts Team ; jeu de données sous licence CC BY 4.0), Teachable Machine (Google Creative Lab), CNN Explainer (Polo Club of Data Science, Georgia Tech), TensorFlow Playground (Daniel Smilkov et Shan Carter), visualisation 3D de réseaux de neurones (Adam W. Harley), Mentimeter, Kahoot!. Chacun a ses propres conditions d'utilisation et d'âge minimum.

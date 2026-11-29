@@ -544,34 +544,39 @@
   </div>
 </section>
 
-<!-- ===================================================== 7. TEACHABLE MACHINE ===================================================== -->
-<section class="diapo" id="teachable-machine" data-section="7" aria-label="Démonstration Teachable Machine">
+<!-- ===================================================== 7. QUICK, DRAW! ===================================================== -->
+<section class="diapo" id="quick-draw" data-section="7" aria-label="Jeu Quick, Draw!">
   <div class="contenu">
-    <p class="surtitre">Démo en direct</p>
-    <h2>Entraîner un modèle en 5 minutes</h2>
+    <p class="surtitre">À toi de jouer</p>
+    <h2>Dessine… la machine devine</h2>
     <div class="colonnes schema-texte">
-      <ol>
-        <li>Créer 2 ou 3 <strong>classes</strong> (ex. : main ouverte, poing, rien).</li>
-        <li>Montrer des <strong>exemples</strong> à la webcam (50 à 100 images par classe).</li>
-        <li><strong>Entraîner</strong> (quelques secondes).</li>
-        <li><strong>Tester</strong>… puis essayer de le piéger !</li>
-      </ol>
+      <div>
+        <ol>
+          <li>Ouvre le jeu sur ton téléphone (QR code).</li>
+          <li>Un mot s'affiche : tu as <strong>20 secondes</strong> pour le dessiner.</li>
+          <li>Un <strong>réseau de neurones</strong> essaie de deviner pendant que tu dessines.</li>
+        </ol>
+        <p class="discret">Tes dessins peuvent rejoindre une base publique : ne dessine et n'écris rien de personnel.</p>
+      </div>
       <div class="qr-bloc qr-seul">
-        <img src="assets/qr/teachable-machine.svg" alt="QR code vers Teachable Machine" width="220" height="220">
-        <a data-lien="teachable-machine" href="#">Teachable Machine</a>
-        <p class="credit">Projet de Google Creative Lab</p>
+        <img src="assets/qr/quick-draw.svg" alt="QR code vers Quick, Draw!" width="220" height="220">
+        <a data-lien="quick-draw" href="#">Quick, Draw!</a>
+        <p class="credit">Projet de Google Creative Lab et Data Arts Team</p>
       </div>
     </div>
-    <p class="carte">Question piège : que se passe-t-il si on change le fond, la lumière ou la personne ?</p>
+    <p class="carte">Comment a-t-il appris ? Avec les dessins de millions de joueurs avant toi : <strong>les joueurs sont les données</strong>.</p>
   </div>
   <div class="notes" role="note">
     <ul>
-      <li>Préparer l'onglet à l'avance, tester la webcam avant la séance. La page doit être chargée tant que le réseau fonctionne.</li>
-      <li>Faire un modèle volontairement biaisé : toutes les images «&nbsp;poing&nbsp;» avec un fond rouge. Montrer qu'il apprend… le fond. C'est un biais de données.</li>
-      <li>Les images sont traitées dans le navigateur pour l'entraînement (vérifier les conditions du service avant la séance). Ne pas filmer les élèves sans leur accord : faire la démo avec ses propres mains.</li>
+      <li>Jeu : 3 min, tout le monde en même temps. Puis 7 min d'explication (parcours 1 h : 2 min de jeu, 5 min d'explication).</li>
+      <li>Ce qu'on voit ici : un modèle <strong>déjà entraîné</strong> qui reconnaît. L'entraînement s'est fait avant, sur environ 50 millions de dessins étiquetés, dans 345 catégories (source : dépôt googlecreativelab/quickdraw-dataset, licence CC BY 4.0).</li>
+      <li>Fin de partie : le site montre comment les autres joueurs ont dessiné le même mot. C'est la diversité des données d'entraînement. Biais : le modèle reconnaît bien les façons de dessiner les plus fréquentes, moins bien un dessin original. Même un humain qui dessine bien peut être « mal compris ».</li>
+      <li>Transition vers la section 8 : « comment un réseau de neurones fait-il pour deviner ? ».</li>
+      <li>Réseau : le site a besoin d'une connexion. Le charger avant la séance. Si 36 téléphones saturent le réseau, passer à la version tableau.</li>
+      <li>Rappeler que chaque service a ses conditions d'utilisation et d'âge. Le jeu se joue sans compte.</li>
     </ul>
     <h4>Version tableau</h4>
-    <p>Dessiner 3 boîtes : «&nbsp;Exemples (photos)&nbsp;» → «&nbsp;Entraînement&nbsp;» → «&nbsp;Modèle&nbsp;» → «&nbsp;Prédiction : poing 92 %&nbsp;». Puis l'expérience de pensée : «&nbsp;si toutes les photos de poing sont prises devant un mur rouge, que va apprendre le modèle ?&nbsp;»</p>
+    <p>L'intervenant dessine un objet au tableau, trait par trait, et la salle crie ses propositions : la classe joue le rôle du réseau de neurones. Puis demander : «&nbsp;comment avez-vous reconnu ? Parce que vous avez déjà vu des milliers de chats.&nbsp;» Écrire : «&nbsp;exemples étiquetés → entraînement → modèle → prédiction&nbsp;».</p>
   </div>
 </section>
 
@@ -869,7 +874,7 @@
   </div>
   <div class="notes" role="note">
     <ul>
-      <li>Relier aux biais vus dans Teachable Machine (le fond rouge).</li>
+      <li>Relier aux biais vus dans Quick, Draw! : le modèle reconnaît surtout les façons de dessiner les plus fréquentes dans ses données. Un dessin original, ou dessiné « autrement », est moins bien reconnu.</li>
       <li>Demander : «&nbsp;Avez-vous déjà vu une image dont vous n'étiez pas sûrs qu'elle soit vraie ? Comment vérifier ?&nbsp;»</li>
       <li>Le règlement européen sur l'IA interdit certains usages (ex. : notation sociale des citoyens) et encadre les usages «&nbsp;à haut risque&nbsp;» (recrutement, éducation, santé…).</li>
     </ul>
@@ -996,6 +1001,39 @@
     </ul>
     <h4>Version tableau</h4>
     <p>Quiz oral par équipes de 4 : poser 5 questions (Turing ? Dartmouth ? Supervisé ou renforcement ? Qu'est-ce qu'un biais ? Que fait un neurone ?), points au tableau.</p>
+  </div>
+</section>
+
+<!-- ===================================================== 11 bis. TEACHABLE MACHINE (bonus) ===================================================== -->
+<section class="diapo" id="teachable-machine" data-section="11" data-parcours="2h" aria-label="Bonus : Teachable Machine">
+  <div class="contenu">
+    <p class="surtitre">Bonus · Pour aller plus loin</p>
+    <h2>Entraîner ton propre modèle</h2>
+    <div class="colonnes schema-texte">
+      <ol>
+        <li>Créer 2 ou 3 <strong>classes</strong> (ex. : main ouverte, poing, rien).</li>
+        <li>Montrer des <strong>exemples</strong> à la webcam (50 à 100 images par classe).</li>
+        <li><strong>Entraîner</strong> (quelques secondes).</li>
+        <li><strong>Tester</strong>… puis essayer de le piéger !</li>
+      </ol>
+      <div class="qr-bloc qr-seul">
+        <img src="assets/qr/teachable-machine.svg" alt="QR code vers Teachable Machine" width="220" height="220">
+        <a data-lien="teachable-machine" href="#">Teachable Machine</a>
+        <p class="credit">Projet de Google Creative Lab</p>
+      </div>
+    </div>
+    <p class="carte">Question piège : que se passe-t-il si on change le fond, la lumière ou la personne ?</p>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Bonus, hors minutage : 2 min seulement s'il reste du temps, juste avant les QR codes. Sinon, passer directement à la diapositive suivante.</li>
+      <li>Message : Quick, Draw! montrait un modèle déjà entraîné ; ici, c'est toi qui fournis les exemples et qui entraînes.</li>
+      <li>Préparer l'onglet à l'avance, tester la webcam avant la séance. La page doit être chargée tant que le réseau fonctionne.</li>
+      <li>Faire un modèle volontairement biaisé : toutes les images «&nbsp;poing&nbsp;» avec un fond rouge. Montrer qu'il apprend… le fond. C'est un biais de données.</li>
+      <li>Les images sont traitées dans le navigateur pour l'entraînement (vérifier les conditions du service avant la séance). Ne pas filmer les élèves sans leur accord : faire la démo avec ses propres mains.</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Dessiner 3 boîtes : «&nbsp;Exemples (photos)&nbsp;» → «&nbsp;Entraînement&nbsp;» → «&nbsp;Modèle&nbsp;» → «&nbsp;Prédiction : poing 92 %&nbsp;». Puis l'expérience de pensée : «&nbsp;si toutes les photos de poing sont prises devant un mur rouge, que va apprendre le modèle ?&nbsp;»</p>
   </div>
 </section>
 
