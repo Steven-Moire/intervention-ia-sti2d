@@ -123,9 +123,9 @@ def tester_url(url: str) -> str | None:
     """Retourne un message d'erreur si l'adresse externe ne répond pas, sinon None."""
     entetes = {"User-Agent": "check-links/1.0 (verification de liens)"}
     for methode in ("HEAD", "GET"):
-        requete = urllib.request.Request(url, method=methode, headers=entetes)  # noqa: S310 — schéma http(s) vérifié par l'appelant
+        requete = urllib.request.Request(url, method=methode, headers=entetes)
         try:
-            with urllib.request.urlopen(requete, timeout=DELAI_RESEAU_S) as reponse:  # noqa: S310 — idem
+            with urllib.request.urlopen(requete, timeout=DELAI_RESEAU_S) as reponse:
                 if reponse.status < PREMIER_CODE_ERREUR_HTTP:
                     return None
         except urllib.error.HTTPError as erreur:

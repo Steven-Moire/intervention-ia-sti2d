@@ -13,6 +13,7 @@ Tout est calculé en local : aucune adresse n'est envoyée à un service en lign
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 from html import escape
 from pathlib import Path
@@ -38,8 +39,9 @@ _GABARIT_A_COMPLETER = """<?xml version="1.0" encoding="UTF-8"?>
 
 def ecrire_qr(url: str, destination: Path) -> None:
     """Écrit le QR code SVG de url dans destination."""
-    import qrcode  # noqa: PLC0415 — dépendance facultative, importée seulement si on génère
-    import qrcode.image.svg  # noqa: PLC0415 — idem
+    # Dépendance facultative : importée seulement quand on génère.
+    import qrcode
+    import qrcode.image.svg
 
     qr = qrcode.QRCode(
         error_correction=qrcode.constants.ERROR_CORRECT_M,
@@ -61,9 +63,7 @@ def ecrire_a_completer(label: str, destination: Path) -> None:
 
 def main() -> int:
     """Point d'entrée : génère un SVG par clé de window.LIENS."""
-    try:
-        import qrcode  # noqa: F401, PLC0415 — simple vérification de présence
-    except ImportError:
+    if importlib.util.find_spec("qrcode") is None:
         print("La bibliothèque qrcode manque : pip install -r scripts/requirements.txt", file=sys.stderr)
         return 1
 
