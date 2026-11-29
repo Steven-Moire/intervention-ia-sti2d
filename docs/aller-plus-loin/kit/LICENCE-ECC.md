@@ -5,7 +5,8 @@ Les fichiers suivants sont **adaptés** (traduits, simplifiés, réécrits pour 
 - `consignes/relecture-de-code.md` : d'après la commande de relecture de code ;
 - `consignes/revue-securite.md` : d'après la liste de revue de sécurité ;
 - `consignes/chercher-avant-de-coder.md` : d'après la démarche « search-first » ;
-- `consignes/verifier-avant-de-dire-fini.md` : d'après la boucle de vérification.
+- `consignes/verifier-avant-de-dire-fini.md` : d'après la boucle de vérification ;
+- `consignes/demander-un-contre-avis.md` : d'après la démarche « council » (conseil à plusieurs voix).
 
 Les autres fichiers du kit (`AGENTS.md`, `consignes/bilan-de-la-semaine.md`, `hooks/pre-commit`) sont écrits par l'intervenant. Ils relèvent de la licence du dépôt (voir le fichier `LICENSE` à la racine).
 

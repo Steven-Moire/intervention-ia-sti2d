@@ -15,6 +15,7 @@ Tout est du **texte simple** (Markdown) ou un petit script lisible. Rien ne s'ex
 | [consignes/revue-securite.md](consignes/revue-securite.md) | Les erreurs de sécurité les plus courantes sur un site web simple. |
 | [consignes/chercher-avant-de-coder.md](consignes/chercher-avant-de-coder.md) | Vérifier si une solution existe déjà avant d'écrire du code. |
 | [consignes/verifier-avant-de-dire-fini.md](consignes/verifier-avant-de-dire-fini.md) | Les vérifications à faire avant de dire « c'est fini ». |
+| [consignes/demander-un-contre-avis.md](consignes/demander-un-contre-avis.md) | Avant une décision, faire défendre l'option inverse à l'assistant, qui a tendance à aller dans ton sens. |
 | [consignes/bilan-de-la-semaine.md](consignes/bilan-de-la-semaine.md) | Un rituel : faire le point sur son projet sans rien corriger dans la foulée. |
 | [hooks/pre-commit](hooks/pre-commit) | Un **script git** qui bloque un commit contenant un mot de passe, une clé ou un mot que tu as interdit. Marche sans aucun assistant. |
 | [LICENCE-ECC.md](LICENCE-ECC.md) | Les crédits : une partie des consignes est adaptée d'un projet libre. |

@@ -150,7 +150,7 @@ Une diapositive par page. Les boutons et la barre de progression disparaissent, 
 
 - **Code** (HTML, CSS, JavaScript, Python) : licence MIT.
 - **Contenu pédagogique** (textes, schémas SVG, notes) : licence CC BY 4.0.
-- Quatre consignes de `docs/aller-plus-loin/kit/` sont adaptées du projet libre everything-claude-code (Affaan Mustafa, MIT) : voir [kit/LICENCE-ECC.md](docs/aller-plus-loin/kit/LICENCE-ECC.md).
+- Cinq consignes de `docs/aller-plus-loin/kit/` sont adaptées du projet libre everything-claude-code (Affaan Mustafa, MIT) : voir [kit/LICENCE-ECC.md](docs/aller-plus-loin/kit/LICENCE-ECC.md).
 - Voir [LICENSE](LICENSE).
 
 Les outils externes cités appartiennent à leurs auteurs et ne sont pas inclus dans ce dépôt : Teachable Machine (Google Creative Lab), CNN Explainer (Polo Club of Data Science, Georgia Tech), TensorFlow Playground (Daniel Smilkov et Shan Carter), visualisation 3D de réseaux de neurones (Adam W. Harley), Mentimeter, Kahoot!. Chacun a ses propres conditions d'utilisation et d'âge minimum.

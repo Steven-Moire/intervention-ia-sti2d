@@ -90,6 +90,20 @@ Toutes ces règles restent valables, et sont encore plus importantes :
 - relis chaque modification avant de faire le commit (voir la [fiche 2](02-comment-fonctionne-un-agent.md)) ;
 - écris toi-même le message de commit, ou vérifie qu'il décrit vraiment ce qui a changé.
 
+### Une conversation, un sujet
+
+Le modèle lui-même n'a pas de mémoire propre. À chaque message, l'application lui **renvoie la conversation** (en entier, ou un résumé selon les services), découpée en *tokens* : des morceaux de mots, environ 3 à 4 caractères chacun. Plus la conversation est longue, plus chaque nouveau message demande en général de calcul : la réponse peut être plus lente, et tu uses plus vite les limites de ton compte. Beaucoup de services limitent le nombre de messages ou de tokens, surtout dans leurs versions gratuites. Chacun a aussi ses conditions d'âge : vérifie-les avant de créer un compte.
+
+Trois réflexes, valables avec n'importe quel assistant, de code ou de discussion :
+
+- **un sujet par conversation** : pour une nouvelle question sans rapport, ouvre une nouvelle conversation ;
+- **quand ça devient long, repars à neuf** : demande un résumé court (objectif, ce qui est fait, ce qui reste à faire). **Relis-le et corrige-le** (l'IA peut oublier ou inventer une contrainte), vérifie qu'il ne contient ni secret ni donnée personnelle, puis colle-le dans une nouvelle conversation ;
+- **demande des modifications ciblées** (« change seulement la fonction `score` ») plutôt que de faire réécrire tout le fichier.
+
+Une conversation trop longue peut aussi donner de **moins bonnes réponses**, selon les modèles : d'anciennes consignes se mélangent aux nouvelles.
+
+Dernier piège : un assistant a tendance à aller dans ton sens. Avant une décision importante, voir la consigne [demander un contre-avis](kit/consignes/demander-un-contre-avis.md).
+
 ## Petite checklist avant chaque commit
 
 - [ ] J'ai testé : la page s'ouvre, l'activité fonctionne.
