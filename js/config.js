@@ -70,7 +70,7 @@ window.LIENS = {
   },
   "tensorflow-playground": {
     label: "TensorFlow Playground",
-    url: "https://playground.tensorflow.org/",
+    url: "https://playground.tensorflow.org/#dataset=circle&networkShape=&activation=tanh&learningRate=0.03&noise=0&x=true&y=true",
     credit: "Daniel Smilkov, Shan Carter (projet TensorFlow)"
   },
   "visualisation-3d-mnist": {

@@ -729,11 +729,27 @@
   <div class="notes" role="note">
     <ul>
       <li>Parcours 1 h : 2 min, sans démo. Montrer les couches et dire la boucle «&nbsp;prédire → mesurer l'erreur → corriger les poids → recommencer&nbsp;».</li>
-      <li>Parcours 2 h, démo Playground : jeu de données en spirale, lancer l'entraînement avec 1 couche puis avec 3 couches. Montrer la courbe de perte («&nbsp;loss&nbsp;») qui descend.</li>
       <li>Vocabulaire : la correction des poids s'appelle la rétropropagation du gradient. Image : descendre une montagne dans le brouillard en suivant la pente.</li>
     </ul>
+    <h4>Démo Playground (parcours 2 h, environ 4 min)</h4>
+    <p>Le lien ouvre déjà le bon réglage : cercle, X₁ et X₂, <strong>0 couche cachée</strong>, Tanh, learning rate 0.03. Site en ligne : ouvrir l'onglet avant le cours.</p>
+    <p><strong>Avant de lancer, lire l'écran avec eux (30 s), sinon on les perd :</strong></p>
+    <ul>
+      <li>à droite, des points bleus et orange : deux catégories à séparer ;</li>
+      <li>le fond coloré, c'est la <strong>prédiction</strong> du réseau pour chaque endroit ;</li>
+      <li>les traits, ce sont les <strong>poids</strong> : épais = important, bleu = positif, orange = négatif ;</li>
+      <li>«&nbsp;Epoch&nbsp;» = nombre de tours de la boucle ; «&nbsp;Test loss&nbsp;» = l'<strong>erreur</strong>, on veut qu'elle descende vers 0.</li>
+    </ul>
+    <ol>
+      <li>▶ avec 0 couche : le fond reste coupé par une ligne droite, la loss reste vers 0,5 (le hasard). «&nbsp;Sans couche cachée, le réseau ne sait tracer qu'une droite : impossible d'entourer un cercle.&nbsp;»</li>
+      <li>↺, puis <strong>+</strong> : 1 couche de 4 neurones, ▶. En quelques centaines d'epochs, une tache bleue entoure les points bleus et la loss passe sous 0,05. «&nbsp;Chaque neurone trace une droite ; à 4, ils entourent le cercle.&nbsp;» Montrer les traits qui s'épaississent : les poids changent.</li>
+      <li>Option : spirale (4e jeu de données), 3 couches de 8 neurones, activation ReLU. Il faut plusieurs centaines à plus de 1 000 epochs, la courbe fait des pics. «&nbsp;Problème plus dur = réseau plus gros + entraînement plus long.&nbsp;»</li>
+      <li>Option : Noise 50 et cocher «&nbsp;Show test data&nbsp;». La Test loss reste nettement au-dessus de la Training loss, des points de test tombent du mauvais côté : le réseau a appris le bruit par cœur, c'est le <strong>surapprentissage</strong>.</li>
+    </ol>
+    <p>Dépannage : si ça stagne, ↺ (le départ est aléatoire). Ne pas dépasser 0.1 de learning rate, sinon ça diverge. Réglage perdu : recliquer le lien de la diapositive.</p>
     <h4>Version tableau</h4>
     <p>Trois colonnes de ronds (3, 4, 2) reliés par des traits. Écrire à côté la boucle : «&nbsp;prédire → mesurer l'erreur → corriger les poids → recommencer&nbsp;». Dessiner une courbe d'erreur qui descend.</p>
+    <p>Démo sans le site : dessiner des points bleus au centre et un anneau de points orange autour. Montrer qu'une seule droite ne peut pas les séparer, puis que 4 droites forment un carré qui entoure les bleus : 4 droites = 4 neurones de la couche cachée.</p>
   </div>
 </section>
 
