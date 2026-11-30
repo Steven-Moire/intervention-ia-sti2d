@@ -722,6 +722,7 @@
           <li>on recommence des milliers de fois.</li>
         </ol>
         <p><a data-lien="tensorflow-playground" href="#">Essayer TensorFlow Playground</a></p>
+        <p class="discret">Sur le site : fond = prédiction (1) · <span lang="en">Loss</span> = erreur (2) · traits = poids (3) · <span lang="en">Epoch</span> = un tour (4)</p>
         <p class="credit">Projet de D. Smilkov et S. Carter (TensorFlow)</p>
       </div>
     </div>
@@ -733,23 +734,59 @@
     </ul>
     <h4>Démo Playground (parcours 2 h, environ 4 min)</h4>
     <p>Le lien ouvre déjà le bon réglage : cercle, X₁ et X₂, <strong>0 couche cachée</strong>, Tanh, learning rate 0.03. Site en ligne : ouvrir l'onglet avant le cours.</p>
-    <p><strong>Avant de lancer, lire l'écran avec eux (30 s), sinon on les perd :</strong></p>
-    <ul>
-      <li>à droite, des points bleus et orange : deux catégories à séparer ;</li>
-      <li>le fond coloré, c'est la <strong>prédiction</strong> du réseau pour chaque endroit ;</li>
-      <li>les traits, ce sont les <strong>poids</strong> : épais = important, bleu = positif, orange = négatif ;</li>
-      <li>«&nbsp;Epoch&nbsp;» = nombre de tours de la boucle ; «&nbsp;Test loss&nbsp;» = l'<strong>erreur</strong>, on veut qu'elle descende vers 0.</li>
-    </ul>
+    <p><strong>Avant de cliquer, lire la légende de la diapositive à voix haute</strong> : elle reprend les numéros de la boucle (fond = prédiction 1, Loss = erreur 2, traits = poids 3, Epoch = un tour 4). Sur le site, montrer du doigt chaque repère. Les points bleus et orange : deux catégories à séparer. Les entrées X₁ et X₂ = les indices du neurone «&nbsp;parapluie&nbsp;» (deux nombres : la position du point).</p>
+    <p><strong>Cœur de la démo (2 étapes, ne pas aller plus loin si le temps manque) :</strong></p>
     <ol>
-      <li>▶ avec 0 couche : le fond reste coupé par une ligne droite, la loss reste vers 0,5 (le hasard). «&nbsp;Sans couche cachée, le réseau ne sait tracer qu'une droite : impossible d'entourer un cercle.&nbsp;»</li>
-      <li>↺, puis <strong>+</strong> : 1 couche de 4 neurones, ▶. En quelques centaines d'epochs, une tache bleue entoure les points bleus et la loss passe sous 0,05. «&nbsp;Chaque neurone trace une droite ; à 4, ils entourent le cercle.&nbsp;» Montrer les traits qui s'épaississent : les poids changent.</li>
-      <li>Option : spirale (4e jeu de données), 3 couches de 8 neurones, activation ReLU. Il faut plusieurs centaines à plus de 1 000 epochs, la courbe fait des pics. «&nbsp;Problème plus dur = réseau plus gros + entraînement plus long.&nbsp;»</li>
-      <li>Option : Noise 50 et cocher «&nbsp;Show test data&nbsp;». La Test loss reste nettement au-dessus de la Training loss, des points de test tombent du mauvais côté : le réseau a appris le bruit par cœur, c'est le <strong>surapprentissage</strong>.</li>
+      <li>Demander d'abord : «&nbsp;À votre avis, il va réussir à séparer les bleus des orange&nbsp;?&nbsp;» Puis ▶ avec 0 couche : le fond reste coupé par une ligne droite, la Loss reste haute. «&nbsp;Sans couche cachée, le réseau ne trace qu'une droite : impossible d'entourer les bleus.&nbsp;»</li>
+      <li>↺, puis <strong>+</strong> : 1 couche de 4 neurones. Redemander «&nbsp;Et maintenant&nbsp;?&nbsp;», puis ▶. «&nbsp;Regardez le fond.&nbsp;» Après quelques centaines d'epochs, une tache bleue entoure les points bleus et la Loss descend franchement. «&nbsp;Chaque neurone trace une droite ; avec quelques neurones, on entoure les bleus.&nbsp;» Les traits s'épaississent : les poids changent.</li>
     </ol>
-    <p>Dépannage : si ça stagne, ↺ (le départ est aléatoire). Ne pas dépasser 0.1 de learning rate, sinon ça diverge. Réglage perdu : recliquer le lien de la diapositive.</p>
+    <p>Phrases à dire en sortant : «&nbsp;Le réseau ne sait pas ce qu'est un cercle : il a juste ajusté ses poids pour réduire son erreur.&nbsp;» «&nbsp;Ici, 2 nombres en entrée ; un grand modèle de langage, des milliards de poids.&nbsp;» «&nbsp;Plus gros n'est pas toujours mieux : un réseau trop gros peut apprendre par cœur au lieu de généraliser.&nbsp;»</p>
+    <p><strong>Bonus seulement s'il reste du temps :</strong></p>
+    <ul>
+      <li>Spirale (4e jeu de données), 3 couches de 8 neurones, activation ReLU. Plusieurs centaines à plus de 1 000 epochs, la courbe fait des pics. «&nbsp;Problème plus dur = réseau plus gros + entraînement plus long.&nbsp;»</li>
+      <li>Noise 50 et cocher «&nbsp;Show test data&nbsp;» : la Test loss reste nettement au-dessus de la Training loss, des points de test tombent du mauvais côté. Le réseau a appris le bruit par cœur : c'est le <strong>surapprentissage</strong>.</li>
+    </ul>
+    <p>Dépannage : si ça stagne, ↺ (le départ est aléatoire). Ne pas dépasser 0.1 de learning rate, sinon ça diverge. Réglage perdu : recliquer le lien de la diapositive. Seuls X₁ et X₂ doivent être cochés (avec X₁², une seule droite suffirait et l'étape 1 ne montrerait plus rien). Site trop lent ou absent : passer directement à la diapositive suivante.</p>
     <h4>Version tableau</h4>
     <p>Trois colonnes de ronds (3, 4, 2) reliés par des traits. Écrire à côté la boucle : «&nbsp;prédire → mesurer l'erreur → corriger les poids → recommencer&nbsp;». Dessiner une courbe d'erreur qui descend.</p>
     <p>Démo sans le site : dessiner des points bleus au centre et un anneau de points orange autour. Montrer qu'une seule droite ne peut pas les séparer, puis que 4 droites forment un carré qui entoure les bleus : 4 droites = 4 neurones de la couche cachée.</p>
+  </div>
+</section>
+
+<section class="diapo" id="demo-cercle" data-section="8" data-parcours="2h" aria-label="La démo du réseau en deux images">
+  <div class="contenu">
+    <p class="surtitre">Sous le capot</p>
+    <h2>Pourquoi une couche cachée change tout</h2>
+    <svg class="schema" viewBox="0 0 1000 400" role="img" aria-labelledby="demo-cercle-titre">
+      <title id="demo-cercle-titre">À gauche, sans couche cachée, une seule droite coupe le nuage et laisse des points bleus des deux côtés. À droite, avec 4 neurones, quatre droites forment un carré qui entoure les points bleus et laisse les carrés orange dehors.</title>
+      <g font-size="26" text-anchor="middle" fill="#111827">
+        <text x="250" y="36">0 couche cachée</text><text x="750" y="36">1 couche de 4 neurones</text>
+      </g>
+      <g stroke="#111827" stroke-width="4" stroke-dasharray="12 8">
+        <line x1="110" y1="330" x2="400" y2="60"/>
+        <line x1="680" y1="105" x2="680" y2="295"/><line x1="820" y1="105" x2="820" y2="295"/>
+        <line x1="655" y1="130" x2="845" y2="130"/><line x1="655" y1="270" x2="845" y2="270"/>
+      </g>
+      <g fill="#1d4ed8"><circle cx="250" cy="200" r="9"/><circle cx="280" cy="180" r="9"/><circle cx="225" cy="225" r="9"/><circle cx="215" cy="185" r="9"/><circle cx="265" cy="235" r="9"/><circle cx="290" cy="215" r="9"/><circle cx="240" cy="160" r="9"/><circle cx="270" cy="195" r="9"/><circle cx="235" cy="210" r="9"/></g>
+      <g fill="#92400e"><rect x="367" y="192" width="16" height="16"/><rect x="350" y="255" width="16" height="16"/><rect x="305" y="300" width="16" height="16"/><rect x="242" y="317" width="16" height="16"/><rect x="179" y="300" width="16" height="16"/><rect x="134" y="255" width="16" height="16"/><rect x="117" y="192" width="16" height="16"/><rect x="134" y="129" width="16" height="16"/><rect x="179" y="84" width="16" height="16"/><rect x="242" y="67" width="16" height="16"/><rect x="305" y="84" width="16" height="16"/><rect x="350" y="129" width="16" height="16"/></g>
+      <g fill="#1d4ed8"><circle cx="750" cy="200" r="9"/><circle cx="780" cy="180" r="9"/><circle cx="725" cy="225" r="9"/><circle cx="715" cy="185" r="9"/><circle cx="765" cy="235" r="9"/><circle cx="790" cy="215" r="9"/><circle cx="740" cy="160" r="9"/><circle cx="770" cy="195" r="9"/><circle cx="735" cy="210" r="9"/></g>
+      <g fill="#92400e"><rect x="867" y="192" width="16" height="16"/><rect x="850" y="255" width="16" height="16"/><rect x="805" y="300" width="16" height="16"/><rect x="742" y="317" width="16" height="16"/><rect x="679" y="300" width="16" height="16"/><rect x="634" y="255" width="16" height="16"/><rect x="617" y="192" width="16" height="16"/><rect x="634" y="129" width="16" height="16"/><rect x="679" y="84" width="16" height="16"/><rect x="742" y="67" width="16" height="16"/><rect x="805" y="84" width="16" height="16"/><rect x="850" y="129" width="16" height="16"/></g>
+      <g font-size="24" text-anchor="middle">
+        <text x="250" y="385" fill="#9a1c1c">✗ une droite : ça ne sépare pas</text>
+        <text x="750" y="385" fill="#166534">✓ 4 droites : les bleus sont entourés</text>
+      </g>
+    </svg>
+    <p>Chaque neurone de la couche cachée trace une droite. Ensemble, ils dessinent une forme. Plus le problème est compliqué, plus il faut de neurones… et d'exemples.</p>
+  </div>
+  <div class="notes" role="note">
+    <ul>
+      <li>Plan B si TensorFlow Playground ne charge pas : cette diapositive montre ce que la démo aurait montré. Sinon, elle sert de résumé juste après la démo.</li>
+      <li>Ronds bleus et carrés orange : deux catégories, comme sur le site (formes différentes pour rester lisibles au projecteur et pour les daltoniens).</li>
+      <li>Le réseau ne «&nbsp;voit&nbsp;» pas de cercle : il ajuste ses poids jusqu'à ce que les droites tombent au bon endroit. Le carré est une simplification : avec la fonction d'activation, les bords s'arrondissent (d'où la tache ronde sur le site).</li>
+      <li>«&nbsp;Plus de neurones&nbsp;» n'est pas toujours mieux : un réseau trop gros pour ses données apprend par cœur (surapprentissage).</li>
+    </ul>
+    <h4>Version tableau</h4>
+    <p>Deux cadres. Dans chacun, des ronds au centre et un anneau de croix autour. À gauche, une seule droite qui coupe les ronds en deux : barrer. À droite, quatre droites en carré autour des ronds : cocher. Écrire «&nbsp;1 droite = 1 neurone&nbsp;».</p>
   </div>
 </section>
 

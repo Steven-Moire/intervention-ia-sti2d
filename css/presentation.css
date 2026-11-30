@@ -187,6 +187,7 @@ body.js .diapo.active {
 .schema [fill="#dcfce7"] { fill: var(--ok-fond); }
 .schema [fill="#9a1c1c"] { fill: var(--ko); }
 .schema [fill="#fde2e2"] { fill: var(--ko-fond); }
+.schema [fill="#92400e"] { fill: var(--alerte); }
 .schema [stroke="#ffffff"] { stroke: var(--fond); }
 .schema [stroke="#111827"] { stroke: var(--texte); }
 .schema [stroke="#374151"] { stroke: var(--texte-doux); }
