@@ -6,7 +6,7 @@
  *           N = notes de l'orateur, seulement en mode intervenant (?admin)
  * Boutons : parcours 1 h / 2 h, thème, aide (+ notes en mode intervenant)
  * Tactile : balayage gauche/droite
- * URL     : #12 ouvre la diapositive 12 ; ?admin = mode intervenant (bouton N) ;
+ * URL     : #12 ouvre la diapositive 12, #def-poids celle qui contient cet élément ; ?admin = mode intervenant (bouton N) ;
  *           ?parcours=1h|2h|complet (toujours présent dans l'adresse) et ?theme=clair|sombre
  *           fixent le réglage au chargement. Le parcours complet (autonomie) s'ouvre par un
  *           lien de la dernière diapositive, pas par le bouton.
@@ -132,12 +132,22 @@
     appliquerTheme(themeActuel() === "sombre" ? "clair" : "sombre");
   }
 
+  // #12 : douzième diapositive du parcours ; #def-poids : celle qui contient cet élément
+  // (index du glossaire, js/glossaire.js). Adresse inconnue : première diapositive.
   function lireHash() {
-    var n = parseInt(window.location.hash.replace("#", ""), 10);
-    if (isNaN(n)) {
-      return 0;
+    var brut = window.location.hash.replace("#", "");
+    var n = parseInt(brut, 10);
+    if (!isNaN(n)) {
+      return Math.min(Math.max(n - 1, 0), diapos.length - 1);
     }
-    return Math.min(Math.max(n - 1, 0), diapos.length - 1);
+    var cible = null;
+    try {
+      cible = brut ? document.getElementById(decodeURIComponent(brut)) : null;
+    } catch (e) {
+      cible = null; // adresse mal encodée (« #%E0 ») : traitée comme inconnue
+    }
+    var position = cible ? diapos.indexOf(cible.closest(".diapo")) : -1;
+    return position === -1 ? 0 : position;
   }
 
   // Étapes : éléments class="etape" révélés un à un par « suivante », dans l'ordre du document

@@ -325,6 +325,65 @@ body.js .etape-cachee {
   }
 }
 
+/* Termes « à retenir » : étoile devant le mot (dans la liste et dans l'index). Le texte
+   alternatif est lu par les lecteurs d'écran ; la première ligne sert aux navigateurs
+   qui ne le connaissent pas. */
+.glossaire .a-retenir dt::before,
+.index-glossaire .a-retenir a::before {
+  content: "★ ";
+  content: "★ " / "À retenir : ";
+}
+
+/* Diapositives de glossaire pleines en 1280×720 : espacements resserrés, et index + légende
+   sur une seule ligne (l'index ouvert prend toute la largeur). */
+.diapo > .contenu:has(> .glossaire) {
+  gap: 0.25em;
+}
+
+.glossaire-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 1.5em;
+  font-size: 0.7em;
+}
+
+.glossaire-legende {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.index-glossaire[open] {
+  flex-basis: 100%;
+}
+
+/* Terme atteint depuis l'index (js/glossaire.js) */
+.glossaire .repere {
+  border-radius: 0.3em;
+  background: var(--accent-fond);
+  box-shadow: 0 0 0 0.3em var(--accent-fond);
+}
+
+
+.index-glossaire summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.index-glossaire ul {
+  margin: 0.4em 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1em;
+}
+
+.index-glossaire a {
+  color: var(--accent);
+}
+
 /* Un terme se lit comme le texte autour ; sans JavaScript, rien ne le distingue. */
 .terme {
   display: inline;

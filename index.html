@@ -13,6 +13,7 @@
   <script src="js/liens.js"></script>
   <script src="js/presentation.js"></script>
   <script src="js/bulles.js"></script>
+  <script src="js/glossaire.js"></script>
 </head>
 <body>
 
@@ -1057,14 +1058,15 @@
   <div class="contenu">
     <p class="surtitre">Glossaire 1/4 · C'est quoi ?</p>
     <h2>Les mots de base</h2>
+    <div class="glossaire-outils"><p class="glossaire-legende"><span aria-hidden="true">★</span> = à retenir en priorité</p></div>
     <dl class="glossaire">
       <div><dt id="def-ia">Intelligence artificielle (IA)</dt><dd>Domaine qui cherche à faire faire à une machine des tâches qu'on associe à l'intelligence humaine : reconnaître, traduire, décider, jouer.</dd></div>
       <div><dt id="def-jeu-imitation">Jeu de l'imitation (test de Turing)</dt><dd>Proposé par Alan Turing en 1950 : si, en discutant par écrit, on ne distingue plus la machine d'un humain, peut-on dire qu'elle pense ?</dd></div>
       <div><dt id="def-code-main">Codé à la main</dt><dd>Un humain écrit lui-même toutes les règles du programme («&nbsp;si la température dépasse 30&nbsp;°C, alors…&nbsp;»).</dd></div>
-      <div><dt id="def-appris">Appris</dt><dd>Personne n'écrit le comportement : la machine le déduit d'exemples.</dd></div>
-      <div><dt id="def-donnee">Donnée</dt><dd>Information enregistrée qu'une machine peut traiter : une mesure, une photo, un texte, un clic.</dd></div>
+      <div class="a-retenir"><dt id="def-appris">Appris</dt><dd>Personne n'écrit le comportement : la machine le déduit d'exemples.</dd></div>
+      <div class="a-retenir"><dt id="def-donnee">Donnée</dt><dd>Information enregistrée qu'une machine peut traiter : une mesure, une photo, un texte, un clic.</dd></div>
       <div><dt id="def-exemple">Exemple</dt><dd>Donnée montrée à la machine pendant l'apprentissage, parfois avec la bonne réponse.</dd></div>
-      <div><dt id="def-modele">Modèle</dt><dd>Ce que produit l'apprentissage : un programme qui, devant une donnée nouvelle, donne une réponse (une prédiction).</dd></div>
+      <div class="a-retenir"><dt id="def-modele">Modèle</dt><dd>Ce que produit l'apprentissage : un programme qui, devant une donnée nouvelle, donne une réponse (une prédiction).</dd></div>
       <div><dt id="def-ia-etroite">IA étroite (ou faible)</dt><dd>Très forte sur une seule tâche précise, incapable du reste. Une IA «&nbsp;générale&nbsp;», capable de tout comme un humain, reste un sujet de recherche et de débat.</dd></div>
     </dl>
   </div>
@@ -1082,15 +1084,16 @@
   <div class="contenu">
     <p class="surtitre">Glossaire 2/4 · Comment ça apprend ?</p>
     <h2>Apprendre</h2>
+    <div class="glossaire-outils"><p class="glossaire-legende"><span aria-hidden="true">★</span> = à retenir en priorité</p></div>
     <dl class="glossaire">
       <div><dt id="def-machine-learning">Machine learning (apprentissage automatique)</dt><dd>Partie de l'IA où la machine apprend à partir d'exemples au lieu de suivre des règles écrites.</dd></div>
       <div><dt id="def-deep-learning">Deep learning (apprentissage profond)</dt><dd>Machine learning avec des réseaux de neurones à beaucoup de couches.</dd></div>
-      <div><dt id="def-entrainement">Entraînement</dt><dd>Phase où le modèle ajuste ses réglages, exemple après exemple, pour faire de moins en moins d'erreurs.</dd></div>
+      <div class="a-retenir"><dt id="def-entrainement">Entraînement</dt><dd>Phase où le modèle ajuste ses réglages, exemple après exemple, pour faire de moins en moins d'erreurs.</dd></div>
       <div><dt id="def-etiquette">Étiquette</dt><dd>La bonne réponse attachée à un exemple : «&nbsp;chat&nbsp;», «&nbsp;spam&nbsp;», «&nbsp;défaut&nbsp;».</dd></div>
       <div><dt id="def-supervise">Apprentissage supervisé</dt><dd>Apprendre avec des exemples étiquetés.</dd></div>
       <div><dt id="def-non-supervise">Apprentissage non supervisé</dt><dd>Apprendre sans réponse fournie : la machine regroupe ce qui se ressemble.</dd></div>
       <div><dt id="def-renforcement">Apprentissage par renforcement</dt><dd>Apprendre par essais : une récompense quand c'est bien, une pénalité sinon.</dd></div>
-      <div><dt id="def-prediction">Prédiction</dt><dd>La réponse du modèle pour une donnée nouvelle. C'est une estimation : elle peut être fausse.</dd></div>
+      <div class="a-retenir"><dt id="def-prediction">Prédiction</dt><dd>La réponse du modèle pour une donnée nouvelle. C'est une estimation : elle peut être fausse.</dd></div>
       <div><dt id="def-surapprentissage">Surapprentissage</dt><dd>Le modèle a «&nbsp;appris par cœur&nbsp;» : il réussit sur ses exemples mais se trompe sur des cas nouveaux. On le repère avec des exemples de test, mis de côté.</dd></div>
     </dl>
   </div>
@@ -1107,9 +1110,10 @@
   <div class="contenu">
     <p class="surtitre">Glossaire 3/4 · Sous le capot</p>
     <h2>Neurones et réseaux</h2>
+    <div class="glossaire-outils"><p class="glossaire-legende"><span aria-hidden="true">★</span> = à retenir en priorité</p></div>
     <dl class="glossaire">
       <div><dt id="def-neurone">Neurone artificiel</dt><dd>Petit calcul : il multiplie chaque entrée par un poids, additionne, puis l'activation décide de sa sortie.</dd></div>
-      <div><dt id="def-poids">Poids</dt><dd>Nombre réglable qui donne plus ou moins d'importance à une entrée. Apprendre, c'est ajuster les poids.</dd></div>
+      <div class="a-retenir"><dt id="def-poids">Poids</dt><dd>Nombre réglable qui donne plus ou moins d'importance à une entrée. Apprendre, c'est ajuster les poids.</dd></div>
       <div><dt id="def-activation">Activation</dt><dd>Règle qui décide «&nbsp;combien&nbsp;» le neurone s'allume selon la somme reçue.</dd></div>
       <div><dt id="def-reseau-neurones">Réseau de neurones</dt><dd>Des neurones rangés en couches : les sorties d'une couche sont les entrées de la suivante.</dd></div>
       <div><dt id="def-cnn">Réseau convolutif (CNN)</dt><dd>Réseau spécialisé dans les images : de petits filtres glissent sur l'image pour repérer des traits, puis des formes.</dd></div>
@@ -1131,9 +1135,10 @@
   <div class="contenu">
     <p class="surtitre">Glossaire 4/4 · Qu'est-ce que ça change ?</p>
     <h2>Enjeux</h2>
+    <div class="glossaire-outils"><p class="glossaire-legende"><span aria-hidden="true">★</span> = à retenir en priorité</p></div>
     <dl class="glossaire">
-      <div><dt id="def-biais">Biais</dt><dd>Un modèle reproduit les déséquilibres ou les erreurs de ses données.</dd></div>
-      <div><dt id="def-erreur-credible">Erreur crédible («&nbsp;hallucination&nbsp;»)</dt><dd>Réponse fausse donnée avec assurance. Plausible ne veut pas dire vrai.</dd></div>
+      <div class="a-retenir"><dt id="def-biais">Biais</dt><dd>Un modèle reproduit les déséquilibres ou les erreurs de ses données.</dd></div>
+      <div class="a-retenir"><dt id="def-erreur-credible">Erreur crédible («&nbsp;hallucination&nbsp;»)</dt><dd>Réponse fausse donnée avec assurance. Plausible ne veut pas dire vrai.</dd></div>
       <div><dt id="def-deepfake">Deepfake (hypertrucage)</dt><dd>Image, voix ou vidéo truquée par IA pour faire croire à quelque chose de faux.</dd></div>
       <div><dt id="def-donnees-personnelles">Données personnelles</dt><dd>Toute information liée à une personne : nom, photo, voix, position, messages.</dd></div>
       <div><dt id="def-rgpd">RGPD</dt><dd>Règlement européen, appliqué depuis 2018, qui encadre l'usage des données personnelles.</dd></div>
