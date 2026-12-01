@@ -484,7 +484,7 @@
     <ol>
       <li>On enregistre des semaines de vibrations d'une machine <strong>en bon état</strong>.</li>
       <li>Le <button type="button" class="terme" data-terme="modele">modèle</button> apprend à quoi ressemble le «&nbsp;normal&nbsp;».</li>
-      <li>Quand le signal s'en écarte, il prévient <strong>avant</strong> la panne : on change la pièce au bon moment.</li>
+      <li>Quand le signal s'en écarte, il donne l'alerte, souvent <strong>avant</strong> la panne : on change la pièce au bon moment.</li>
     </ol>
   </div>
   <div class="notes" role="note">
@@ -585,6 +585,7 @@
   <div class="notes" role="note">
     <ul>
       <li>Jeu : 3 min, tout le monde en même temps. Puis 7 min d'explication (parcours 1 h : 2 min de jeu, 5 min d'explication).</li>
+      <li><strong>Si retard (parcours 1 h)</strong> : on devrait arriver ici vers la 37<sup>e</sup> minute. Après la 40<sup>e</sup>, sauter le jeu (une phrase : «&nbsp;un modèle déjà entraîné sur des millions de dessins&nbsp;»), puis couper aussi les réseaux convolutifs, pour garder du temps pour les enjeux. Ne jamais couper le réseau de neurones, les enjeux ni les métiers.</li>
       <li><strong>Prédire avant de montrer</strong> (main levée, avant le QR code) : «&nbsp;Le réseau reconnaîtra-t-il mieux un dessin soigné et original, ou un dessin rapide et banal&nbsp;?&nbsp;» Réponse attendue : le banal. Il a appris sur des millions de dessins rapides : il reconnaît ce qui ressemble à la majorité, pas ce qui est «&nbsp;bien dessiné&nbsp;».</li>
       <li>Ce qu'on voit ici : un modèle <strong>déjà entraîné</strong> qui reconnaît. L'entraînement s'est fait avant, sur environ 50 millions de dessins étiquetés, dans 345 catégories (source : dépôt googlecreativelab/quickdraw-dataset, licence CC BY 4.0).</li>
       <li>Fin de partie : le site montre comment les autres joueurs ont dessiné le même mot. C'est la diversité des données d'entraînement. Biais : le modèle reconnaît bien les façons de dessiner les plus fréquentes, moins bien un dessin original. Même un humain qui dessine bien peut être « mal compris ».</li>
@@ -604,7 +605,7 @@
     <div class="colonnes deux">
       <div class="carte">
         <h3>Entraînement et test</h3>
-        <p>On met de côté une partie des exemples. Le <button type="button" class="terme" data-terme="modele">modèle</button> apprend sur les autres, puis on le teste sur ceux qu'il <strong>n'a jamais vus</strong>. C'est la seule façon de savoir s'il a vraiment appris.</p>
+        <p>On met de côté une partie des exemples. Le <button type="button" class="terme" data-terme="modele">modèle</button> apprend sur les autres, puis on le teste sur ceux qu'il <strong>n'a jamais vus</strong>. C'est ainsi qu'on vérifie s'il a vraiment appris.</p>
       </div>
       <div class="carte accent">
         <h3>Le surapprentissage</h3>
@@ -617,7 +618,7 @@
     <ul>
       <li>Parcours complet, en autonomie : la diapositive se lit seule.</li>
       <li>Vocabulaire : jeu d'entraînement, jeu de test, surapprentissage («&nbsp;overfitting&nbsp;»). Remède : plus d'exemples, plus variés.</li>
-      <li>Ne pas confondre deux problèmes. Surapprentissage : trop peu d'exemples, appris par cœur ; on le voit à l'<strong>écart</strong> entre l'erreur d'entraînement (basse) et l'erreur de test (haute). Biais de données : des exemples qui partagent un détail sans rapport (toujours le même mur) ; le modèle apprend ce détail, et ajouter des photos devant le même mur n'y change rien.</li>
+      <li>Ne pas confondre deux problèmes. Surapprentissage : des exemples appris par cœur, souvent parce qu'ils sont trop peu nombreux ou que le modèle est trop gros pour eux ; on le voit à l'<strong>écart</strong> entre l'erreur d'entraînement (basse) et l'erreur de test (haute). Biais de données : des exemples qui partagent un détail sans rapport (toujours le même mur) ; le modèle apprend ce détail, et ajouter des photos devant le même mur n'y change rien.</li>
     </ul>
     <h4>Version tableau</h4>
     <p>Deux tas de cartes : «&nbsp;entraînement&nbsp;» (80&nbsp;%) et «&nbsp;test&nbsp;» (20&nbsp;%). Dessiner deux courbes : l'erreur d'entraînement qui descend toujours, l'erreur de test qui remonte quand le modèle apprend par cœur.</p>
@@ -737,7 +738,7 @@
   <div class="notes" role="note">
     <ul>
       <li>Parcours 1 h : 2 min, sans démo. Montrer les couches et dire la boucle «&nbsp;prédire → mesurer l'erreur → corriger les poids → recommencer&nbsp;».</li>
-      <li>Vocabulaire : la correction des poids s'appelle la rétropropagation du gradient. Image : descendre une montagne dans le brouillard en suivant la pente.</li>
+      <li>Vocabulaire : la rétropropagation calcule dans quel sens corriger chaque poids ; la descente de gradient fait la correction, pas à pas. Image : descendre une montagne dans le brouillard en suivant la pente.</li>
     </ul>
     <h4>Démo Playground (parcours 2 h, environ 4 min)</h4>
     <p>Le lien ouvre déjà le bon réglage : cercle, X₁ et X₂, <strong>0 couche cachée</strong>, Tanh, learning rate 0.03. <strong>Tous les réglages techniques sont masqués</strong> : learning rate, activation, régularisation, batch, ratio, bruit, type de problème, choix des données, autres entrées. Restent : ▶, ↺, Epoch, les boutons + et −, X₁ et X₂, la sortie et sa «&nbsp;Training loss&nbsp;». Site en ligne : ouvrir l'onglet avant le cours.</p>
@@ -852,6 +853,7 @@
   <div class="notes" role="note">
     <ul>
       <li>Parcours 1 h : 1 min, seulement l'étape 2 de la démo (la fenêtre «&nbsp;Convolution&nbsp;»), ou la grille au tableau si le site n'est pas chargé.</li>
+      <li>Si retard (voir les notes de Quick, Draw!) : passer cette diapositive et aller aux enjeux.</li>
       <li>Plan B réseau : faire le calcul d'un filtre 3×3 sur une petite grille au tableau.</li>
       <li>La visualisation 3D d'Adam Harley (dessiner un chiffre, voir les neurones s'allumer) reste dans la diapositive Ressources : à tester chez soi.</li>
     </ul>
@@ -1164,7 +1166,7 @@
       <li>Phrase clé : «&nbsp;Tout ce qu'on a vu (exemples, entraînement, couches de neurones), vous pouvez le faire vous-mêmes.&nbsp;»</li>
       <li>Message : Quick, Draw! montrait un modèle déjà entraîné ; ici, c'est toi qui fournis les exemples et qui entraînes.</li>
       <li>Pour essayer : 2 ou 3 classes (ex. : main ouverte, poing, rien), au moins 50 à 100 images par classe (moins, et le modèle se trompe souvent), entraîner, tester.</li>
-      <li>Question piège : si toutes les photos «&nbsp;poing&nbsp;» sont prises devant un mur rouge, le modèle apprend… le mur. C'est un biais de données, pas du surapprentissage (apprendre par cœur trop peu d'exemples, voir la diapositive du parcours complet).</li>
+      <li>Question piège : si toutes les photos «&nbsp;poing&nbsp;» sont prises devant un mur rouge, le modèle apprend… le mur. C'est un biais de données, pas du surapprentissage (apprendre ses exemples par cœur, voir la diapositive du parcours complet).</li>
       <li>Service tiers : chacun vérifie ses conditions d'utilisation avant de s'en servir.</li>
     </ul>
     <h4>Version tableau</h4>

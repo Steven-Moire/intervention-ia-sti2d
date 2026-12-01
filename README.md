@@ -97,6 +97,11 @@ Puis ouvrir <http://localhost:8000>. Depuis un téléphone sur le même réseau 
 | 10. Métiers | 2 min | 5 min |
 | 11. Conclusion, questions, ressources (+ bonus Teachable Machine : 2 min s'il reste du temps, hors minutage) | 1 min (+ questions) | 9 min |
 
+**Si retard (parcours 1 h)** : le minutage ne laisse presque pas de marge (58 min). Le seuil
+est la 40<sup>e</sup> minute, à l'arrivée sur Quick, Draw! : au-delà, couper d'abord le jeu,
+puis la diapositive des réseaux convolutifs. Ne jamais couper le réseau de neurones, les
+enjeux ni les métiers.
+
 Au-delà de 2 h, les élèves continuent en autonomie avec le **parcours complet** (annoncé sur la dernière diapositive), les ressources de fin et les fiches « Pour aller plus loin ».
 
 Chaque section est un bloc `<section class="diapo" data-section="N">` réutilisable : on peut en déplacer, en supprimer ou en dupliquer sans toucher au JavaScript.
