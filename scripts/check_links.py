@@ -24,7 +24,7 @@ du système, parfois incomplètes sous Windows. La vérification TLS reste toujo
 from __future__ import annotations
 
 import argparse
-import io
+import os
 import re
 import ssl
 import sys
@@ -35,7 +35,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from config_liens import RACINE, TODO, lire_liens, resoudre
+from config_liens import RACINE, TODO, forcer_sortie_utf8, lire_liens, resoudre
 
 try:
     import certifi
@@ -114,16 +114,37 @@ def fichiers_a_verifier() -> list[Path]:
     return fichiers
 
 
+def casse_exacte(chemin: Path) -> bool:
+    """Vrai si chaque élément de chemin, sous RACINE, existe avec cette casse exacte.
+
+    Windows ignore la casse, GitHub Pages non : Image.PNG vers image.png passe ici
+    mais casse en ligne. On compare donc au vrai nom lu dans chaque dossier.
+    Faux pour un chemin hors de RACINE.
+    """
+    if chemin != RACINE and RACINE not in chemin.parents:
+        return False
+    dossier = RACINE
+    for partie in chemin.relative_to(RACINE).parts:
+        if not dossier.is_dir() or partie not in {enfant.name for enfant in dossier.iterdir()}:
+            return False
+        dossier = dossier / partie
+    return True
+
+
 def verifier_lien_local(source: Path, lien: str, cache_html: dict[Path, PageHtml]) -> str | None:
     """Retourne un message d'erreur si le lien relatif est cassé, sinon None."""
     morceaux = urlsplit(lien)
-    cible = source if not morceaux.path else (source.parent / unquote(morceaux.path)).resolve()
+    # normpath et non resolve : resolve redonne le vrai nom sous Windows et masquerait une casse fausse.
+    cible = source if not morceaux.path else Path(os.path.normpath(source.parent / unquote(morceaux.path)))
     if morceaux.path.endswith("/") or cible.is_dir():
         cible = cible / "index.html" if (cible / "index.html").exists() else cible / "README.md"
     if not cible.exists():
         return f"fichier introuvable : {lien}"
-    if RACINE not in cible.parents and cible != RACINE:
+    reelle = cible.resolve()  # suit les liens symboliques pour le contrôle « hors du dépôt »
+    if RACINE not in reelle.parents and reelle != RACINE:
         return f"lien hors du dépôt : {lien}"
+    if not casse_exacte(cible):
+        return f"majuscules/minuscules différentes du vrai nom (GitHub Pages les distingue) : {lien}"
     ancre = morceaux.fragment
     if ancre and cible.suffix == ".html":
         page = cache_html.setdefault(cible, analyser_html(cible))
@@ -212,15 +233,17 @@ def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     """Point d'entrée de la vérification."""
-    # Accents lisibles quand la sortie passe par un tube (Git Bash, redirection) sous Windows.
-    if isinstance(sys.stdout, io.TextIOWrapper):
-        sys.stdout.reconfigure(encoding="utf-8")
+    forcer_sortie_utf8()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--online", action="store_true", help="tester aussi les adresses externes")
     parser.add_argument("--strict", action="store_true", help="échouer s'il reste des TODO_URL")
     args = parser.parse_args(argv)
 
-    liens_config = lire_liens()
+    try:
+        liens_config = lire_liens()
+    except ValueError as erreur:
+        print(f"js/config.js illisible : {erreur}", file=sys.stderr)
+        return 1
     externes: set[str] = set()
     erreurs = verifier_fichiers(set(liens_config), externes)
 

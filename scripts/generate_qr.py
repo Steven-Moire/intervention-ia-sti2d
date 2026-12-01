@@ -15,10 +15,11 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+from collections.abc import Iterable
 from html import escape
 from pathlib import Path
 
-from config_liens import RACINE, lire_liens, resoudre
+from config_liens import RACINE, forcer_sortie_utf8, lire_liens, resoudre
 
 DOSSIER_QR = RACINE / "assets" / "qr"
 
@@ -61,14 +62,36 @@ def ecrire_a_completer(label: str, destination: Path) -> None:
     destination.write_text(_GABARIT_A_COMPLETER.format(label=escape(label)), encoding="utf-8")
 
 
+def qr_orphelins(dossier: Path, cles: Iterable[str]) -> list[Path]:
+    """SVG de dossier dont la clé n'existe plus dans js/config.js, triés par nom."""
+    if not dossier.is_dir():
+        return []
+    connues = set(cles)
+    return sorted(svg for svg in dossier.glob("*.svg") if svg.is_file() and svg.stem not in connues)
+
+
+def signaler_orphelins(orphelins: list[Path]) -> None:
+    """Affiche les SVG orphelins. Ne les supprime jamais : c'est à l'intervenant de décider."""
+    if not orphelins:
+        return
+    print(f"\nSVG sans clé dans js/config.js ({len(orphelins)}), à supprimer à la main s'ils ne servent plus :")
+    for svg in orphelins:
+        print(f"  - {svg.relative_to(RACINE).as_posix()}")
+
+
 def main() -> int:
     """Point d'entrée : génère un SVG par clé de window.LIENS."""
+    forcer_sortie_utf8()
     if importlib.util.find_spec("qrcode") is None:
         print("La bibliothèque qrcode manque : pip install -r scripts/requirements.txt", file=sys.stderr)
         return 1
 
+    try:
+        liens = lire_liens()
+    except ValueError as erreur:
+        print(f"js/config.js illisible : {erreur}", file=sys.stderr)
+        return 1
     DOSSIER_QR.mkdir(parents=True, exist_ok=True)
-    liens = lire_liens()
     a_completer: list[str] = []
     for cle, lien in liens.items():
         destination = DOSSIER_QR / f"{cle}.svg"
@@ -84,6 +107,7 @@ def main() -> int:
     print(f"\n{len(liens)} fichiers écrits dans {DOSSIER_QR.relative_to(RACINE)}")
     if a_completer:
         print("Clés encore en TODO_URL : " + ", ".join(a_completer))
+    signaler_orphelins(qr_orphelins(DOSSIER_QR, liens))
     return 0
 
 
