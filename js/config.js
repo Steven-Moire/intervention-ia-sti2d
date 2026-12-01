@@ -82,5 +82,60 @@ window.LIENS = {
     label: "Réseau de neurones en 3D (chiffres MNIST)",
     url: "https://adamharley.com/nn_vis/cnn/3d.html",
     credit: "Adam W. Harley"
+  },
+  "source-turing": {
+    label: "Turing, « Computing Machinery and Intelligence », revue Mind, 1950",
+    url: "https://doi.org/10.1093/mind/LIX.236.433",
+    credit: "Alan Turing"
+  },
+  "source-dartmouth": {
+    label: "Proposition du projet de Dartmouth sur l'intelligence artificielle, 1955 (rééditée dans AI Magazine, 2006)",
+    url: "https://ojs.aaai.org/index.php/aimagazine/article/view/1904",
+    credit: "J. McCarthy, M. Minsky, N. Rochester, C. Shannon"
+  },
+  "source-gardner": {
+    label: "Théorie des intelligences multiples (résumé Wikipédia)",
+    url: "https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_intelligences_multiples",
+    credit: "Contributeurs de Wikipédia"
+  },
+  "source-deep-blue": {
+    label: "IBM, histoire de Deep Blue",
+    url: "https://www.ibm.com/history/deep-blue",
+    credit: "IBM"
+  },
+  "source-alexnet": {
+    label: "Krizhevsky, Sutskever, Hinton, « ImageNet Classification with Deep Convolutional Neural Networks », NeurIPS 2012",
+    url: "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    credit: "A. Krizhevsky, I. Sutskever, G. Hinton"
+  },
+  "source-quick-draw-donnees": {
+    label: "Données de Quick, Draw! (licence CC BY 4.0)",
+    url: "https://github.com/googlecreativelab/quickdraw-dataset",
+    credit: "Google Creative Lab"
+  },
+  "source-anaconda-2020": {
+    label: "Anaconda, « 2020 State of Data Science »",
+    url: "https://know.anaconda.com/rs/387-XNW-688/images/Anaconda-SODS-Report-2020-Final.pdf",
+    credit: "Anaconda"
+  },
+  "source-anaconda-2022": {
+    label: "Anaconda, « 2022 State of Data Science Report »",
+    url: "https://know.anaconda.com/rs/387-XNW-688/images/ANA_2022SODSReport.pdf",
+    credit: "Anaconda"
+  },
+  "source-aie": {
+    label: "Agence internationale de l'énergie, « Energy and AI », 2025",
+    url: "https://www.iea.org/reports/energy-and-ai",
+    credit: "Agence internationale de l'énergie"
+  },
+  "source-rgpd": {
+    label: "Règlement (UE) 2016/679 (RGPD)",
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=fr",
+    credit: "Union européenne"
+  },
+  "source-reglement-ia": {
+    label: "Règlement (UE) 2024/1689 sur l'intelligence artificielle",
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=fr",
+    credit: "Union européenne"
   }
 };

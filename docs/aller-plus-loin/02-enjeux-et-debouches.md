@@ -21,7 +21,7 @@
 - **La cybersécurité.** Une machine connectée peut être attaquée.
 - **La dépendance.** Les grands modèles appartiennent à peu d'entreprises. Changer de fournisseur peut coûter cher.
 
-> **À retenir :** dans un projet d'IA, la plus grande partie du temps passe sur les données (les collecter, les trier, les vérifier), pas sur le modèle.
+> **À retenir :** dans un projet d'IA, on passe plus de temps sur les données (les charger, les trier, les nettoyer) que sur le modèle. Dans des enquêtes auprès de spécialistes des données, c'est environ 40 à 45 % de leur temps, contre 25 à 35 % pour les modèles. *Source : Anaconda, enquêtes « State of Data Science » 2020 et 2022 (temps déclaré par les personnes interrogées).*
 
 ## 2. Dans la société
 

@@ -9,7 +9,7 @@
  * URL     : #12 ouvre la diapositive 12, #def-poids celle qui contient cet élément ; ?admin = mode intervenant (bouton N) ;
  *           ?parcours=1h|2h|complet (toujours présent dans l'adresse) et ?theme=clair|sombre
  *           fixent le réglage au chargement. Le parcours complet (autonomie) s'ouvre par un
- *           lien de la dernière diapositive, pas par le bouton.
+ *           lien de la diapositive #ressources, pas par le bouton.
  */
 (function () {
   "use strict";
