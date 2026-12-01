@@ -117,8 +117,13 @@ body {
   cursor: default;
 }
 
+/* Boutons non retenus : inactifs mais lisibles (pas d'opacité, contraste ≥ 4,5:1).
+   Texte --texte-doux sur --fond-doux ≈ 9,4:1 en clair, 9,9:1 en sombre ; la bordure
+   garde sa couleur et passe en pointillés pour signaler l'inactivité. */
 .bouton:disabled:not(.juste):not(.faux) {
-  opacity: 0.45;
+  background: var(--fond-doux);
+  color: var(--texte-doux);
+  border-style: dashed;
 }
 
 .correction {

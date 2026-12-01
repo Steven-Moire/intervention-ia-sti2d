@@ -137,8 +137,11 @@
   color: var(--texte);
 }
 
+/* Le choix retenu reste plein, au-dessus du style « inactif » de quiz.css. */
 .bouton.choisi:disabled:not(.juste):not(.faux) {
-  opacity: 1;
+  background: var(--accent-fond);
+  color: var(--texte);
+  border-style: solid;
 }
 
 /* L'attribut hidden doit l'emporter sur display: grid de .choix (écran « surprise »). */
