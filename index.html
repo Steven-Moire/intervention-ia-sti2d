@@ -885,26 +885,29 @@
       <svg class="schema" viewBox="0 0 1000 250" role="img" aria-labelledby="llm-titre">
         <title id="llm-titre">Le modèle complète «&nbsp;Le chat dort sur le…&nbsp;» : canapé 41&nbsp;%, lit 27&nbsp;%, toit 9&nbsp;%, autres mots 23&nbsp;% (chiffres inventés pour l'exemple)</title>
         <text x="20" y="138" font-size="36" font-weight="700" fill="#111827">Le chat dort sur le…</text>
-        <g font-size="28" fill="#111827">
-          <text x="440" y="62">canapé</text><text x="440" y="117">lit</text><text x="440" y="172">toit</text><text x="440" y="227">autres</text>
-          <text x="882" y="62">41&nbsp;%</text><text x="784" y="117">27&nbsp;%</text><text x="658" y="172">9&nbsp;%</text><text x="756" y="227">23&nbsp;%</text>
-        </g>
-        <rect x="580" y="36" width="287" height="34" rx="6" fill="#1d4ed8"/>
-        <g fill="#dbe6ff" stroke="#1d4ed8" stroke-width="2">
-          <rect x="580" y="91" width="189" height="34" rx="6"/><rect x="580" y="146" width="63" height="34" rx="6"/><rect x="580" y="201" width="161" height="34" rx="6"/>
+        <g class="etape">
+          <g font-size="28" fill="#111827">
+            <text x="440" y="62">canapé</text><text x="440" y="117">lit</text><text x="440" y="172">toit</text><text x="440" y="227">autres</text>
+            <text x="882" y="62">41&nbsp;%</text><text x="784" y="117">27&nbsp;%</text><text x="658" y="172">9&nbsp;%</text><text x="756" y="227">23&nbsp;%</text>
+          </g>
+          <rect x="580" y="36" width="287" height="34" rx="6" fill="#1d4ed8"/>
+          <g fill="#dbe6ff" stroke="#1d4ed8" stroke-width="2">
+            <rect x="580" y="91" width="189" height="34" rx="6"/><rect x="580" y="146" width="63" height="34" rx="6"/><rect x="580" y="201" width="161" height="34" rx="6"/>
+          </g>
         </g>
       </svg>
-      <ul>
+      <ul class="etape">
         <li>Entraîné sur d'<strong>énormes quantités de textes</strong> à deviner le morceau de mot suivant.</li>
         <li>Il écrit <strong>mot après mot</strong>, en choisissant parmi les suites les plus probables.</li>
         <li>C'est un <strong><button type="button" class="terme" data-terme="reseau-neurones">réseau de neurones</button> géant</strong> : des milliards de <button type="button" class="terme" data-terme="poids">poids</button>, comme ceux du neurone.</li>
       </ul>
     </div>
-    <p class="carte accent"><strong>Plausible</strong> ne veut pas dire <strong>vrai</strong> : il peut <button type="button" class="terme" data-terme="erreur-credible">inventer une réponse</button> avec assurance. À toi de vérifier.</p>
+    <p class="carte accent etape"><strong>Plausible</strong> ne veut pas dire <strong>vrai</strong> : il peut <button type="button" class="terme" data-terme="erreur-credible">inventer une réponse</button> avec assurance. À toi de vérifier.</p>
   </div>
   <div class="notes" role="note">
     <ul>
       <li>10 min, parcours 2 h. Faire jouer la salle d'abord : «&nbsp;Il était une…&nbsp;» → tout le monde complète «&nbsp;fois&nbsp;». «&nbsp;Vous venez de faire comme le modèle : prédire la suite la plus probable.&nbsp;»</li>
+      <li>Au clic : la diapositive s'ouvre sur «&nbsp;Le chat dort sur le…&nbsp;» seul → la salle propose → 1er clic : les barres → 2e clic : les trois points → 3e clic : «&nbsp;Plausible ne veut pas dire vrai&nbsp;».</li>
       <li>Les pourcentages du schéma sont inventés pour l'exemple. En réalité, le modèle découpe le texte en morceaux de mots («&nbsp;tokens&nbsp;») et calcule une probabilité pour chacun des dizaines de milliers de morceaux possibles.</li>
       <li>Ensuite, le modèle est réglé avec l'aide d'humains pour répondre de façon utile et polie. Exemples d'assistants (il en existe beaucoup) : ChatGPT, Le Chat, Gemini, Claude… Chacun a ses conditions d'âge et ses versions gratuites ou payantes.</li>
       <li>Lien avec les enjeux qui suivent : «&nbsp;erreurs crédibles&nbsp;» = le modèle produit du plausible, il ne vérifie rien par lui-même (sauf s'il est relié à un outil de recherche).</li>
@@ -943,7 +946,7 @@
     <p class="surtitre">Question 3 · Qu'est-ce que ça change&nbsp;?</p>
     <h2>Dans l'industrie</h2>
     <div class="colonnes deux">
-      <div class="carte ok">
+      <div class="carte ok etape">
         <h3>Ce que ça apporte</h3>
         <ul>
           <li>Contrôle qualité par caméra.</li>
@@ -952,7 +955,7 @@
           <li>Aide à la conception, robots plus adaptables.</li>
         </ul>
       </div>
-      <div class="carte ko">
+      <div class="carte ko etape">
         <h3>Points de vigilance</h3>
         <ul>
           <li>Il faut des <button type="button" class="terme" data-terme="donnee">données</button> fiables… et beaucoup.</li>
@@ -965,6 +968,7 @@
   </div>
   <div class="notes" role="note">
     <ul>
+      <li>Au clic : la diapositive s'ouvre sur la question seule. «&nbsp;Qu'est-ce que l'IA peut apporter dans une usine, un bâtiment ?&nbsp;» → idées de la salle → 1er clic : «&nbsp;Ce que ça apporte&nbsp;», on compare. «&nbsp;Et qu'est-ce qui peut coincer ?&nbsp;» → débat → 2e clic : «&nbsp;Points de vigilance&nbsp;».</li>
       <li>Exemple vécu de l'intervenant si possible (projet industriel, sans nommer de client).</li>
       <li>Message : dans 80 % d'un projet IA, on travaille sur les données, pas sur le modèle.</li>
     </ul>
