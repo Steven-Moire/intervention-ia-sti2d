@@ -84,7 +84,7 @@
   padding: 0;
   margin: 0.6rem 0 0.8rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: 0.3rem 0.8rem;
   font-variant-numeric: tabular-nums;
 }
@@ -123,4 +123,20 @@
 
 .liens-jeux a {
   font-weight: 700;
+}
+
+.choix.options-longues .bouton {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bouton.choisi {
+  background: var(--accent-fond);
+  border-color: var(--accent);
+  color: var(--texte);
+}
+
+.bouton.choisi:disabled:not(.juste):not(.faux) {
+  opacity: 1;
 }

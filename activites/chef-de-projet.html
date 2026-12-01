@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chef de projet : la caméra de l'usine</title>
+  <meta name="description" content="Jeu de rôle : installe une caméra de contrôle qualité avec de l'IA, en 6 décisions. Fonctionne hors ligne, rien n'est envoyé.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <link rel="stylesheet" href="../css/jeux.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/liens.js"></script>
+  <script src="../js/chef-projet-donnees.js"></script>
+  <script src="../js/chef-projet.js"></script>
+</head>
+<body>
+<main class="quiz">
+
+  <header class="quiz-entete">
+    <h1>Chef de projet : la caméra de l'usine</h1>
+    <p class="critere">Six décisions pour installer une IA dans une usine. Aucun choix n'est parfait : chacun a un prix.</p>
+  </header>
+
+  <noscript>
+    <p class="carte-quiz">Ce jeu a besoin de JavaScript. Tu trouveras une version écrite dans la fiche « Enjeux et débouchés ».</p>
+  </noscript>
+
+  <section id="ecran-accueil" class="carte-quiz" hidden>
+    <p><strong>Environ 15 minutes.</strong> Tu es chef de projet. Ton usine veut une caméra qui repère les pièces rayées.</p>
+    <p>Tes décisions suivent la chaîne d'information : <strong>acquérir</strong> (les données), <strong>traiter</strong> (où calculer), <strong>communiquer</strong> (l'alerte), puis les personnes et la durée.</p>
+    <p>Quatre jauges, de 0 à 5 (plus, c'est mieux) :</p>
+    <ul>
+      <li><strong>Qualité</strong> : la caméra repère-t-elle les bons défauts ?</li>
+      <li><strong>Budget</strong> : l'argent qu'il te reste.</li>
+      <li><strong>Sobriété</strong> : peu d'énergie et de matière gâchée.</li>
+      <li><strong>Confiance</strong> : celle des salariés et des clients.</li>
+    </ul>
+    <p class="petit">Les jauges donnent des ordres de grandeur pour réfléchir, pas des mesures. Pas de score : à la fin, un bilan de ce que tes choix ont changé. Rien n'est enregistré ni envoyé.</p>
+    <button type="button" class="bouton principal" id="bouton-commencer">Commencer</button>
+  </section>
+
+  <section id="ecran-etape" class="carte-quiz" hidden aria-live="polite">
+    <div class="quiz-progression">
+      <span id="etape-progression">Étape 1 / 6</span>
+    </div>
+    <div class="barre" aria-hidden="true"><div id="barre-quiz"></div></div>
+    <ul class="jauges" id="jauges"></ul>
+    <h2 id="etape-titre">…</h2>
+    <p id="etape-texte" class="detail">…</p>
+
+    <div class="choix colonne options-longues" id="etape-options"></div>
+
+    <div id="etape-resultat" class="correction" hidden>
+      <p id="etape-consequence">…</p>
+      <ul class="effets" id="etape-effets"></ul>
+      <button type="button" class="bouton principal" id="bouton-suivant">Suivant</button>
+    </div>
+  </section>
+
+  <section id="ecran-bilan" class="carte-quiz" hidden>
+    <h2 id="titre-bilan">Ton bilan</h2>
+    <ul class="jauges" id="jauges-bilan"></ul>
+    <h3>Ce que tes choix ont changé</h3>
+    <ul id="bilan-liste"></ul>
+    <h3>À toi de réfléchir</h3>
+    <p id="bilan-question" class="question-ouverte">…</p>
+    <h3>Les métiers que tu as croisés</h3>
+    <p>Technicien·ne en instrumentation (la caméra et le capteur), data scientist (les données et le seuil), développeur·se en systèmes embarqués (le modèle dans la caméra), juriste du numérique (le RGPD et le règlement européen), technicien·ne de maintenance (l'entretien).</p>
+    <button type="button" class="bouton principal" id="bouton-rejouer">Rejouer autrement</button>
+    <div class="liens-jeux">
+      <a href="feux-du-reglement.html">Version courte (5 min) : feu rouge, orange ou vert ?</a>
+    </div>
+  </section>
+
+  <p class="pied"><a data-lien="aller-plus-loin" href="../docs/aller-plus-loin/README.md">Retour aux fiches</a> · <a href="../index.html">La présentation</a></p>
+</main>
+</body>
+</html>

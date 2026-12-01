@@ -59,6 +59,8 @@ Le règlement s'applique par étapes : les interdictions depuis février 2025, l
 ## 4. À toi de juger
 
 > 🎮 **Version jeu, 5 minutes :** [Feu rouge, orange ou vert ?](https://steven-moire.github.io/intervention-ia-sti2d/activites/feux-du-reglement.html), 9 usages de l'IA à classer selon le règlement européen. Sans compte, rien n'est envoyé. Si le lien ne marche pas, ouvre le fichier `activites/feux-du-reglement.html` du dépôt, ou fais la version écrite ci-dessous.
+>
+> 🏭 **Pour creuser, 15 minutes :** [Chef de projet : la caméra de l'usine](https://steven-moire.github.io/intervention-ia-sti2d/activites/chef-de-projet.html). Six décisions pour installer une IA dans une usine (données, calcul, alerte, salariés, entretien). Aucun choix n'est parfait : à la fin, un bilan de ce que tes choix ont changé.
 
 Pour chaque situation, cherche quatre choses :
 1. Qu'est-ce que ça apporte ?
@@ -100,7 +102,7 @@ Puis ouvre la réponse pour comparer. Il n'y a pas toujours une seule bonne rép
 - **Apport :** une explication à toute heure, reformulée à ta demande.
 - **Risque :** des erreurs dites avec assurance ; tu recopies sans comprendre.
 - **Niveau :** **transparence**. Le site doit te dire que tu parles à une machine.
-- **Sans IA ?** Le manuel, un camarade, ton professeur. Et dans tous les cas : vérifier et refaire seul.
+- **Sans IA ?** Le manuel, un camarade, ton professeur. Et dans tous les cas : vérifier, puis refaire sans aide.
 
 </details>
 

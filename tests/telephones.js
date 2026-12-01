@@ -104,7 +104,7 @@ async function testerPresentation(nav, largeur, hauteur, police) {
   return problemes;
 }
 
-const ACTIVITES = ["ia-ou-pas-ia.html", "feux-du-reglement.html"];
+const ACTIVITES = ["ia-ou-pas-ia.html", "feux-du-reglement.html", "chef-de-projet.html"];
 
 async function testerQuiz(nav, largeur, hauteur) {
   const problemes = [];

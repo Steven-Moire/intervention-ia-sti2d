@@ -15,13 +15,15 @@ intervention-ia-sti2d/
 ├── index.html                  présentation (le cœur du projet)
 ├── activites/
 │   ├── ia-ou-pas-ia.html       mini-quiz sur téléphone
-│   └── feux-du-reglement.html  jeu de la fiche 2 : usages de l'IA et règlement européen
+│   ├── feux-du-reglement.html  jeu de la fiche 2 : usages de l'IA et règlement européen
+│   └── chef-de-projet.html     jeu de rôle de la fiche 2 : la caméra de l'usine
 ├── css/                        commun.css, presentation.css (+ impression), quiz.css, jeux.css
 ├── js/
 │   ├── config.js               TOUS les liens externes (à compléter : TODO_URL)
 │   ├── liens.js                applique config.js aux pages
 │   ├── presentation.js         navigation de la présentation
 │   ├── feux-donnees.js, feux.js   situations et logique du jeu « Feu rouge, orange ou vert ? »
+│   ├── chef-projet-donnees.js, chef-projet.js   histoire et logique du jeu « Chef de projet »
 │   ├── quiz-donnees.js         les 12 objets du quiz
 │   └── quiz.js                 logique du quiz
 ├── assets/

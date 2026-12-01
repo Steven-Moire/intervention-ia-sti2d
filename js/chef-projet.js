@@ -1,0 +1,207 @@
+/*
+ * chef-projet.js — logique du jeu « Chef de projet : la caméra de l'usine ».
+ * Tout se passe dans le navigateur : aucun serveur, aucun stockage, aucun envoi.
+ */
+(function () {
+  "use strict";
+
+  var DEPART = 3;
+  var MAX = 5;
+
+  var etat = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function jauges() {
+    return window.CHEF_PROJET_JAUGES || [];
+  }
+
+  function etapes() {
+    return window.CHEF_PROJET_ETAPES || [];
+  }
+
+  function etatInitial() {
+    var valeurs = {};
+    jauges().forEach(function (j) {
+      valeurs[j.cle] = DEPART;
+    });
+    return { index: 0, valeurs: valeurs, drapeaux: [], bilans: [], evenementsEnAttente: [] };
+  }
+
+  function montrerEcran(id) {
+    ["ecran-accueil", "ecran-etape", "ecran-bilan"].forEach(function (e) {
+      $(e).hidden = e !== id;
+    });
+  }
+
+  function borner(v) {
+    return Math.max(0, Math.min(MAX, v));
+  }
+
+  function appliquer(effets) {
+    var copie = Object.assign({}, etat.valeurs);
+    Object.keys(effets).forEach(function (cle) {
+      copie[cle] = borner(copie[cle] + effets[cle]);
+    });
+    etat.valeurs = copie;
+  }
+
+  function points(v) {
+    return "●".repeat(v) + "○".repeat(MAX - v);
+  }
+
+  function afficherJauges(liste) {
+    liste.textContent = "";
+    jauges().forEach(function (j) {
+      var v = etat.valeurs[j.cle];
+      var li = document.createElement("li");
+      var nom = document.createElement("span");
+      nom.textContent = j.nom;
+      var valeur = document.createElement("span");
+      valeur.className = "jauge-valeur";
+      var symboles = document.createElement("span");
+      symboles.setAttribute("aria-hidden", "true");
+      symboles.textContent = points(v) + " ";
+      valeur.appendChild(symboles);
+      valeur.appendChild(document.createTextNode(v + "/" + MAX));
+      li.appendChild(nom);
+      li.appendChild(valeur);
+      liste.appendChild(li);
+    });
+  }
+
+  function afficherEffets(effets) {
+    var liste = $("etape-effets");
+    liste.textContent = "";
+    jauges().forEach(function (j) {
+      var d = effets[j.cle];
+      if (!d) {
+        return;
+      }
+      var li = document.createElement("li");
+      li.textContent = j.nom + " " + (d > 0 ? "▲ +" + d : "▼ " + d);
+      liste.appendChild(li);
+    });
+  }
+
+  function preparerEcran(titre, surtitre, texte) {
+    $("etape-progression").textContent = surtitre;
+    $("barre-quiz").style.width = (etat.index / etapes().length) * 100 + "%";
+    $("etape-titre").textContent = titre;
+    $("etape-texte").textContent = texte;
+    $("etape-resultat").hidden = true;
+    afficherJauges($("jauges"));
+    montrerEcran("ecran-etape");
+  }
+
+  function creerBoutonOption(option) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "bouton";
+    b.textContent = option.choix;
+    b.addEventListener("click", function () {
+      choisir(option, b);
+    });
+    return b;
+  }
+
+  function afficherEtape() {
+    var e = etapes()[etat.index];
+    var total = etapes().length;
+    preparerEcran(e.titre, "Étape " + (etat.index + 1) + " / " + total + " · " + e.chaine, e.texte);
+    var options = $("etape-options");
+    options.textContent = "";
+    e.options.forEach(function (o) {
+      options.appendChild(creerBoutonOption(o));
+    });
+    options.hidden = false;
+    $("etape-titre").focus();
+  }
+
+  function montrerResultat(consequence, effets) {
+    appliquer(effets);
+    $("etape-consequence").textContent = consequence;
+    afficherEffets(effets);
+    afficherJauges($("jauges"));
+    $("etape-resultat").hidden = false;
+    $("etape-consequence").focus();
+  }
+
+  function choisir(option, bouton) {
+    document.querySelectorAll("#etape-options button").forEach(function (b) {
+      b.disabled = true;
+      if (b === bouton) {
+        b.classList.add("choisi");
+      }
+    });
+    if (option.drapeau) {
+      etat.drapeaux = etat.drapeaux.concat(option.drapeau);
+    }
+    etat.bilans = etat.bilans.concat(option.bilan);
+    var numero = etat.index + 1;
+    etat.evenementsEnAttente = (window.CHEF_PROJET_EVENEMENTS || []).filter(function (ev) {
+      return ev.apresEtape === numero && etat.drapeaux.indexOf(ev.siDrapeau) !== -1;
+    });
+    montrerResultat(option.consequence, option.effets);
+  }
+
+  function afficherEvenement(ev) {
+    preparerEcran(ev.titre, "Pendant ce temps…", ev.texte);
+    $("etape-options").hidden = true;
+    etat.bilans = etat.bilans.concat(ev.bilan);
+    montrerResultat("Ce que ça change :", ev.effets);
+  }
+
+  function jaugeLaPlusBasse() {
+    return jauges().reduce(function (min, j) {
+      return etat.valeurs[j.cle] < etat.valeurs[min.cle] ? j : min;
+    }).cle;
+  }
+
+  function afficherBilan() {
+    afficherJauges($("jauges-bilan"));
+    var liste = $("bilan-liste");
+    liste.textContent = "";
+    etat.bilans.forEach(function (phrase) {
+      var li = document.createElement("li");
+      li.textContent = phrase;
+      liste.appendChild(li);
+    });
+    $("bilan-question").textContent = (window.CHEF_PROJET_QUESTIONS || {})[jaugeLaPlusBasse()] || "";
+    $("barre-quiz").style.width = "100%";
+    montrerEcran("ecran-bilan");
+    $("titre-bilan").focus();
+  }
+
+  function suivant() {
+    if (etat.evenementsEnAttente.length) {
+      var ev = etat.evenementsEnAttente[0];
+      etat.evenementsEnAttente = etat.evenementsEnAttente.slice(1);
+      afficherEvenement(ev);
+      return;
+    }
+    etat.index += 1;
+    if (etat.index < etapes().length) {
+      afficherEtape();
+    } else {
+      afficherBilan();
+    }
+  }
+
+  function commencer() {
+    etat = etatInitial();
+    afficherEtape();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["etape-titre", "etape-consequence", "titre-bilan"].forEach(function (id) {
+      $(id).setAttribute("tabindex", "-1");
+    });
+    $("bouton-commencer").addEventListener("click", commencer);
+    $("bouton-rejouer").addEventListener("click", commencer);
+    $("bouton-suivant").addEventListener("click", suivant);
+    montrerEcran("ecran-accueil");
+  });
+})();
