@@ -41,3 +41,4 @@ Tu peux lire les fiches dans l'ordre, ou seulement celle qui t'intéresse : les 
 - [Retour à la présentation](https://steven-moire.github.io/intervention-ia-sti2d/)
 - [Activité « IA ou pas IA ? »](https://steven-moire.github.io/intervention-ia-sti2d/activites/ia-ou-pas-ia.html)
 - Pour les professeurs : [fiche enseignant « Un réseau de neurones qui apprend la couverture wifi »](../enseignant/defi-reseau-de-neurones.md)
+- Pour les professeurs : [fiche enseignant « Vote et débat : les usages de l'IA »](../enseignant/vote-et-debat-usages-de-l-ia.md), pour animer les deux jeux de la fiche 2 en classe entière
