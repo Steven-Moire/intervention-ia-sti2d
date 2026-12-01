@@ -206,3 +206,8 @@ body {
   text-align: center;
   margin-top: 1.5rem;
 }
+
+/* L'attribut hidden doit l'emporter sur display: block de .bouton (« Reprendre ma partie »). */
+.bouton[hidden] {
+  display: none;
+}

@@ -9,6 +9,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/commun.css">
   <link rel="stylesheet" href="../css/quiz.css">
+  <script src="../js/partie.js"></script>
   <script src="../js/quiz-donnees.js"></script>
   <script src="../js/quiz.js"></script>
 </head>
@@ -26,7 +27,8 @@
 
   <section id="ecran-accueil" class="carte-quiz" hidden>
     <p>12 objets du quotidien. Pour chacun, choisis <strong>IA</strong> ou <strong>Pas IA</strong>, puis lis la correction.</p>
-    <p class="petit">Ton score reste sur ton téléphone : rien n'est envoyé, aucune inscription.</p>
+    <p class="petit">Ta partie reste dans cet onglet, pour la reprendre si la page se recharge. Elle s'efface quand tu le fermes. Rien n'est envoyé, aucune inscription.</p>
+    <button type="button" class="bouton principal" id="bouton-reprendre" hidden>Revenir à ma partie</button>
     <button type="button" class="bouton principal" id="bouton-commencer">Commencer</button>
   </section>
 

@@ -1,6 +1,7 @@
 /*
  * quiz.js — logique de l'activité « IA ou pas IA ? ».
- * Tout se passe dans le navigateur : aucun serveur, aucun stockage, aucun envoi.
+ * Tout se passe dans le navigateur : aucun serveur, aucun envoi. La partie en cours est
+ * gardée dans l'onglet pour être reprise (voir partie.js), effacée à sa fermeture.
  */
 (function () {
   "use strict";
@@ -10,7 +11,13 @@
     "pas-ia": "Codé à la main"
   };
 
-  var etat = { index: 0, score: 0, reponses: [] };
+  var CLE = "quiz";
+
+  var etat = nouvelEtat();
+
+  function nouvelEtat() {
+    return { index: 0, score: 0, reponses: [], choix: [] };
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -43,14 +50,23 @@
     $("question-titre").focus();
   }
 
-  function repondre(bouton) {
+  /* Met à jour le score et garde le choix, sans toucher à l'affichage (sert aussi à rejouer).
+     Renvoie vrai si la réponse est juste. */
+  function noter(choix) {
     var q = objets()[etat.index];
-    var choix = bouton.getAttribute("data-reponse");
     var correct = choix === q.reponse;
     if (correct) {
       etat.score += 1;
     }
     etat.reponses.push({ objet: q.objet, correct: correct, reponse: q.reponse });
+    etat.choix = etat.choix.concat(choix);
+    window.Partie.ecrire(CLE, etat.choix);
+    return correct;
+  }
+
+  function repondre(bouton) {
+    var q = objets()[etat.index];
+    var correct = noter(bouton.getAttribute("data-reponse"));
 
     document.querySelectorAll("#choix button").forEach(function (b) {
       b.disabled = true;
@@ -119,13 +135,51 @@
   }
 
   function commencer() {
-    etat = { index: 0, score: 0, reponses: [] };
+    window.Partie.effacer(CLE);
+    etat = nouvelEtat();
     afficherQuestion();
+  }
+
+  function boutonChoix(choix) {
+    return document.querySelector('#choix button[data-reponse="' + choix + '"]');
+  }
+
+  function partieGardee() {
+    return window.Partie.lireChoix(CLE, objets().length, function (choix) {
+      return typeof choix === "string" && boutonChoix(choix) !== null;
+    });
+  }
+
+  /* Rejoue les choix gardés, puis réaffiche la dernière question avec sa correction. */
+  function reprendre() {
+    var choix = partieGardee();
+    if (!choix) {
+      commencer();
+      return;
+    }
+    etat = nouvelEtat();
+    choix.slice(0, -1).forEach(function (c) {
+      noter(c);
+      etat.index += 1;
+    });
+    afficherQuestion();
+    repondre(boutonChoix(choix[choix.length - 1]));
+  }
+
+  function proposerReprise() {
+    var choix = partieGardee();
+    if (!choix) {
+      return;
+    }
+    $("bouton-reprendre").textContent = "Revenir à ma partie (" + choix.length + " / " + objets().length + ")";
+    $("bouton-reprendre").hidden = false;
+    $("bouton-commencer").textContent = "Nouvelle partie";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     $("question-titre").setAttribute("tabindex", "-1");
     $("bouton-commencer").addEventListener("click", commencer);
+    $("bouton-reprendre").addEventListener("click", reprendre);
     $("bouton-recommencer").addEventListener("click", commencer);
     $("bouton-suivant").addEventListener("click", suivant);
     document.querySelectorAll("#choix button").forEach(function (b) {
@@ -133,6 +187,7 @@
         repondre(b);
       });
     });
+    proposerReprise();
     montrerEcran("ecran-accueil");
   });
 })();

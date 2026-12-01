@@ -1,6 +1,7 @@
 /*
  * feux.js — logique du jeu « Feu rouge, orange ou vert ? ».
- * Tout se passe dans le navigateur : aucun serveur, aucun stockage, aucun envoi.
+ * Tout se passe dans le navigateur : aucun serveur, aucun envoi. La partie en cours est
+ * gardée dans l'onglet pour être reprise (voir partie.js), effacée à sa fermeture.
  */
 (function () {
   "use strict";
@@ -13,7 +14,13 @@
   };
   var NE_SAIS_PAS = "ne-sais-pas";
 
-  var etat = { index: 0, score: 0, reponses: [] };
+  var CLE = "feux";
+
+  var etat = nouvelEtat();
+
+  function nouvelEtat() {
+    return { index: 0, score: 0, reponses: [], choix: [] };
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -68,14 +75,22 @@
     nuance.textContent = s.nuance || "";
   }
 
-  function repondre(bouton) {
+  /* Met à jour le score et garde le choix, sans toucher à l'affichage (sert aussi à rejouer). */
+  function noter(choix) {
     var s = situations()[etat.index];
-    var choix = bouton.getAttribute("data-reponse");
     var correct = choix === s.niveau;
     if (correct) {
       etat.score += 1;
     }
     etat.reponses.push({ titre: s.titre, correct: correct, niveau: s.niveau, neSavaitPas: choix === NE_SAIS_PAS });
+    etat.choix = etat.choix.concat(choix);
+    window.Partie.ecrire(CLE, etat.choix);
+  }
+
+  function repondre(bouton) {
+    var s = situations()[etat.index];
+    var choix = bouton.getAttribute("data-reponse");
+    noter(choix);
 
     document.querySelectorAll("#choix button").forEach(function (b) {
       b.disabled = true;
@@ -133,8 +148,46 @@
   }
 
   function commencer() {
-    etat = { index: 0, score: 0, reponses: [] };
+    window.Partie.effacer(CLE);
+    etat = nouvelEtat();
     afficherQuestion();
+  }
+
+  function boutonChoix(choix) {
+    return document.querySelector('#choix button[data-reponse="' + choix + '"]');
+  }
+
+  function partieGardee() {
+    return window.Partie.lireChoix(CLE, situations().length, function (choix) {
+      return typeof choix === "string" && boutonChoix(choix) !== null;
+    });
+  }
+
+  /* Rejoue les choix gardés, puis réaffiche la dernière situation avec sa correction. */
+  function reprendre() {
+    var choix = partieGardee();
+    if (!choix) {
+      commencer();
+      return;
+    }
+    etat = nouvelEtat();
+    choix.slice(0, -1).forEach(function (c) {
+      noter(c);
+      etat.index += 1;
+    });
+    afficherQuestion();
+    repondre(boutonChoix(choix[choix.length - 1]));
+  }
+
+  function proposerReprise() {
+    var choix = partieGardee();
+    if (!choix) {
+      return;
+    }
+    $("bouton-reprendre").textContent =
+      "Revenir à ma partie (" + choix.length + " / " + situations().length + ")";
+    $("bouton-reprendre").hidden = false;
+    $("bouton-commencer").textContent = "Nouvelle partie";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -142,6 +195,7 @@
       $(id).setAttribute("tabindex", "-1");
     });
     $("bouton-commencer").addEventListener("click", commencer);
+    $("bouton-reprendre").addEventListener("click", reprendre);
     $("bouton-recommencer").addEventListener("click", commencer);
     $("bouton-suivant").addEventListener("click", suivant);
     document.querySelectorAll("#choix button").forEach(function (b) {
@@ -149,6 +203,7 @@
         repondre(b);
       });
     });
+    proposerReprise();
     montrerEcran("ecran-accueil");
   });
 })();
