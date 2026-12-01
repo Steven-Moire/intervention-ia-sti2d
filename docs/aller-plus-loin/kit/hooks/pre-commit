@@ -26,21 +26,44 @@ signaler() {
 }
 
 # Lignes ajoutées par ce commit dans un fichier donné.
+# Avec -U0, l'en-tête du diff (dont la ligne « +++ b/fichier ») vient avant le premier @@ :
+# on garde les lignes « + » qui suivent, même si leur contenu commence lui-même par ++.
 lignes_ajoutees() {
-	git --literal-pathspecs diff --cached --no-color -U0 -- "$1" | grep '^+' | grep -v '^+++'
+	git --literal-pathspecs diff --cached --no-color -U0 -- "$1" |
+		LC_ALL=C awk '/^@@/ { dans_bloc = 1; next } dans_bloc && /^\+/'
 }
+
+# LC_ALL=C sur tr, sed, awk et wc : ils lisent des octets bruts. Dans une locale UTF-8,
+# certains (macOS) s'arrêtent sur un texte qui n'est pas en UTF-8 valide (ex. « café »
+# enregistré en latin-1) et ne renvoient rien : la vérification sauterait sans prévenir.
+
+# Marque d'ordre des octets (BOM) que le Bloc-notes met au début d'un fichier « UTF-8 avec BOM ».
+BOM=$(printf '\357\273\277')
 
 # Liste des mots interdits, sans lignes vides ni commentaires.
 # tr -d '\r' : une liste écrite sous Windows (fins de ligne CRLF) garderait un \r
 # invisible au bout de chaque mot, et plus aucun mot ne serait reconnu.
+# sed : retire le BOM collé au premier mot et les espaces au début et à la fin des lignes.
 termes_perso() {
-	[ -f "$LISTE_PERSO" ] && tr -d '\r' <"$LISTE_PERSO" | grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$'
+	[ -f "$LISTE_PERSO" ] || return 0
+	LC_ALL=C tr -d '\r' <"$LISTE_PERSO" |
+		LC_ALL=C sed -e "1s/^$BOM//" -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' |
+		LC_ALL=C grep -v -e '^#' -e '^$'
 }
 
 # A = ajouté, C = copié, M = modifié, R = renommé (un fichier renommé peut aussi
 # recevoir un secret). --literal-pathspecs : un nom comme [x].txt reste un nom, pas un motif.
-fichiers=$(git --literal-pathspecs diff --cached --name-only --diff-filter=ACMR)
-termes=$(termes_perso)
+# core.quotePath=false : un nom accentué (clé.txt) reste lisible au lieu de "cl\303\251.txt".
+fichiers=$(git -c core.quotePath=false --literal-pathspecs diff --cached --name-only --diff-filter=ACMR)
+
+# Une liste enregistrée en UTF-16 (par ex. « echo mot > .termes-interdits.txt » dans
+# l'ancien PowerShell) contient des octets nuls : grep ne pourrait reconnaître aucun mot.
+termes=
+if [ -f "$LISTE_PERSO" ] && [ "$(LC_ALL=C tr -cd '\000' <"$LISTE_PERSO" | LC_ALL=C wc -c)" -ne 0 ]; then
+	signaler "$LISTE_PERSO" "enregistrée en UTF-16, illisible pour ce hook : réenregistre-la en UTF-8"
+else
+	termes=$(termes_perso)
+fi
 
 # IFS = retour à la ligne : les noms de fichiers avec espaces restent entiers.
 # set -f : le shell ne remplace pas [x].txt par x.txt (pas de motifs * ? [ ]).
@@ -55,7 +78,17 @@ for fichier in $fichiers; do
 		continue
 	fi
 
-	case "$(basename "$fichier")" in
+	# Git met entre guillemets les noms qui contiennent un guillemet, une tabulation…
+	# Le hook ne saurait pas relire ce fichier : on le signale plutôt que de l'ignorer.
+	case "$fichier" in
+	\"*)
+		signaler "$fichier" "nom de fichier avec un caractère spécial, impossible à vérifier : renomme-le"
+		continue
+		;;
+	esac
+
+	# ${fichier##*/} = nom sans les dossiers (comme basename, même si le nom commence par -).
+	case "${fichier##*/}" in
 	.env.example) ;;
 	.env | .env.*) signaler "$fichier" "fichier .env (secrets) : ne pas le committer" ;;
 	esac
