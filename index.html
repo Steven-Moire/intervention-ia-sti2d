@@ -585,6 +585,7 @@
   <div class="notes" role="note">
     <ul>
       <li>Jeu : 3 min, tout le monde en même temps. Puis 7 min d'explication (parcours 1 h : 2 min de jeu, 5 min d'explication).</li>
+      <li><strong>Prédire avant de montrer</strong> (main levée, avant le QR code) : «&nbsp;Le réseau reconnaîtra-t-il mieux un dessin soigné et original, ou un dessin rapide et banal&nbsp;?&nbsp;» Réponse attendue : le banal. Il a appris sur des millions de dessins rapides : il reconnaît ce qui ressemble à la majorité, pas ce qui est «&nbsp;bien dessiné&nbsp;».</li>
       <li>Ce qu'on voit ici : un modèle <strong>déjà entraîné</strong> qui reconnaît. L'entraînement s'est fait avant, sur environ 50 millions de dessins étiquetés, dans 345 catégories (source : dépôt googlecreativelab/quickdraw-dataset, licence CC BY 4.0).</li>
       <li>Fin de partie : le site montre comment les autres joueurs ont dessiné le même mot. C'est la diversité des données d'entraînement. Biais : le modèle reconnaît bien les façons de dessiner les plus fréquentes, moins bien un dessin original. Même un humain qui dessine bien peut être « mal compris ».</li>
       <li>Transition vers la section 8 : « comment un réseau de neurones fait-il pour deviner ? ».</li>
@@ -610,12 +611,13 @@
         <p>Un modèle qui a «&nbsp;appris par cœur&nbsp;» ses exemples réussit l'entraînement… et se trompe sur un cas nouveau. Comme réciter un corrigé sans l'avoir compris.</p>
       </div>
     </div>
-    <p>Essaie toi-même : dans <a data-lien="teachable-machine" href="#">Teachable Machine</a>, entraîne un modèle toujours devant le même fond, puis teste-le devant un autre mur ou avec une autre lumière.</p>
+    <p>Essaie toi-même : dans <a data-lien="teachable-machine" href="#">Teachable Machine</a>, entraîne un modèle avec 5 photos par classe seulement, puis teste-le sur des photos nouvelles. (Toujours le même fond&nbsp;? Il apprend le mur&nbsp;: ça, c'est un <button type="button" class="terme" data-terme="biais">biais</button>.)</p>
   </div>
   <div class="notes" role="note">
     <ul>
       <li>Parcours complet, en autonomie : la diapositive se lit seule.</li>
       <li>Vocabulaire : jeu d'entraînement, jeu de test, surapprentissage («&nbsp;overfitting&nbsp;»). Remède : plus d'exemples, plus variés.</li>
+      <li>Ne pas confondre deux problèmes. Surapprentissage : trop peu d'exemples, appris par cœur ; on le voit à l'<strong>écart</strong> entre l'erreur d'entraînement (basse) et l'erreur de test (haute). Biais de données : des exemples qui partagent un détail sans rapport (toujours le même mur) ; le modèle apprend ce détail, et ajouter des photos devant le même mur n'y change rien.</li>
     </ul>
     <h4>Version tableau</h4>
     <p>Deux tas de cartes : «&nbsp;entraînement&nbsp;» (80&nbsp;%) et «&nbsp;test&nbsp;» (20&nbsp;%). Dessiner deux courbes : l'erreur d'entraînement qui descend toujours, l'erreur de test qui remonte quand le modèle apprend par cœur.</p>
@@ -741,6 +743,7 @@
     <p>Le lien ouvre déjà le bon réglage : cercle, X₁ et X₂, <strong>0 couche cachée</strong>, Tanh, learning rate 0.03. <strong>Tous les réglages techniques sont masqués</strong> : learning rate, activation, régularisation, batch, ratio, bruit, type de problème, choix des données, autres entrées. Restent : ▶, ↺, Epoch, les boutons + et −, X₁ et X₂, la sortie et sa «&nbsp;Training loss&nbsp;». Site en ligne : ouvrir l'onglet avant le cours.</p>
     <p><strong>Fil rouge : la couverture wifi.</strong> «&nbsp;Chaque point est une mesure prise dans une salle. Bleu : le wifi passe. Orange : pas de réseau. La box est au centre, mais le réseau ne le sait pas.&nbsp;» Il reçoit seulement deux nombres par mesure : <strong>X₁ = la position de gauche à droite, X₂ = la position de bas en haut</strong>. Ce sont ses <span lang="en">features</span>, ses indices, comme «&nbsp;ciel gris&nbsp;» pour le parapluie. Les vignettes X₁ et X₂ montrent ce que «&nbsp;voit&nbsp;» chaque indice seul : un dégradé gauche-droite, un dégradé bas-haut.</p>
     <p><strong>Avant de cliquer, lire les 4 lignes de la diapositive à voix haute</strong> et montrer chaque repère du doigt. Fond = ce que le réseau devine pour chaque endroit de la salle (1). Loss = sa note d'erreur (2). Traits = poids : épais = important, bleu = positif, orange = négatif, comme le −1 du «&nbsp;trajet court&nbsp;» (3). Epoch = le compteur de révisions (4).</p>
+    <p><strong>Prédire avant de montrer</strong> (main levée, avant le premier ▶) : «&nbsp;Avec 0 couche cachée, la Loss va-t-elle descendre presque à 0&nbsp;?&nbsp;» Réponse attendue : non. Un seul neurone ne trace qu'une droite, et aucune droite n'entoure la box : la Loss reste vers 0,5. L'étape 2 montre ce qui change avec une couche cachée.</p>
     <p><strong>Cœur de la démo (2 étapes, ne pas aller plus loin) :</strong></p>
     <ol>
       <li>«&nbsp;À votre avis, il va trouver la zone couverte&nbsp;?&nbsp;» ▶ avec 0 couche cachée. «&nbsp;0 couche cachée, c'est un seul neurone : exactement celui du parapluie. Et un neurone seul ne sait tracer qu'une droite.&nbsp;» Le fond reste coupé en deux, la Loss reste vers 0,5.</li>
@@ -802,6 +805,7 @@
   <div class="notes" role="note">
     <ul>
       <li>Plan B si TensorFlow Playground ne charge pas : cette diapositive montre ce que la démo aurait montré. Sinon, elle sert de résumé juste après la démo.</li>
+      <li><strong>Prédire avant de montrer</strong> (en plan B, avant d'afficher la diapositive) : «&nbsp;Des ronds au centre, un anneau de carrés autour : une seule droite peut-elle les séparer&nbsp;? Sinon, combien en faut-il au minimum&nbsp;?&nbsp;» Réponse attendue : non ; au moins 3 (un triangle autour des ronds). Le schéma en montre 4, comme la démo.</li>
       <li>Ronds bleus et carrés orange : deux catégories, comme sur le site (formes différentes pour rester lisibles au projecteur et pour les daltoniens). Fil rouge : des mesures wifi dans une salle, box au centre.</li>
       <li>Le réseau ne «&nbsp;voit&nbsp;» pas de cercle : il ajuste ses poids jusqu'à ce que les droites tombent au bon endroit. Le carré est une simplification : avec la fonction d'activation, les bords s'arrondissent (d'où la tache ronde sur le site).</li>
       <li>«&nbsp;Plus de neurones&nbsp;» n'est pas toujours mieux : un réseau trop gros pour ses données apprend par cœur (surapprentissage).</li>
@@ -854,6 +858,7 @@
     <h4>Démo CNN Explainer (parcours 2 h, environ 3 min)</h4>
     <p>Ouvrir l'onglet avant le cours : environ 18&nbsp;Mo à charger (mesuré le 2026-12-01, une dizaine de secondes sur une bonne connexion). La tasse d'espresso est choisie par défaut. Site en anglais : <span lang="en">Input</span> = entrée, <span lang="en">Output</span> = sortie, <span lang="en">Kernel</span> = filtre.</p>
     <p><strong>Cadrage (10 secondes) :</strong> «&nbsp;Un tout petit réseau, fait par des chercheurs pour apprendre : des images de 64 × 64 pixels et seulement 10 catégories. Gratuit, sans compte.&nbsp;»</p>
+    <p><strong>Prédire avant de montrer</strong> (main levée, avant l'étape 1) : «&nbsp;À quelle couche le réseau reconnaît-il la tasse&nbsp;: la première, celle du milieu, la dernière&nbsp;?&nbsp;» Réponse attendue : aucune couche ne «&nbsp;voit&nbsp;» une tasse. Les premières réagissent aux zones claires, sombres et aux contours ; celles du milieu deviennent illisibles pour nous (étape 4) ; le mot «&nbsp;espresso&nbsp;» n'apparaît qu'à la sortie, en combinant tous ces nombres (étape 5).</p>
     <ol>
       <li><strong>Entrée.</strong> Montrer les 3 vignettes Red, Green, Blue à gauche. «&nbsp;Pour la machine, une photo couleur, c'est 3 grilles de nombres : rouge, vert, bleu.&nbsp;»</li>
       <li><strong>Convolution.</strong> Cliquer sur la 1<sup>re</sup> vignette de <code>conv_1_1</code> : une vue montre les 3 grilles, chacune passée par son filtre, puis additionnées. Cliquer sur la vignette Red (en haut à gauche) : la fenêtre «&nbsp;Convolution&nbsp;» s'ouvre. Survoler l'image pour déplacer le petit carré. «&nbsp;Le filtre, c'est 9 poids. Il pose son carré de 3 × 3 sur l'image, multiplie chaque pixel par son poids et additionne : ça donne 1 pixel de la sortie. Puis il glisse d'une case. C'est le neurone de tout à l'heure, qui ne regarde que 9 pixels à la fois.&nbsp;» Puis : «&nbsp;Ces 9 poids, personne ne les a écrits : le réseau les a appris à partir d'exemples étiquetés par des humains.&nbsp;» Ne pas s'attarder sur les valeurs exactes. Fermer avec la croix.</li>
@@ -1157,7 +1162,7 @@
       <li>Phrase clé : «&nbsp;Tout ce qu'on a vu (exemples, entraînement, couches de neurones), vous pouvez le faire vous-mêmes.&nbsp;»</li>
       <li>Message : Quick, Draw! montrait un modèle déjà entraîné ; ici, c'est toi qui fournis les exemples et qui entraînes.</li>
       <li>Pour essayer : 2 ou 3 classes (ex. : main ouverte, poing, rien), au moins 50 à 100 images par classe (moins, et le modèle se trompe souvent), entraîner, tester.</li>
-      <li>Question piège : si toutes les photos «&nbsp;poing&nbsp;» sont prises devant un mur rouge, le modèle apprend… le mur. C'est un biais de données.</li>
+      <li>Question piège : si toutes les photos «&nbsp;poing&nbsp;» sont prises devant un mur rouge, le modèle apprend… le mur. C'est un biais de données, pas du surapprentissage (apprendre par cœur trop peu d'exemples, voir la diapositive du parcours complet).</li>
       <li>Service tiers : chacun vérifie ses conditions d'utilisation avant de s'en servir.</li>
     </ul>
     <h4>Version tableau</h4>
