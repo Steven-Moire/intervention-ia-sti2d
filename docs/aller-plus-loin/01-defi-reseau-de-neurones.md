@@ -1,8 +1,9 @@
-# 6. Défi : dompter un réseau de neurones
+# 1. Défi : dompter un réseau de neurones
 
 **Objectif :** reprendre la démo de la présentation et aller plus loin, à ton rythme : un problème plus dur, des indices mieux choisis, et le piège de l'apprentissage par cœur.
 **Durée :** 30 à 45 minutes.
 **Niveau :** facile. Il suffit d'avoir vu la diapositive « Un réseau : des couches de neurones ».
+**Sur téléphone :** oui, sans compte (plus confortable sur un ordinateur ou une tablette).
 
 > **Avant de commencer.** On utilise TensorFlow Playground, un site gratuit, sans compte et sans téléchargement, créé par Daniel Smilkov et Shan Carter : https://playground.tensorflow.org/. Le site est en anglais : le petit lexique en bas de la fiche t'aide. D'autres simulateurs du même genre existent, et le défi marche aussi avec eux.
 
@@ -74,4 +75,4 @@ Le départ est aléatoire : tes chiffres ne seront jamais exactement ceux de la 
 
 ---
 
-Précédent : [5. Un assistant en local](05-assistant-en-local.md) · [Sommaire](README.md)
+[Sommaire](README.md) · Suivant : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md)

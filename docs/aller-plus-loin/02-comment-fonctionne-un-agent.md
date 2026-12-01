@@ -2,6 +2,7 @@
 
 **Objectif :** comprendre ce qu'il y a derrière les assistants qui ne se contentent pas de répondre, mais qui *agissent* (chercher un fichier, lancer un programme, modifier du code…).
 **Durée :** 20 minutes de lecture.
+**Sur téléphone :** oui, c'est de la lecture.
 
 ## D'abord : un modèle de langage
 
@@ -80,7 +81,7 @@ Quel que soit l'outil, **tu restes responsable de ce que tu publies.** Avant d'a
 1. **Relis** chaque ligne modifiée. Si tu ne comprends pas une ligne, demande une explication ou ne l'utilise pas.
 2. **Teste** : ouvre la page, lance le programme, essaie les cas limites (un champ vide, un très grand nombre…).
 3. **Vérifie les faits** : une date, un chiffre, une source citée ? Cherche-les toi-même.
-4. **Fais des petits pas** : une modification à la fois, un commit à la fois. Si quelque chose casse, tu sais quoi annuler (voir la fiche 1, historique git).
+4. **Fais des petits pas** : une modification à la fois, un commit à la fois. Si quelque chose casse, tu sais quoi annuler (git garde l'historique : voir les fiches [3](03-bonnes-pratiques.md) et [4](04-forker-et-publier.md)).
 
 > Un bon réflexe d'ingénieur : « Comment je sais que c'est juste ? » Si tu n'as pas de réponse, ce n'est pas encore fini.
 
@@ -91,4 +92,4 @@ Quel que soit l'outil, **tu restes responsable de ce que tu publies.** Avant d'a
 
 ---
 
-Précédent : [1. Forker et publier](01-forker-et-publier.md) · [Sommaire](README.md) · Suivant : [3. Bonnes pratiques](03-bonnes-pratiques.md)
+Précédent : [1. Défi réseau de neurones](01-defi-reseau-de-neurones.md) · [Sommaire](README.md) · Suivant : [3. Bonnes pratiques](03-bonnes-pratiques.md)

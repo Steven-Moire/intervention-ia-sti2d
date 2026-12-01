@@ -3,9 +3,10 @@ Ce dépôt utilise deux licences :
   - le CODE (fichiers .html, .css, .js, .py et scripts) est sous licence MIT ;
   - le CONTENU pédagogique (textes des diapositives, notes de l'orateur,
     schémas SVG, questions du quiz, documents de docs/) est sous licence
-    Creative Commons Attribution 4.0 International (CC BY 4.0).
+    Creative Commons Attribution - Pas d'Utilisation Commerciale 4.0
+    International (CC BY-NC 4.0).
 
-Exception : quatre fichiers de docs/aller-plus-loin/kit/consignes/ sont
+Exception : cinq fichiers de docs/aller-plus-loin/kit/consignes/ sont
 adaptés du projet everything-claude-code (Affaan Mustafa, licence MIT) ;
 leur notice d'origine est reproduite dans docs/aller-plus-loin/kit/LICENCE-ECC.md.
 
@@ -39,7 +40,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===========================================================================
-Creative Commons Attribution 4.0 International (contenu)
+Creative Commons BY-NC 4.0 International (contenu)
 ===========================================================================
 
 Copyright (c) 2026 Steven-Moire
@@ -48,11 +49,13 @@ Tu es libre de :
   - Partager : copier et redistribuer le contenu sur tout support et dans
     tout format ;
   - Adapter : remixer, transformer et créer à partir du contenu, pour toute
-    utilisation, y compris commerciale.
+    utilisation non commerciale.
 
 À la condition suivante :
   - Attribution : tu dois créditer l'auteur, indiquer un lien vers la
-    licence et indiquer si des modifications ont été faites.
+    licence et indiquer si des modifications ont été faites ;
+  - Pas d'utilisation commerciale : tu ne peux pas utiliser le contenu
+    dans un but commercial (le vendre, le faire payer, etc.).
 
-Résumé : https://creativecommons.org/licenses/by/4.0/deed.fr
-Texte juridique complet : https://creativecommons.org/licenses/by/4.0/legalcode.fr
+Résumé : https://creativecommons.org/licenses/by-nc/4.0/deed.fr
+Texte juridique complet : https://creativecommons.org/licenses/by-nc/4.0/legalcode.fr

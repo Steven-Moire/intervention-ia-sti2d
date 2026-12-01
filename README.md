@@ -25,7 +25,7 @@ intervention-ia-sti2d/
 ├── assets/
 │   ├── favicon.svg
 │   └── qr/                     QR codes SVG générés par scripts/generate_qr.py
-├── docs/aller-plus-loin/       support facultatif, en autonomie (fiches 1 à 5)
+├── docs/aller-plus-loin/       support facultatif, en autonomie (fiches 1 à 6)
 │   └── kit/                    garde-fous pour assistant de code : AGENTS.md, consignes, hook pre-commit
 ├── scripts/
 │   ├── generate_qr.py          génère assets/qr/*.svg depuis js/config.js
@@ -150,7 +150,7 @@ Une diapositive par page. Les boutons et la barre de progression disparaissent, 
 ## Crédits et licences
 
 - **Code** (HTML, CSS, JavaScript, Python) : licence MIT.
-- **Contenu pédagogique** (textes, schémas SVG, notes) : licence CC BY 4.0.
+- **Contenu pédagogique** (textes, schémas SVG, notes) : licence CC BY-NC 4.0 (attribution, pas d'utilisation commerciale).
 - Cinq consignes de `docs/aller-plus-loin/kit/` sont adaptées du projet libre everything-claude-code (Affaan Mustafa, MIT) : voir [kit/LICENCE-ECC.md](docs/aller-plus-loin/kit/LICENCE-ECC.md).
 - Voir [LICENSE](LICENSE).
 

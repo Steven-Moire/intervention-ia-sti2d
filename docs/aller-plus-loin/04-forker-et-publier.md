@@ -1,10 +1,30 @@
-# 1. Forker et publier la présentation
+# 4. Forker et publier la présentation
 
 **Objectif :** avoir ta propre copie de la présentation, en ligne, et y changer une diapositive.
 **Durée :** 30 à 45 minutes.
-**Il te faut :** un navigateur et un compte GitHub.
+**Il te faut :** un ordinateur (sur téléphone, c'est possible mais pénible), un navigateur et un compte GitHub.
+**Avant :** la [fiche 3](03-bonnes-pratiques.md), surtout « Ne jamais publier de secrets ».
 
 > GitHub est un service en ligne qui héberge du code. Il a des conditions d'utilisation et un âge minimum : vérifie-les avant de t'inscrire, et parles-en à un adulte si tu es mineur. D'autres plateformes du même type existent (par exemple GitLab, Codeberg) ; les étapes ci-dessous sont celles de GitHub, mais les idées sont les mêmes partout.
+
+## Avant de publier
+
+Ton fork et ton site seront **publics** : n'importe qui peut les voir, et un moteur de recherche peut les garder en mémoire même si tu les supprimes ensuite.
+
+- **Choisis un pseudo** pour ton compte, pas ton nom complet.
+- **Cache ton adresse e-mail** : dans les réglages de ton compte GitHub, rubrique **Emails**, coche l'option qui garde ton adresse privée. Sinon, elle peut apparaître dans chaque commit.
+- **Aucune donnée personnelle** dans tes modifications : ni nom, ni photo, ni camarade, ni nom de ton lycée.
+
+## Ce que tu as le droit de faire
+
+Ce dépôt a une licence (le fichier `LICENSE` à la racine). En résumé :
+
+| Tu peux | Tu dois | Tu ne peux pas |
+|---|---|---|
+| copier, modifier, republier la présentation | **garder le nom de l'auteur d'origine** et un lien vers le dépôt d'origine | t'en servir pour gagner de l'argent (la vendre, la faire payer) |
+| t'en servir en classe, la montrer, la partager | **dire ce que tu as changé** (le message de commit et une ligne dans le `README.md` suffisent) | faire croire que tu en es l'unique auteur |
+
+Le code (HTML, CSS, JavaScript, Python) est sous licence **MIT**, le contenu (textes, schémas, quiz) sous licence **CC BY-NC 4.0** (« Attribution, pas d'utilisation commerciale »). C'est le cas de beaucoup de projets libres : une licence dit ce qu'on a le droit de faire avec le travail de quelqu'un d'autre.
 
 ## Le vocabulaire en 30 secondes
 
@@ -45,7 +65,7 @@ On va changer le titre de la première diapositive, directement dans le navigate
 
 Autres idées faciles :
 
-- Change le nom de l'intervenant dans `js/config.js` (ligne `intervenant:`).
+- Ajoute ton pseudo sur la première diapositive : dans `js/config.js`, ligne `intervenant:`, **garde le nom déjà écrit** et complète-le, par exemple `"<nom d'origine>, adapté par <ton-pseudo>"`. C'est ce que demande la licence (voir plus haut).
 - Ajoute un objet à l'activité dans `js/quiz-donnees.js` en copiant un bloc `{ ... }` existant. Attention aux virgules entre les blocs !
 
 ## Étape 4 — Faire un commit
@@ -88,4 +108,4 @@ Le `README.md` à la racine du dépôt explique aussi comment lancer la présent
 
 ---
 
-[Sommaire](README.md) · Suivant : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md)
+Précédent : [3. Bonnes pratiques](03-bonnes-pratiques.md) · [Sommaire](README.md) · Suivant : [5. Garde-fous](05-garde-fous-assistant.md)

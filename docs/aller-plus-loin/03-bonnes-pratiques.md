@@ -2,6 +2,7 @@
 
 **Objectif :** prendre les habitudes qu'on attend d'un technicien ou d'un ingénieur qui travaille sur du code, seul ou en équipe.
 **Durée :** 20 minutes de lecture.
+**Sur téléphone :** oui pour la lecture ; pour essayer les commandes git, il faut un ordinateur.
 
 ## Git : enregistrer souvent, par petits morceaux
 
@@ -113,4 +114,4 @@ Dernier piège : un assistant a tendance à aller dans ton sens. Avant une déci
 
 ---
 
-Précédent : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md) · [Sommaire](README.md) · Suivant : [4. Garde-fous](04-garde-fous-assistant.md)
+Précédent : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md) · [Sommaire](README.md) · Suivant : [4. Forker et publier](04-forker-et-publier.md)

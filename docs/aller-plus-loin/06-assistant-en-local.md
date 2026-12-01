@@ -1,8 +1,9 @@
-# 5. Faire tourner un assistant en local
+# 6. Faire tourner un assistant en local
 
 **Objectif :** comprendre comment utiliser un **modèle ouvert**, téléchargé et exécuté sur ton propre ordinateur, sans abonnement ni compte chez un fournisseur d'IA.
 **Durée :** 1 à 3 heures, selon ton ordinateur et ta connexion pour le téléchargement.
-**Niveau :** la fiche la plus avancée. Lis d'abord les fiches [2](02-comment-fonctionne-un-agent.md) et [4](04-garde-fous-assistant.md).
+**Niveau :** la fiche la plus avancée. Lis d'abord les fiches [2](02-comment-fonctionne-un-agent.md) et [5](05-garde-fous-assistant.md).
+**Sur téléphone :** non, il faut un ordinateur.
 
 > **Avant de commencer.** Cette fiche ne recommande aucun produit. Les noms cités ne sont que des exemples parmi d'autres, et ils changent vite : vérifie toujours la documentation à jour. Chaque site, chaque logiciel et chaque modèle a **ses propres conditions** (âge minimum, licence, usage autorisé). Lis-les, et parles-en à un adulte si tu es mineur. Ne télécharge jamais un logiciel depuis un site que tu ne connais pas.
 
@@ -54,7 +55,7 @@ Les commandes exactes dépendent du logiciel choisi : suis **sa** documentation.
 - **Il invente avec assurance.** Comme tous les modèles, en plus fréquent quand il est petit.
 - **Il fait chauffer l'ordinateur.** Tu observes directement le coût énergétique d'un modèle (diapositive environnement). Imagine ce que ça donne pour des millions d'utilisateurs, avec des modèles 100 fois plus gros.
 
-Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 4 existent : plus le modèle est fragile, plus le cadre autour compte. Et le hook `pre-commit`, lui, marche aussi bien avec un petit modèle qu'avec un gros.
+Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 5 existent : plus le modèle est fragile, plus le cadre autour compte. Et le hook `pre-commit`, lui, marche aussi bien avec un petit modèle qu'avec un gros.
 
 ## Pour aller encore plus loin
 
@@ -64,4 +65,4 @@ Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 4 existent
 
 ---
 
-Précédent : [4. Garde-fous](04-garde-fous-assistant.md) · [Sommaire](README.md) · Suivant : [6. Défi réseau de neurones](06-defi-reseau-de-neurones.md)
+Précédent : [5. Garde-fous](05-garde-fous-assistant.md) · [Sommaire](README.md)
