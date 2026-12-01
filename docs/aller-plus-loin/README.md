@@ -38,5 +38,5 @@ Tu peux lire les fiches dans l'ordre, ou seulement celle qui t'intéresse : les 
 
 ## Retour
 
-- [Retour à la présentation](../../index.html)
-- [Activité « IA ou pas IA ? »](../../activites/ia-ou-pas-ia.html)
+- [Retour à la présentation](https://steven-moire.github.io/intervention-ia-sti2d/)
+- [Activité « IA ou pas IA ? »](https://steven-moire.github.io/intervention-ia-sti2d/activites/ia-ou-pas-ia.html)
