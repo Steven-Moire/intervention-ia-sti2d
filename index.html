@@ -746,6 +746,7 @@
       <li>«&nbsp;À votre avis, il va trouver la zone couverte&nbsp;?&nbsp;» ▶ avec 0 couche cachée. «&nbsp;0 couche cachée, c'est un seul neurone : exactement celui du parapluie. Et un neurone seul ne sait tracer qu'une droite.&nbsp;» Le fond reste coupé en deux, la Loss reste vers 0,5.</li>
       <li>↺, puis le <strong>+ de «&nbsp;HIDDEN LAYERS&nbsp;»</strong> : une couche apparaît avec <strong>2 neurones</strong>. Cliquer <strong>2 fois sur le + au-dessus de «&nbsp;2 neurons&nbsp;»</strong> pour en avoir 4. «&nbsp;Et maintenant&nbsp;?&nbsp;» ▶. En 5 à 10 secondes (environ 600 epochs), une tache bleue entoure la box et la Loss tombe presque à 0. «&nbsp;Chaque neurone de la couche cachée trace sa droite. Le neurone de sortie combine leurs avis. "Cachée" veut juste dire : ni l'entrée, ni la sortie.&nbsp;» Les traits s'épaississent : les poids changent.</li>
     </ol>
+    <p><strong>Lire les traits (si on montre le réseau du doigt) :</strong> chaque neurone reçoit <strong>toutes</strong> les entrées, mais chacune avec son propre poids. Trait épais : l'entrée compte beaucoup. Trait pâle : presque pas. C'est le réseau qui «&nbsp;choisit&nbsp;» ce qu'il regarde, en réglant ses poids. Avec 2 couches, chaque neurone de la 1<sup>re</sup> couche envoie sa réponse à <strong>tous</strong> les neurones de la 2<sup>e</sup> (pas à ses voisins de la même couche) : la 2<sup>e</sup> couche combine des droites en formes plus arrondies (voir ses vignettes).</p>
     <p><strong>Phrases à dire en sortant (30 secondes) :</strong></p>
     <ul>
       <li>«&nbsp;Le réseau ne sait pas ce qu'est une box ni un cercle : il a juste ajusté ses poids pour réduire son erreur.&nbsp;»</li>
@@ -764,6 +765,7 @@
       <li><span lang="en">Ratio of training to test data</span> : la part des mesures gardées de côté pour l'examen final.</li>
       <li><span lang="en">Regularization</span> : un frein qui l'empêche d'apprendre par cœur.</li>
       <li><span lang="en">Noise</span> : des mesures ratées, ajoutées exprès.</li>
+      <li>«&nbsp;La Loss est presque à 0, il a appris par cœur&nbsp;?&nbsp;» Pas forcément. Ici les mesures sont parfaites (aucun bruit) et la forme est simple : une erreur presque nulle est normale. Le surapprentissage se voit à l'<strong>écart</strong> entre l'erreur sur les exemples appris et l'erreur sur des exemples jamais vus. Mesuré sur ce réglage, 1 ou 2 couches de 4 : les deux restent sous 0,02. Le site le calcule, mais le lien de démo masque l'erreur de test (elle reste visible avec le lien de la diapositive Ressources).</li>
     </ul>
     <p>Dépannage : si ça stagne, ↺ (le départ est aléatoire). Réglage perdu : recliquer le lien de la diapositive. Site trop lent ou absent : passer directement à la diapositive suivante, qui montre la même démo en image.</p>
     <h4>Version tableau</h4>
