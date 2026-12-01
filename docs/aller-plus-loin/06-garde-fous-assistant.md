@@ -1,9 +1,9 @@
-# 5. Mettre des garde-fous à un assistant de code
+# 6. Mettre des garde-fous à un assistant de code
 
 **Objectif :** savoir **encadrer** un assistant de code, pour qu'il t'aide sans faire n'importe quoi.
 **Durée :** 30 minutes de lecture, plus le temps d'essayer le [kit](kit/README.md).
-**Prérequis :** la [fiche 2](02-comment-fonctionne-un-agent.md) (comment marche un agent).
-**Sur téléphone :** oui pour la lecture ; le kit demande un ordinateur avec git (voir la fin de la [fiche 4](04-forker-et-publier.md)).
+**Prérequis :** la [fiche 3](03-comment-fonctionne-un-agent.md) (comment marche un agent).
+**Sur téléphone :** oui pour la lecture ; le kit demande un ordinateur avec git (voir la fin de la [fiche 5](05-forker-et-publier.md)).
 
 ## Pourquoi des garde-fous ?
 
@@ -51,7 +51,7 @@ Les outils d'agent proposent en général trois niveaux, sous des noms variables
 | **Demander d'abord** | modifier un fichier, installer un paquet, `git push` |
 | **Interdit** | `git push --force` (écrase l'historique), supprimer un dossier entier, lire un fichier de mots de passe |
 
-Le principe s'appelle le **moindre privilège** : on donne à un programme seulement les droits dont il a besoin. Pour un premier essai, le plus sûr est de travailler **dans une copie** du projet (un fork, voir la [fiche 4](04-forker-et-publier.md)) : si l'agent casse tout, tu ne perds rien.
+Le principe s'appelle le **moindre privilège** : on donne à un programme seulement les droits dont il a besoin. Pour un premier essai, le plus sûr est de travailler **dans une copie** du projet (un fork, voir la [fiche 5](05-forker-et-publier.md)) : si l'agent casse tout, tu ne perds rien.
 
 Chaque outil règle ces permissions à sa manière : cherche « permissions », « approbation » ou « sandbox » dans sa documentation.
 
@@ -67,11 +67,11 @@ Le kit en contient un : le hook git [pre-commit](kit/hooks/pre-commit). Git le l
 
 L'intervenant utilise le même principe sur ses projets. Le jour où un nom confidentiel s'est retrouvé publié par erreur, il a écrit une règle **automatique** pour que ça ne puisse plus arriver, au lieu de seulement « faire attention la prochaine fois ».
 
-Il faut git installé sur ton ordinateur et une copie locale de ton dépôt : voir « Pour aller encore plus loin » à la fin de la [fiche 4](04-forker-et-publier.md). Installation et explications : [kit/README.md](kit/README.md).
+Il faut git installé sur ton ordinateur et une copie locale de ton dépôt : voir « Pour aller encore plus loin » à la fin de la [fiche 5](05-forker-et-publier.md). Installation et explications : [kit/README.md](kit/README.md).
 
 ## Ce qui se transpose d'un outil à l'autre
 
-Si tu changes d'outil, par exemple pour un modèle ouvert qui tourne sur ton ordinateur ([fiche 6](06-assistant-en-local.md)), tout ne se transporte pas pareil :
+Si tu changes d'outil, par exemple pour un modèle ouvert qui tourne sur ton ordinateur ([fiche 7](07-assistant-en-local.md)), tout ne se transporte pas pareil :
 
 | Élément | Se transpose ? | Comment |
 |---|---|---|
@@ -91,4 +91,4 @@ C'est une bonne façon de comprendre un système : distinguer **l'idée** (véri
 
 ---
 
-Précédent : [4. Forker et publier](04-forker-et-publier.md) · [Sommaire](README.md) · Suivant : [6. Un assistant en local](06-assistant-en-local.md)
+Précédent : [5. Forker et publier](05-forker-et-publier.md) · [Sommaire](README.md) · Suivant : [7. Un assistant en local](07-assistant-en-local.md)

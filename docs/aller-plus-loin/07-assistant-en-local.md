@@ -1,8 +1,8 @@
-# 6. Faire tourner un assistant en local
+# 7. Faire tourner un assistant en local
 
 **Objectif :** comprendre comment utiliser un **modèle ouvert**, téléchargé et exécuté sur ton propre ordinateur, sans abonnement ni compte chez un fournisseur d'IA.
 **Durée :** 1 à 3 heures, selon ton ordinateur et ta connexion pour le téléchargement.
-**Niveau :** la fiche la plus avancée. Lis d'abord les fiches [2](02-comment-fonctionne-un-agent.md) et [5](05-garde-fous-assistant.md).
+**Niveau :** la fiche la plus avancée. Lis d'abord les fiches [3](03-comment-fonctionne-un-agent.md) et [6](06-garde-fous-assistant.md).
 **Sur téléphone :** non, il faut un ordinateur.
 
 > **Avant de commencer.** Cette fiche ne recommande aucun produit. Les noms cités ne sont que des exemples parmi d'autres, et ils changent vite : vérifie toujours la documentation à jour. Chaque site, chaque logiciel et chaque modèle a **ses propres conditions** (âge minimum, licence, usage autorisé). Lis-les, et parles-en à un adulte si tu es mineur. Ne télécharge jamais un logiciel depuis un site que tu ne connais pas.
@@ -35,7 +35,7 @@ Avantages :
    - sa **taille** : commence petit (de 1 à 8 milliards de paramètres) ;
    - s'il est entraîné pour le **code** ou pour la **conversation**.
 2. **Un logiciel qui fait tourner le modèle.** Il charge les poids et répond aux questions. Il en existe plusieurs, gratuits, en ligne de commande ou avec une interface graphique : par exemple Ollama et llama.cpp, qui sont **libres** (leur code est public), ou LM Studio, **gratuit mais pas libre**. Gratuit ne veut pas dire libre : vérifie la licence du logiciel comme celle du modèle. Beaucoup s'occupent aussi du téléchargement du modèle.
-3. **(Facultatif) Un assistant de code** qui se branche sur ce logiciel local. Plusieurs outils libres savent utiliser un modèle local (par exemple Aider, Continue, OpenHands… cherche « assistant de code modèle local » pour une liste à jour). Commence par un outil simple : OpenHands, par exemple, demande d'installer Docker et marche mal avec un petit modèle. C'est lui qui ajoute les **outils** et la **boucle** de la fiche 2.
+3. **(Facultatif) Un assistant de code** qui se branche sur ce logiciel local. Plusieurs outils libres savent utiliser un modèle local (par exemple Aider, Continue, OpenHands… cherche « assistant de code modèle local » pour une liste à jour). Commence par un outil simple : OpenHands, par exemple, demande d'installer Docker et marche mal avec un petit modèle. C'est lui qui ajoute les **outils** et la **boucle** de la fiche 3.
 
 ## Démarche générale
 
@@ -46,7 +46,7 @@ Les commandes exactes dépendent du logiciel choisi : suis **sa** documentation.
 3. Lui poser une question simple, **sans assistant de code** : « Explique ce que fait une boucle `for` en Python. » Observe la vitesse et la qualité.
 4. Si ça marche, brancher un assistant de code dessus, **dans une copie de ton projet** (un fork), jamais sur des fichiers importants.
 5. Copier [kit/AGENTS.md](kit/AGENTS.md) à l'endroit où l'assistant l'attend, et installer le hook [pre-commit](kit/hooks/pre-commit).
-6. Lui donner une petite tâche : « Ajoute un objet au quiz dans `js/quiz-donnees.js`. » Puis relis et teste (fiche 2, « La règle d'or »).
+6. Lui donner une petite tâche : « Ajoute un objet au quiz dans `js/quiz-donnees.js`. » Puis relis et teste (fiche 3, « La règle d'or »).
 
 ## Ce que tu vas constater (et c'est normal)
 
@@ -55,7 +55,7 @@ Les commandes exactes dépendent du logiciel choisi : suis **sa** documentation.
 - **Il invente avec assurance.** Comme tous les modèles, en plus fréquent quand il est petit.
 - **Il fait chauffer l'ordinateur.** Tu observes directement le coût énergétique d'un modèle (diapositive environnement). Imagine ce que ça donne pour des millions d'utilisateurs, avec des modèles 100 fois plus gros.
 
-Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 5 existent : plus le modèle est fragile, plus le cadre autour compte. Et le hook `pre-commit`, lui, marche aussi bien avec un petit modèle qu'avec un gros.
+Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 6 existent : plus le modèle est fragile, plus le cadre autour compte. Et le hook `pre-commit`, lui, marche aussi bien avec un petit modèle qu'avec un gros.
 
 ## Pour aller encore plus loin
 
@@ -65,4 +65,4 @@ Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 5 existent
 
 ---
 
-Précédent : [5. Garde-fous](05-garde-fous-assistant.md) · [Sommaire](README.md)
+Précédent : [6. Garde-fous](06-garde-fous-assistant.md) · [Sommaire](README.md)

@@ -75,4 +75,4 @@ Le départ est aléatoire : tes chiffres ne seront jamais exactement ceux de la 
 
 ---
 
-[Sommaire](README.md) · Suivant : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md)
+[Sommaire](README.md) · Suivant : [3. Comment fonctionne un agent ?](03-comment-fonctionne-un-agent.md)

@@ -1,4 +1,4 @@
-# 3. Bonnes pratiques
+# 4. Bonnes pratiques
 
 **Objectif :** prendre les habitudes qu'on attend d'un technicien ou d'un ingénieur qui travaille sur du code, seul ou en équipe.
 **Durée :** 20 minutes de lecture.
@@ -88,7 +88,7 @@ Pourquoi deux conventions ? En Python, un fichier est aussi un nom de module qu'
 Toutes ces règles restent valables, et sont encore plus importantes :
 
 - un assistant peut proposer de mettre un secret « en dur » dans le code : refuse ;
-- relis chaque modification avant de faire le commit (voir la [fiche 2](02-comment-fonctionne-un-agent.md)) ;
+- relis chaque modification avant de faire le commit (voir la [fiche 3](03-comment-fonctionne-un-agent.md)) ;
 - écris toi-même le message de commit, ou vérifie qu'il décrit vraiment ce qui a changé.
 
 ### Une conversation, un sujet
@@ -114,4 +114,4 @@ Dernier piège : un assistant a tendance à aller dans ton sens. Avant une déci
 
 ---
 
-Précédent : [2. Comment fonctionne un agent ?](02-comment-fonctionne-un-agent.md) · [Sommaire](README.md) · Suivant : [4. Forker et publier](04-forker-et-publier.md)
+Précédent : [3. Comment fonctionne un agent ?](03-comment-fonctionne-un-agent.md) · [Sommaire](README.md) · Suivant : [5. Forker et publier](05-forker-et-publier.md)

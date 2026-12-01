@@ -1,9 +1,9 @@
-# 4. Forker et publier la présentation
+# 5. Forker et publier la présentation
 
 **Objectif :** avoir ta propre copie de la présentation, en ligne, et y changer une diapositive.
 **Durée :** 30 à 45 minutes.
 **Il te faut :** un ordinateur (sur téléphone, c'est possible mais pénible), un navigateur et un compte GitHub.
-**Avant :** la [fiche 3](03-bonnes-pratiques.md), surtout « Ne jamais publier de secrets ».
+**Avant :** la [fiche 4](04-bonnes-pratiques.md), surtout « Ne jamais publier de secrets ».
 
 > GitHub est un service en ligne qui héberge du code. Il a des conditions d'utilisation et un âge minimum : vérifie-les avant de t'inscrire, et parles-en à un adulte si tu es mineur. D'autres plateformes du même type existent (par exemple GitLab, Codeberg) ; les étapes ci-dessous sont celles de GitHub, mais les idées sont les mêmes partout.
 
@@ -108,4 +108,4 @@ Le `README.md` à la racine du dépôt explique aussi comment lancer la présent
 
 ---
 
-Précédent : [3. Bonnes pratiques](03-bonnes-pratiques.md) · [Sommaire](README.md) · Suivant : [5. Garde-fous](05-garde-fous-assistant.md)
+Précédent : [4. Bonnes pratiques](04-bonnes-pratiques.md) · [Sommaire](README.md) · Suivant : [6. Garde-fous](06-garde-fous-assistant.md)

@@ -1,8 +1,8 @@
 # Le kit « garde-fous »
 
-> Facultatif, à ton rythme. Ce kit accompagne la [fiche 5](../05-garde-fous-assistant.md). Lis-la d'abord : elle explique pourquoi ces fichiers existent.
+> Facultatif, à ton rythme. Ce kit accompagne la [fiche 6](../06-garde-fous-assistant.md). Lis-la d'abord : elle explique pourquoi ces fichiers existent.
 
-Ce dossier contient de quoi **encadrer un assistant de code**, quel qu'il soit : un assistant en ligne, un outil installé sur ton ordinateur, ou un modèle ouvert que tu fais tourner toi-même (voir la [fiche 6](../06-assistant-en-local.md)).
+Ce dossier contient de quoi **encadrer un assistant de code**, quel qu'il soit : un assistant en ligne, un outil installé sur ton ordinateur, ou un modèle ouvert que tu fais tourner toi-même (voir la [fiche 7](../07-assistant-en-local.md)).
 
 Tout est du **texte simple** (Markdown) ou un petit script lisible. Rien ne s'exécute tout seul. Rien n'est lié à un produit ou à un abonnement.
 
