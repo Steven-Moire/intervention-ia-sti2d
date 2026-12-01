@@ -14,12 +14,14 @@ Tout fonctionne **hors ligne** : HTML, CSS et JavaScript purs, sans framework, s
 intervention-ia-sti2d/
 ├── index.html                  présentation (le cœur du projet)
 ├── activites/
-│   └── ia-ou-pas-ia.html       mini-quiz sur téléphone
-├── css/                        commun.css, presentation.css (+ impression), quiz.css
+│   ├── ia-ou-pas-ia.html       mini-quiz sur téléphone
+│   └── feux-du-reglement.html  jeu de la fiche 2 : usages de l'IA et règlement européen
+├── css/                        commun.css, presentation.css (+ impression), quiz.css, jeux.css
 ├── js/
 │   ├── config.js               TOUS les liens externes (à compléter : TODO_URL)
 │   ├── liens.js                applique config.js aux pages
 │   ├── presentation.js         navigation de la présentation
+│   ├── feux-donnees.js, feux.js   situations et logique du jeu « Feu rouge, orange ou vert ? »
 │   ├── quiz-donnees.js         les 12 objets du quiz
 │   └── quiz.js                 logique du quiz
 ├── assets/

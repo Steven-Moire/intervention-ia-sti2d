@@ -104,15 +104,19 @@ async function testerPresentation(nav, largeur, hauteur, police) {
   return problemes;
 }
 
+const ACTIVITES = ["ia-ou-pas-ia.html", "feux-du-reglement.html"];
+
 async function testerQuiz(nav, largeur, hauteur) {
   const problemes = [];
   const { ctx, page } = await nouvellePage(nav, largeur, hauteur, problemes);
-  await page.goto(adresse("activites/ia-ou-pas-ia.html"));
-  const depasse = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-  );
-  if (depasse > 1) {
-    problemes.push(`quiz trop large de ${depasse} px`);
+  for (const fichier of ACTIVITES) {
+    await page.goto(adresse("activites/" + fichier));
+    const depasse = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    if (depasse > 1) {
+      problemes.push(`${fichier} trop large de ${depasse} px`);
+    }
   }
   await ctx.close();
   return problemes;

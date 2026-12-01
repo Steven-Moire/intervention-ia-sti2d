@@ -1,0 +1,126 @@
+/* jeux.css — compléments à quiz.css pour les jeux de la fiche « Enjeux et débouchés ».
+   La couleur n'est jamais seule : chaque niveau a aussi une icône et un texte. */
+
+.choix.colonne {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.choix.colonne .bouton {
+  min-height: 3.4rem;
+  font-size: 1.15rem;
+  text-align: left;
+  padding: 0.4rem 0.8rem;
+}
+
+.choix .bouton.ne-sais-pas {
+  font-weight: 400;
+  font-size: 1rem;
+  min-height: 2.8rem;
+  text-align: center;
+}
+
+.niveau-interdit {
+  border-color: var(--ko);
+}
+
+.niveau-haut-risque {
+  border-color: var(--alerte);
+}
+
+.niveau-transparence {
+  border-color: var(--accent);
+}
+
+.niveau-minimal {
+  border-color: var(--ok);
+}
+
+.badge.niveau-interdit {
+  background: var(--ko-fond);
+  color: var(--ko);
+}
+
+.badge.niveau-haut-risque {
+  background: var(--alerte-fond);
+  color: var(--alerte);
+}
+
+.badge.niveau-transparence {
+  background: var(--accent-fond);
+  color: var(--accent);
+}
+
+.badge.niveau-minimal {
+  background: var(--ok-fond);
+  color: var(--ok);
+}
+
+.verdict {
+  outline: none;
+}
+
+.fiche-correction {
+  margin: 0.6rem 0 0;
+}
+
+.fiche-correction dt {
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.fiche-correction dd {
+  margin: 0.1rem 0 0;
+}
+
+.carte-quiz h2:focus,
+.carte-quiz h3:focus {
+  outline: none;
+}
+
+/* Jeu « chef de projet » : jauges en texte et en symboles, pas en couleur seule. */
+.jauges {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.jauges li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  background: var(--fond-doux);
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.jauge-valeur {
+  font-family: var(--police-mono);
+  letter-spacing: 0.05em;
+}
+
+.effets {
+  margin: 0.4rem 0;
+  padding-left: 1.2rem;
+}
+
+.question-ouverte {
+  background: var(--accent-fond);
+  border-left: 4px solid var(--accent);
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.3rem;
+}
+
+.liens-jeux {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.liens-jeux a {
+  font-weight: 700;
+}

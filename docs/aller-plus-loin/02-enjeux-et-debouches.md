@@ -58,6 +58,8 @@ Le règlement s'applique par étapes : les interdictions depuis février 2025, l
 
 ## 4. À toi de juger
 
+> 🎮 **Version jeu, 5 minutes :** [Feu rouge, orange ou vert ?](https://steven-moire.github.io/intervention-ia-sti2d/activites/feux-du-reglement.html), 9 usages de l'IA à classer selon le règlement européen. Sans compte, rien n'est envoyé. Si le lien ne marche pas, ouvre le fichier `activites/feux-du-reglement.html` du dépôt, ou fais la version écrite ci-dessous.
+
 Pour chaque situation, cherche quatre choses :
 1. Qu'est-ce que ça apporte ?
 2. Quel est le risque ?

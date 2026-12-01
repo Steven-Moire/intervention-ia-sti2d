@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feu rouge, orange ou vert ?</title>
+  <meta name="description" content="Mini-jeu : 9 usages de l'IA à classer selon le règlement européen sur l'IA. Fonctionne hors ligne, rien n'est envoyé.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/commun.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+  <link rel="stylesheet" href="../css/jeux.css">
+  <script src="../js/config.js"></script>
+  <script src="../js/liens.js"></script>
+  <script src="../js/feux-donnees.js"></script>
+  <script src="../js/feux.js"></script>
+</head>
+<body>
+<main class="quiz">
+
+  <header class="quiz-entete">
+    <h1>Feu rouge, orange ou vert ?</h1>
+    <p class="critere">En Europe, la loi classe les usages de l'IA selon leur <strong>niveau de risque</strong>. À toi de les classer.</p>
+  </header>
+
+  <noscript>
+    <p class="carte-quiz">Ce jeu a besoin de JavaScript. Tu trouveras une version écrite dans la fiche « Enjeux et débouchés ».</p>
+  </noscript>
+
+  <section id="ecran-accueil" class="carte-quiz" hidden>
+    <p><strong>9 situations, environ 5 minutes.</strong> Pour chacune, choisis un niveau :</p>
+    <ul>
+      <li><strong>⛔ Interdit</strong> : trop dangereux pour les droits des personnes.</li>
+      <li><strong>⚠️ Haut risque</strong> : autorisé, mais très encadré (contrôle humain, données vérifiées).</li>
+      <li><strong>💬 Transparence</strong> : autorisé, mais il faut prévenir que c'est une IA.</li>
+      <li><strong>✅ Pas d'obligation particulière</strong> : tout le reste.</li>
+    </ul>
+    <p class="petit">Attention : c'est l'<strong>usage</strong> qui compte, pas la technique. Ton score reste sur ton téléphone : rien n'est envoyé, aucune inscription.</p>
+    <button type="button" class="bouton principal" id="bouton-commencer">Commencer</button>
+  </section>
+
+  <section id="ecran-question" class="carte-quiz" hidden aria-live="polite">
+    <div class="quiz-progression">
+      <span id="question-numero">1 / 9</span>
+      <span id="question-score">Score : 0</span>
+    </div>
+    <div class="barre" aria-hidden="true"><div id="barre-quiz"></div></div>
+    <h2 id="question-titre">…</h2>
+    <p id="question-detail" class="detail">…</p>
+
+    <div class="choix colonne" id="choix">
+      <button type="button" class="bouton niveau-interdit" data-reponse="interdit">⛔ Interdit</button>
+      <button type="button" class="bouton niveau-haut-risque" data-reponse="haut-risque">⚠️ Haut risque</button>
+      <button type="button" class="bouton niveau-transparence" data-reponse="transparence">💬 Transparence</button>
+      <button type="button" class="bouton niveau-minimal" data-reponse="minimal">✅ Pas d'obligation</button>
+      <button type="button" class="bouton ne-sais-pas" data-reponse="ne-sais-pas">Je ne sais pas</button>
+    </div>
+
+    <div id="correction" class="correction" hidden>
+      <p id="correction-verdict" class="verdict">…</p>
+      <p><span id="correction-niveau" class="badge">…</span></p>
+      <p id="correction-pourquoi">…</p>
+      <dl class="fiche-correction">
+        <dt>Ce que ça apporte</dt>
+        <dd id="correction-apport">…</dd>
+        <dt>Le risque</dt>
+        <dd id="correction-risque">…</dd>
+        <dt>Et sans IA ?</dt>
+        <dd id="correction-sans-ia">…</dd>
+        <dt>Un métier concerné</dt>
+        <dd id="correction-metier">…</dd>
+      </dl>
+      <p id="correction-nuance" class="nuance" hidden>…</p>
+      <button type="button" class="bouton principal" id="bouton-suivant">Suivant</button>
+    </div>
+  </section>
+
+  <section id="ecran-fin" class="carte-quiz" hidden>
+    <h2 id="titre-fin">Terminé !</h2>
+    <p class="score-final" id="score-final">0 / 9</p>
+    <p id="message-final">…</p>
+    <h3>Récapitulatif</h3>
+    <ul class="recap" id="recap"></ul>
+    <p class="petit">Ces règles visent les entreprises et les institutions qui fabriquent ou utilisent ces systèmes, pas toi quand tu te sers d'une IA. Elles s'appliquent par étapes jusqu'en 2028, et les dates peuvent encore changer : vérifie sur le site officiel du droit européen (EUR-Lex).</p>
+    <button type="button" class="bouton principal" id="bouton-recommencer">Rejouer</button>
+  </section>
+
+  <p class="pied"><a data-lien="aller-plus-loin" href="../docs/aller-plus-loin/README.md">Retour aux fiches</a> · <a href="../index.html">La présentation</a></p>
+</main>
+</body>
+</html>
