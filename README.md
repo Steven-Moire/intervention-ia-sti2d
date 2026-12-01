@@ -5,6 +5,7 @@ Support d'une intervention de **1 h à 2 h** sur l'intelligence artificielle, po
 - **Une présentation** (`index.html`) à projeter. Navigation au clavier ou au doigt, notes de l'orateur, version « tableau » pour chaque diapositive.
 - **Une activité sur téléphone** (`activites/ia-ou-pas-ia.html`) : 12 objets du quotidien, « IA ou pas IA ? ».
 - **Un support facultatif** (`docs/aller-plus-loin/`) pour les élèves qui veulent continuer seuls.
+- **Une fiche enseignant** (`docs/enseignant/`) : une activité de 30 min à refaire en classe sans l'intervenant.
 
 Tout fonctionne **hors ligne** : HTML, CSS et JavaScript purs, sans framework, sans CDN, sans police externe, sans traceur. Aucune donnée personnelle n'est collectée. Seuls les liens vers des outils tiers (Quick, Draw!, Teachable Machine, etc.) demandent une connexion.
 
@@ -31,6 +32,7 @@ intervention-ia-sti2d/
 │   └── qr/                     QR codes SVG générés par scripts/generate_qr.py
 ├── docs/aller-plus-loin/       support facultatif, en autonomie (fiches 1 à 7)
 │   └── kit/                    garde-fous pour assistant de code : AGENTS.md, consignes, hook pre-commit
+├── docs/enseignant/            fiche enseignant : activité « réseau de neurones » de 30 min
 ├── scripts/
 │   ├── generate_qr.py          génère assets/qr/*.svg depuis js/config.js
 │   ├── check_links.py          vérifie les liens du dépôt
