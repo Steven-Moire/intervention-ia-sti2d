@@ -13,14 +13,19 @@ Contrôles :
    dans la même page.
 3. js/config.js : liste les adresses encore à compléter (TODO_URL).
 4. Avec --online : chaque adresse externe répond (requête HEAD, puis GET si refusée).
+   Un site qui refuse les robots (HTTP 403 ou 429) est signalé « à vérifier à la main »,
+   sans compter comme une erreur.
 
-Code de sortie : 0 si tout va bien, 1 sinon. Bibliothèque standard uniquement.
+Code de sortie : 0 si tout va bien, 1 sinon. Bibliothèque standard uniquement ; si
+certifi est installé (.venv, voir requirements.txt), ses racines TLS remplacent celles
+du système, parfois incomplètes sous Windows. La vérification TLS reste toujours active.
 """
 
 from __future__ import annotations
 
 import argparse
 import re
+import ssl
 import sys
 import urllib.error
 import urllib.request
@@ -31,6 +36,11 @@ from urllib.parse import unquote, urlsplit
 
 from config_liens import RACINE, TODO, lire_liens, resoudre
 
+try:
+    import certifi
+except ImportError:
+    certifi = None
+
 # .claude et rules-ref : configuration locale de l'intervenant, non publiée (voir .gitignore).
 DOSSIERS_IGNORES = {".git", ".venv", "venv", "node_modules", "__pycache__", ".claude", "rules-ref"}
 FICHIERS_IGNORES = {"CLAUDE.md"}
@@ -39,6 +49,8 @@ SCHEMAS_IGNORES = ("mailto:", "tel:", "data:", "javascript:")
 DELAI_RESEAU_S = 10
 PREFIXE_DEFINITION = "def-"  # même préfixe que js/bulles.js
 PREMIER_CODE_ERREUR_HTTP = 400
+CODES_ANTI_ROBOTS = {403, 429}  # le site refuse les robots : la page existe peut-être
+OK, A_LA_MAIN, KO = "OK ", "?? ", "KO "
 
 _LIEN_MD_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|!\[[^\]]*\]\(([^)\s]+)\)")
 _BLOC_CODE_MD_RE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
@@ -119,21 +131,49 @@ def verifier_lien_local(source: Path, lien: str, cache_html: dict[Path, PageHtml
     return None
 
 
-def tester_url(url: str) -> str | None:
-    """Retourne un message d'erreur si l'adresse externe ne répond pas, sinon None."""
+def contexte_tls() -> ssl.SSLContext:
+    """Contexte TLS vérifié : racines de certifi si installé, sinon celles du système."""
+    if certifi is None:
+        return ssl.create_default_context()
+    return ssl.create_default_context(cafile=certifi.where())
+
+
+def tester_url(url: str, contexte: ssl.SSLContext) -> tuple[str, str]:
+    """Teste une adresse externe : (OK | A_LA_MAIN | KO, message éventuel)."""
     entetes = {"User-Agent": "check-links/1.0 (verification de liens)"}
     for methode in ("HEAD", "GET"):
         requete = urllib.request.Request(url, method=methode, headers=entetes)
         try:
-            with urllib.request.urlopen(requete, timeout=DELAI_RESEAU_S) as reponse:
+            with urllib.request.urlopen(requete, timeout=DELAI_RESEAU_S, context=contexte) as reponse:
                 if reponse.status < PREMIER_CODE_ERREUR_HTTP:
-                    return None
+                    return OK, ""
         except urllib.error.HTTPError as erreur:
             if methode == "GET":
-                return f"HTTP {erreur.code}"
+                if erreur.code in CODES_ANTI_ROBOTS:
+                    return A_LA_MAIN, f"HTTP {erreur.code}, le site refuse les robots : à vérifier à la main"
+                return KO, f"HTTP {erreur.code}"
         except (urllib.error.URLError, TimeoutError, OSError) as erreur:
-            return f"injoignable ({erreur})"
-    return "réponse inattendue"
+            return KO, f"injoignable ({erreur})"
+    return KO, "réponse inattendue"
+
+
+def tester_externes(externes: set[str]) -> list[str]:
+    """Contrôle 4 : affiche l'état de chaque adresse et retourne les erreurs (KO seulement)."""
+    contexte = contexte_tls()
+    erreurs: list[str] = []
+    a_verifier_main: list[str] = []
+    for url in sorted(externes):
+        etat, message = tester_url(url, contexte)
+        print(f"  {etat} {url}" + (f" — {message}" if message else ""))
+        if etat == KO:
+            erreurs.append(f"adresse externe : {url} — {message}")
+        elif etat == A_LA_MAIN:
+            a_verifier_main.append(url)
+    if a_verifier_main:
+        print(f"\nÀ vérifier à la main dans un navigateur ({len(a_verifier_main)}) :")
+        for url in a_verifier_main:
+            print(f"  - {url}")
+    return erreurs
 
 
 def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
@@ -187,11 +227,7 @@ def main(argv: list[str] | None = None) -> int:
             externes.add(url)
 
     if args.online:
-        for url in sorted(externes):
-            message = tester_url(url)
-            print(f"  {'OK ' if message is None else 'KO '} {url}" + (f" — {message}" if message else ""))
-            if message:
-                erreurs.append(f"adresse externe : {url} — {message}")
+        erreurs.extend(tester_externes(externes))
     else:
         print(f"{len(externes)} adresses externes non testées (ajouter --online pour les tester).")
 

@@ -1,3 +1,6 @@
-# Seule dépendance du projet, utilisée uniquement par scripts/generate_qr.py.
-# check_links.py n'utilise que la bibliothèque standard de Python.
+# qrcode : utilisé uniquement par scripts/generate_qr.py.
 qrcode==8.2
+# certifi (facultatif) : racines TLS à jour pour check_links.py --online, quand le
+# magasin de certificats du système est incomplet. Sans lui, le script marche
+# avec la bibliothèque standard seule.
+certifi==2026.11.20
