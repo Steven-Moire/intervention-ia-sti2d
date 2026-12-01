@@ -121,6 +121,34 @@ class Analyse(AvecDossierTemporaire):
         self.assertEqual(check_links.liens_markdown(chemin), ["a.md", "b.png", "c.md"])
 
 
+class VerifierFichiers(AvecDossierTemporaire):
+    """verifier_fichiers : clés data-lien, termes, liens locaux et adresses externes."""
+
+    def test_releve_erreurs_et_adresses(self) -> None:
+        (self.dossier / "page.html").write_text(
+            '<a data-lien="site" href="https://exemple.org/">a</a><a data-lien="inconnue">b</a>'
+            '<button data-terme="neurone">n</button><button data-terme="absent">x</button>'
+            '<dt id="def-neurone">n</dt><a href="absente.html">c</a><a href="#">d</a>',
+            encoding="utf-8",
+        )
+        (self.dossier / "doc.md").write_text(
+            "[ok](page.html) [cassé](manque.md) [mail](mailto:a@b.c)", encoding="utf-8"
+        )
+        externes: set[str] = set()
+        with mock.patch.object(check_links, "RACINE", self.dossier):
+            erreurs = check_links.verifier_fichiers({"site"}, externes)
+        self.assertEqual(externes, {"https://exemple.org/"})
+        self.assertEqual(
+            erreurs,
+            [
+                "doc.md : fichier introuvable : manque.md",
+                "page.html : clé data-lien inconnue dans js/config.js : inconnue",
+                "page.html : terme sans définition (id def-absent absent) : absent",
+                "page.html : fichier introuvable : absente.html",
+            ],
+        )
+
+
 class TesterUrl(unittest.TestCase):
     """tester_url : interprétation des réponses (réseau simulé)."""
 

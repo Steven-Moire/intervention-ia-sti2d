@@ -8,6 +8,14 @@
  *
  * Format volontairement simple (une entrée par bloc, guillemets doubles) :
  * scripts/generate_qr.py et scripts/check_links.py le lisent aussi.
+ * Pour qu'ils le lisent sans erreur, dans window.LIENS :
+ * - clé en minuscules, chiffres et tirets : "ma-cle": { ... } ;
+ * - chaque entrée a soit url, soit base + chemin (base = une autre clé) ;
+ * - pas de guillemet double dans un texte, même échappé (\") : écrire « » ;
+ * - pas de commentaire à l'intérieur d'une entrée ;
+ * - window.LIENS reste le dernier objet du fichier ;
+ * - noms de champs en minuscules sans tiret bas (label, url, base, chemin, credit).
+ * Une entrée mal formée arrête les scripts avec un message, elle n'est jamais ignorée.
  */
 window.INTERVENTION = {
   intervenant: "Steven-Moire",

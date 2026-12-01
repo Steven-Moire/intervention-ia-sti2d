@@ -66,8 +66,9 @@ class Main(AvecDossierTemporaire):
         return code, sortie.getvalue()
 
     def test_ecrit_un_svg_par_cle(self) -> None:
-        code, _ = self.lancer()
+        code, sortie = self.lancer()
         self.assertEqual(code, 0)
+        self.assertIn("2 fichiers écrits dans assets/qr", sortie)
         self.assertEqual((self.dossier_qr / "site.svg").read_text(encoding="utf-8"), "https://exemple.org/")
         cadre = (self.dossier_qr / "plus-tard.svg").read_text(encoding="utf-8")
         self.assertIn("À venir &lt;bientôt&gt;", cadre)

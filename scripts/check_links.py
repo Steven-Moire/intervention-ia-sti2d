@@ -174,7 +174,7 @@ def tester_url(url: str, contexte: ssl.SSLContext) -> tuple[str, str]:
                 if erreur.code in CODES_ANTI_ROBOTS:
                     return A_LA_MAIN, f"HTTP {erreur.code}, le site refuse les robots : à vérifier à la main"
                 return KO, f"HTTP {erreur.code}"
-        except (urllib.error.URLError, TimeoutError, OSError) as erreur:
+        except OSError as erreur:  # couvre URLError (réseau, TLS) et TimeoutError
             return KO, f"injoignable ({erreur})"
     return KO, "réponse inattendue"
 
@@ -198,6 +198,21 @@ def tester_externes(externes: set[str]) -> list[str]:
     return erreurs
 
 
+def erreurs_cles_html(relatif: Path, page: PageHtml, cles_connues: set[str]) -> list[str]:
+    """Contrôle 2 : clés data-lien inconnues de config.js et termes sans définition dans la page."""
+    erreurs = [
+        f"{relatif} : clé data-lien inconnue dans js/config.js : {cle}"
+        for cle in page.cles_config
+        if cle not in cles_connues
+    ]
+    erreurs.extend(
+        f"{relatif} : terme sans définition (id {PREFIXE_DEFINITION}{cle} absent) : {cle}"
+        for cle in page.cles_termes
+        if PREFIXE_DEFINITION + cle not in page.ids
+    )
+    return erreurs
+
+
 def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
     """Contrôles 1 et 2 ; remplit externes avec les adresses http(s) rencontrées."""
     erreurs: list[str] = []
@@ -207,27 +222,23 @@ def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
         if fichier.suffix == ".html":
             page = cache_html.setdefault(fichier.resolve(), analyser_html(fichier))
             liens = page.liens
-            erreurs.extend(
-                f"{relatif} : clé data-lien inconnue dans js/config.js : {cle}"
-                for cle in page.cles_config
-                if cle not in cles_connues
-            )
-            erreurs.extend(
-                f"{relatif} : terme sans définition (id {PREFIXE_DEFINITION}{cle} absent) : {cle}"
-                for cle in page.cles_termes
-                if PREFIXE_DEFINITION + cle not in page.ids
-            )
+            erreurs.extend(erreurs_cles_html(relatif, page, cles_connues))
         else:
             liens = liens_markdown(fichier)
-        for lien in liens:
-            if lien.startswith(SCHEMAS_EXTERNES):
-                externes.add(lien)
-            elif lien in {"", "#"} or lien.startswith(SCHEMAS_IGNORES):
-                continue
-            else:
-                message = verifier_lien_local(fichier.resolve(), lien, cache_html)
-                if message:
-                    erreurs.append(f"{relatif} : {message}")
+        erreurs.extend(f"{relatif} : {message}" for message in erreurs_liens(fichier, liens, externes, cache_html))
+    return erreurs
+
+
+def erreurs_liens(fichier: Path, liens: list[str], externes: set[str], cache_html: dict[Path, PageHtml]) -> list[str]:
+    """Contrôle 1 pour un fichier : liens locaux cassés ; les adresses http(s) vont dans externes."""
+    erreurs = []
+    for lien in liens:
+        if lien.startswith(SCHEMAS_EXTERNES):
+            externes.add(lien)
+        elif lien not in {"", "#"} and not lien.startswith(SCHEMAS_IGNORES):
+            message = verifier_lien_local(fichier.resolve(), lien, cache_html)
+            if message:
+                erreurs.append(message)
     return erreurs
 
 

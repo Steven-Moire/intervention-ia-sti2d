@@ -104,7 +104,7 @@ def main() -> int:
             ecrire_qr(url, destination)
             print(f"  [QR]          {cle} -> {url}")
 
-    print(f"\n{len(liens)} fichiers écrits dans {DOSSIER_QR.relative_to(RACINE)}")
+    print(f"\n{len(liens)} fichiers écrits dans {DOSSIER_QR.relative_to(RACINE).as_posix()}")
     if a_completer:
         print("Clés encore en TODO_URL : " + ", ".join(a_completer))
     signaler_orphelins(qr_orphelins(DOSSIER_QR, liens))
