@@ -21,6 +21,9 @@ Tu peux lire les fiches dans l'ordre, ou seulement celle qui t'intéresse. Compt
 5. [Faire tourner un assistant en local](05-assistant-en-local.md) *(avancé)*
    Utiliser un modèle ouvert sur ton propre ordinateur, sans abonnement, et découvrir ses limites.
 
+6. [Défi : dompter un réseau de neurones](06-defi-reseau-de-neurones.md)
+   Reprendre la démo du wifi dans un simulateur en ligne : une forme plus tordue, de meilleurs indices, et le piège de l'apprentissage par cœur.
+
 ## Avant de commencer
 
 - **Aucun achat n'est nécessaire.** Tout ce qui est décrit ici peut se faire avec des outils gratuits, sur un ordinateur du lycée ou chez toi.

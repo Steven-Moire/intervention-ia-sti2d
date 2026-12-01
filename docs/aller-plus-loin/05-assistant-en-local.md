@@ -64,4 +64,4 @@ Chacune de ces limites montre **pourquoi** les garde-fous de la fiche 4 existent
 
 ---
 
-Précédent : [4. Garde-fous](04-garde-fous-assistant.md) · [Sommaire](README.md)
+Précédent : [4. Garde-fous](04-garde-fous-assistant.md) · [Sommaire](README.md) · Suivant : [6. Défi réseau de neurones](06-defi-reseau-de-neurones.md)

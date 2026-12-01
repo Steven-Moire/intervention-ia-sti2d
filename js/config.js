@@ -73,6 +73,11 @@ window.LIENS = {
     url: "https://playground.tensorflow.org/#dataset=circle&networkShape=&activation=tanh&learningRate=0.03&noise=0&x=true&y=true",
     credit: "Daniel Smilkov, Shan Carter (projet TensorFlow)"
   },
+  "tensorflow-playground-demo": {
+    label: "TensorFlow Playground (démo en classe, réglages techniques masqués)",
+    url: "https://playground.tensorflow.org/#dataset=circle&networkShape=&activation=tanh&learningRate=0.03&noise=0&x=true&y=true&learningRate_hide=true&activation_hide=true&regularization_hide=true&regularizationRate_hide=true&batchSize_hide=true&percTrainData_hide=true&noise_hide=true&problem_hide=true&dataset_hide=true&discretize_hide=true&showTestData_hide=true&xTimesY_hide=true&xSquared_hide=true&ySquared_hide=true&cosX_hide=true&sinX_hide=true&cosY_hide=true&sinY_hide=true&hideText=true",
+    credit: "Daniel Smilkov, Shan Carter (projet TensorFlow)"
+  },
   "visualisation-3d-mnist": {
     label: "Réseau de neurones en 3D (chiffres MNIST)",
     url: "https://adamharley.com/nn_vis/cnn/3d.html",
