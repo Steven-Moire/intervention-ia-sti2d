@@ -27,21 +27,27 @@ signaler() {
 
 # Lignes ajoutées par ce commit dans un fichier donné.
 lignes_ajoutees() {
-	git diff --cached --no-color -U0 -- "$1" | grep '^+' | grep -v '^+++'
+	git --literal-pathspecs diff --cached --no-color -U0 -- "$1" | grep '^+' | grep -v '^+++'
 }
 
 # Liste des mots interdits, sans lignes vides ni commentaires.
+# tr -d '\r' : une liste écrite sous Windows (fins de ligne CRLF) garderait un \r
+# invisible au bout de chaque mot, et plus aucun mot ne serait reconnu.
 termes_perso() {
-	[ -f "$LISTE_PERSO" ] && grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$LISTE_PERSO"
+	[ -f "$LISTE_PERSO" ] && tr -d '\r' <"$LISTE_PERSO" | grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$'
 }
 
-fichiers=$(git diff --cached --name-only --diff-filter=ACM)
+# A = ajouté, C = copié, M = modifié, R = renommé (un fichier renommé peut aussi
+# recevoir un secret). --literal-pathspecs : un nom comme [x].txt reste un nom, pas un motif.
+fichiers=$(git --literal-pathspecs diff --cached --name-only --diff-filter=ACMR)
 termes=$(termes_perso)
 
 # IFS = retour à la ligne : les noms de fichiers avec espaces restent entiers.
+# set -f : le shell ne remplace pas [x].txt par x.txt (pas de motifs * ? [ ]).
 ancien_ifs=$IFS
 IFS='
 '
+set -f
 for fichier in $fichiers; do
 	[ "$fichier" = "$CE_SCRIPT" ] && continue
 	if [ "$fichier" = "$LISTE_PERSO" ]; then
@@ -63,10 +69,19 @@ for fichier in $fichiers; do
 	if printf '%s\n' "$ajouts" | grep -E -i -q -e "$MOTIF_AFFECTATION"; then
 		signaler "$fichier" "ressemble à un mot de passe écrit en clair"
 	fi
-	if [ -n "$termes" ] && printf '%s\n' "$ajouts" | grep -F -i -w -q -e "$termes"; then
-		signaler "$fichier" "contient un mot de $LISTE_PERSO"
+	if [ -n "$termes" ]; then
+		# LC_ALL=C.UTF-8 : sous Windows (Git Bash), « grep -F -i » plante dans la locale
+		# par défaut. Si grep échoue quand même (code 2 ou plus), on bloque plutôt que de
+		# laisser passer un mot interdit sans rien dire.
+		printf '%s\n' "$ajouts" | LC_ALL=C.UTF-8 grep -F -i -w -q -e "$termes"
+		case $? in
+		0) signaler "$fichier" "contient un mot de $LISTE_PERSO" ;;
+		1) ;;
+		*) signaler "$fichier" "vérification des mots de $LISTE_PERSO impossible (grep a échoué)" ;;
+		esac
 	fi
 done
+set +f
 IFS=$ancien_ifs
 
 if [ "$probleme" -ne 0 ]; then
