@@ -75,7 +75,7 @@
     if (correct) {
       etat.score += 1;
     }
-    etat.reponses.push({ titre: s.titre, correct: correct, niveau: s.niveau });
+    etat.reponses.push({ titre: s.titre, correct: correct, niveau: s.niveau, neSavaitPas: choix === NE_SAIS_PAS });
 
     document.querySelectorAll("#choix button").forEach(function (b) {
       b.disabled = true;
@@ -114,7 +114,8 @@
     etat.reponses.forEach(function (r) {
       var li = document.createElement("li");
       li.className = r.correct ? "juste" : "faux";
-      li.textContent = (r.correct ? "✓ " : "✗ ") + r.titre + " — " + NIVEAUX[r.niveau];
+      var marque = r.correct ? "✓ " : r.neSavaitPas ? "? " : "✗ ";
+      li.textContent = marque + r.titre + " — " + NIVEAUX[r.niveau] + (r.neSavaitPas ? " (tu ne savais pas)" : "");
       recap.appendChild(li);
     });
     $("barre-quiz").style.width = "100%";

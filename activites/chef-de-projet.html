@@ -41,7 +41,7 @@
     <button type="button" class="bouton principal" id="bouton-commencer">Commencer</button>
   </section>
 
-  <section id="ecran-etape" class="carte-quiz" hidden aria-live="polite">
+  <section id="ecran-etape" class="carte-quiz" hidden>
     <div class="quiz-progression">
       <span id="etape-progression">Étape 1 / 6</span>
     </div>
@@ -52,7 +52,7 @@
 
     <div class="choix colonne options-longues" id="etape-options"></div>
 
-    <div id="etape-resultat" class="correction" hidden>
+    <div id="etape-resultat" class="correction" hidden aria-live="polite">
       <p id="etape-consequence">…</p>
       <ul class="effets" id="etape-effets"></ul>
       <button type="button" class="bouton principal" id="bouton-suivant">Suivant</button>

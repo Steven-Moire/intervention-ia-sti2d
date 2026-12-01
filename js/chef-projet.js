@@ -72,16 +72,30 @@
     });
   }
 
-  function afficherEffets(effets) {
+  function texteEffet(prevu, reel) {
+    if (reel === 0) {
+      return prevu > 0 ? "déjà au maximum" : "déjà au minimum";
+    }
+    return reel > 0 ? "+" + reel : String(reel);
+  }
+
+  /* Affiche l'écart réel (une jauge bornée peut ne pas bouger). */
+  function afficherEffets(effets, avant) {
     var liste = $("etape-effets");
     liste.textContent = "";
     jauges().forEach(function (j) {
-      var d = effets[j.cle];
-      if (!d) {
+      var prevu = effets[j.cle];
+      if (!prevu) {
         return;
       }
+      var reel = etat.valeurs[j.cle] - avant[j.cle];
       var li = document.createElement("li");
-      li.textContent = j.nom + " " + (d > 0 ? "▲ +" + d : "▼ " + d);
+      var fleche = document.createElement("span");
+      fleche.setAttribute("aria-hidden", "true");
+      fleche.textContent = prevu > 0 ? " ▲ " : " ▼ ";
+      li.appendChild(document.createTextNode(j.nom));
+      li.appendChild(fleche);
+      li.appendChild(document.createTextNode(texteEffet(prevu, reel)));
       liste.appendChild(li);
     });
   }
@@ -120,10 +134,16 @@
     $("etape-titre").focus();
   }
 
+  function dernierEcran() {
+    return etat.index + 1 === etapes().length && !etat.evenementsEnAttente.length;
+  }
+
   function montrerResultat(consequence, effets) {
+    var avant = etat.valeurs;
     appliquer(effets);
     $("etape-consequence").textContent = consequence;
-    afficherEffets(effets);
+    afficherEffets(effets, avant);
+    $("bouton-suivant").textContent = dernierEcran() ? "Voir mon bilan" : "Suivant";
     afficherJauges($("jauges"));
     $("etape-resultat").hidden = false;
     $("etape-consequence").focus();
@@ -154,6 +174,8 @@
     montrerResultat("Ce que ça change :", ev.effets);
   }
 
+  /* À égalité, la première jauge de CHEF_PROJET_JAUGES l'emporte : l'ordre du tableau
+     (qualité, budget, sobriété, confiance) est l'ordre de priorité de la question. */
   function jaugeLaPlusBasse() {
     return jauges().reduce(function (min, j) {
       return etat.valeurs[j.cle] < etat.valeurs[min.cle] ? j : min;
