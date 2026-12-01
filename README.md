@@ -23,6 +23,8 @@ intervention-ia-sti2d/
 │   ├── config.js               TOUS les liens externes (à compléter : TODO_URL)
 │   ├── liens.js                applique config.js aux pages
 │   ├── presentation.js         navigation de la présentation
+│   ├── bulles.js               bulles d'explication des termes (définitions lues dans le glossaire)
+│   ├── glossaire.js            index alphabétique des diapositives de glossaire
 │   ├── feux-donnees.js, feux.js   situations et logique du jeu « Feu rouge, orange ou vert ? »
 │   ├── chef-projet-donnees.js, chef-projet.js   histoire et logique du jeu « Chef de projet »
 │   ├── quiz-donnees.js         les 12 objets du quiz
@@ -39,7 +41,10 @@ intervention-ia-sti2d/
 │   ├── config_liens.py         lecture de js/config.js (utilisé par les deux scripts)
 │   └── requirements.txt        qrcode (seule dépendance)
 ├── tests/
-│   └── telephones.js           test d'affichage sur écrans de téléphone (Node, facultatif)
+│   ├── telephones.js           test d'affichage sur écrans de téléphone (Node, facultatif)
+│   ├── jeux.js                 joue les deux jeux de la fiche 2 et vérifie leur logique
+│   └── package.json            dépendance de test (playwright-core) et commande npm test (+ package-lock.json)
+├── .gitattributes              fins de ligne LF pour le hook pre-commit et les scripts shell
 ├── .gitignore  .nojekyll  LICENSE  README.md
 ```
 
