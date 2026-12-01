@@ -24,6 +24,7 @@ du système, parfois incomplètes sous Windows. La vérification TLS reste toujo
 from __future__ import annotations
 
 import argparse
+import io
 import re
 import ssl
 import sys
@@ -211,6 +212,9 @@ def verifier_fichiers(cles_connues: set[str], externes: set[str]) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     """Point d'entrée de la vérification."""
+    # Accents lisibles quand la sortie passe par un tube (Git Bash, redirection) sous Windows.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--online", action="store_true", help="tester aussi les adresses externes")
     parser.add_argument("--strict", action="store_true", help="échouer s'il reste des TODO_URL")
