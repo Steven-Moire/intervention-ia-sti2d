@@ -4,6 +4,8 @@
 
 Tu peux lire les fiches dans l'ordre, ou seulement celle qui t'intéresse : les fiches 1 à 5 se lisent seules, les fiches 6 et 7 demandent d'avoir lu les précédentes (c'est indiqué en haut de chaque fiche). Compte 20 à 45 minutes par fiche.
 
+> ⚠️ **Avec un assistant IA, ne colle jamais de données personnelles** : ni les tiennes, ni celles des autres (nom, photo, adresse, numéro, notes, messages). Pas de mot de passe ni de clé non plus. Ce que tu écris peut être gardé par le service.
+
 📱 = faisable sur téléphone · 💻 = il faut un ordinateur
 
 ## Sommaire
