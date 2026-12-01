@@ -91,6 +91,7 @@
 
 .jauges li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.4rem;
   background: var(--fond-doux);

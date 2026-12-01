@@ -106,17 +106,37 @@ async function testerPresentation(nav, largeur, hauteur, police) {
 
 const ACTIVITES = ["ia-ou-pas-ia.html", "feux-du-reglement.html", "chef-de-projet.html"];
 
-async function testerQuiz(nav, largeur, hauteur) {
+// Un mot trop long dépasse de sa carte sans élargir la page : on mesure chaque élément visible.
+function mesurerActivite() {
+  const racine = document.documentElement;
+  const coupes = [...document.querySelectorAll("main *")]
+    .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
+    .map((el) => el.id || el.tagName.toLowerCase());
+  return { depasse: racine.scrollWidth - racine.clientWidth, coupes: [...new Set(coupes)] };
+}
+
+async function verifierEcranActivite(page, nom, problemes) {
+  const m = await page.evaluate(mesurerActivite);
+  if (m.depasse > 1) {
+    problemes.push(`${nom} trop large de ${m.depasse} px`);
+  }
+  if (m.coupes.length) {
+    problemes.push(`${nom} : texte coupé dans ${m.coupes.slice(0, 4).join(", ")}`);
+  }
+}
+
+// Accueil et premier écran de chaque jeu.
+async function testerQuiz(nav, largeur, hauteur, police) {
   const problemes = [];
   const { ctx, page } = await nouvellePage(nav, largeur, hauteur, problemes);
   for (const fichier of ACTIVITES) {
     await page.goto(adresse("activites/" + fichier));
-    const depasse = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
-    );
-    if (depasse > 1) {
-      problemes.push(`${fichier} trop large de ${depasse} px`);
+    if (police !== 100) {
+      await page.addStyleTag({ content: `html { font-size: ${police}% !important; }` });
     }
+    await verifierEcranActivite(page, `${fichier} (accueil)`, problemes);
+    await page.click("#bouton-commencer");
+    await verifierEcranActivite(page, `${fichier} (1er écran)`, problemes);
   }
   await ctx.close();
   return problemes;
@@ -128,9 +148,7 @@ async function testerQuiz(nav, largeur, hauteur) {
   for (const [largeur, hauteur, polices] of ECRANS) {
     for (const police of polices) {
       const problemes = await testerPresentation(nav, largeur, hauteur, police);
-      if (police === 100) {
-        problemes.push(...(await testerQuiz(nav, largeur, hauteur)));
-      }
+      problemes.push(...(await testerQuiz(nav, largeur, hauteur, police)));
       const nom = `${largeur}×${hauteur}, police ${police} %`;
       console.log(problemes.length ? `ÉCHEC  ${nom}\n  - ${problemes.join("\n  - ")}` : `ok     ${nom}`);
       echecs += problemes.length ? 1 : 0;

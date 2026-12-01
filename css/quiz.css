@@ -9,6 +9,10 @@ body {
   max-width: 36rem;
   margin: 0 auto;
   padding: 1rem 1rem 2rem;
+  /* Police agrandie sur un petit écran : un mot trop long passe à la ligne au lieu
+     d'être coupé (« anywhere » laisse aussi les grilles rétrécir). */
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .quiz-entete h1 {
@@ -87,7 +91,8 @@ body {
 
 .choix {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Deux colonnes, une seule quand la police agrandie ne laisse plus la place. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   gap: 0.7rem;
 }
 
