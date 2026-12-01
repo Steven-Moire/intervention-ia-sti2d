@@ -843,16 +843,35 @@
     <p>Des petits <strong>filtres</strong> glissent sur l'image. Les premières <button type="button" class="terme" data-terme="reseau-neurones">couches</button> voient des traits, les suivantes des formes de plus en plus complexes.</p>
     <ul>
       <li><a data-lien="cnn-explainer" href="#">CNN Explainer</a> <span class="credit">— Polo Club of Data Science, Georgia Tech</span></li>
-      <li><a data-lien="visualisation-3d-mnist" href="#">Réseau en 3D sur des chiffres manuscrits (MNIST)</a> <span class="credit">— Adam W. Harley</span></li>
     </ul>
   </div>
   <div class="notes" role="note">
     <ul>
-      <li>Visualisation 3D : dessiner un chiffre à la souris et voir les neurones s'allumer couche par couche. Effet garanti au vidéoprojecteur.</li>
-      <li>CNN Explainer : cliquer sur une couche de convolution pour voir le filtre glisser sur l'image.</li>
-      <li>MNIST : base de 70 000 chiffres manuscrits, le «&nbsp;bonjour le monde&nbsp;» du deep learning.</li>
+      <li>Parcours 1 h : 1 min, seulement l'étape 2 de la démo (la fenêtre «&nbsp;Convolution&nbsp;»), ou la grille au tableau si le site n'est pas chargé.</li>
       <li>Plan B réseau : faire le calcul d'un filtre 3×3 sur une petite grille au tableau.</li>
+      <li>La visualisation 3D d'Adam Harley (dessiner un chiffre, voir les neurones s'allumer) reste dans la diapositive Ressources : à tester chez soi.</li>
     </ul>
+    <h4>Démo CNN Explainer (parcours 2 h, environ 3 min)</h4>
+    <p>Ouvrir l'onglet avant le cours : environ 18&nbsp;Mo à charger (mesuré le 2026-12-01, une dizaine de secondes sur une bonne connexion). La tasse d'espresso est choisie par défaut. Site en anglais : <span lang="en">Input</span> = entrée, <span lang="en">Output</span> = sortie, <span lang="en">Kernel</span> = filtre.</p>
+    <p><strong>Cadrage (10 secondes) :</strong> «&nbsp;Un tout petit réseau, fait par des chercheurs pour apprendre : des images de 64 × 64 pixels et seulement 10 catégories. Gratuit, sans compte.&nbsp;»</p>
+    <ol>
+      <li><strong>Entrée.</strong> Montrer les 3 vignettes Red, Green, Blue à gauche. «&nbsp;Pour la machine, une photo couleur, c'est 3 grilles de nombres : rouge, vert, bleu.&nbsp;»</li>
+      <li><strong>Convolution.</strong> Cliquer sur la 1<sup>re</sup> vignette de <code>conv_1_1</code> : une vue montre les 3 grilles, chacune passée par son filtre, puis additionnées. Cliquer sur la vignette Red (en haut à gauche) : la fenêtre «&nbsp;Convolution&nbsp;» s'ouvre. Survoler l'image pour déplacer le petit carré. «&nbsp;Le filtre, c'est 9 poids. Il pose son carré de 3 × 3 sur l'image, multiplie chaque pixel par son poids et additionne : ça donne 1 pixel de la sortie. Puis il glisse d'une case. C'est le neurone de tout à l'heure, qui ne regarde que 9 pixels à la fois.&nbsp;» Puis : «&nbsp;Ces 9 poids, personne ne les a écrits : le réseau les a appris à partir d'exemples étiquetés par des humains.&nbsp;» Ne pas s'attarder sur les valeurs exactes. Fermer avec la croix.</li>
+      <li><strong>ReLU.</strong> Montrer du doigt <code>conv_1_1</code> puis <code>relu_1_1</code>, juste à côté : «&nbsp;Le rouge disparaît. ReLU : on garde le positif, on met le négatif à 0.&nbsp;» (Un clic ouvre la fenêtre «&nbsp;ReLU Activation&nbsp;», facultatif.)</li>
+      <li><strong>Max pooling.</strong> Cliquer sur une vignette de <code>max_pool_2</code> : fenêtre «&nbsp;Max Pooling&nbsp;», de 26 × 26 à 13 × 13. «&nbsp;Dans chaque carré de 2 × 2, on garde la plus forte valeur. L'image fait 2 fois moins de côté : on garde l'essentiel.&nbsp;» Fermer, puis comparer du doigt <code>conv_1_1</code> (on reconnaît la tasse) et <code>max_pool_2</code> (des taches floues) : «&nbsp;Plus on avance, moins c'est lisible pour nous. Ce ne sont que des nombres, pas des dessins : le réseau ne "voit" pas une tasse.&nbsp;»</li>
+      <li><strong>Sortie.</strong> La barre «&nbsp;espresso&nbsp;» est la plus longue. Cliquer sur la pizza ou la coccinelle en haut : tout se recalcule.</li>
+      <li><strong>Le cas raté (à ne pas sauter).</strong> Bouton «&nbsp;+&nbsp;», puis «&nbsp;Upload&nbsp;», et une image hors des 10 catégories : la photo d'un objet de la salle prise avant le cours, <strong>jamais le visage d'un élève</strong>. Testé le 2026-12-01 avec une capture d'écran (un rectangle blanc sur fond noir) : le réseau a répondu «&nbsp;sport car&nbsp;». «&nbsp;Sa sortie est forcée parmi 10 catégories : il répond toujours l'une des dix, même devant une image qui n'a rien à voir.&nbsp;»</li>
+    </ol>
+    <p><strong>Phrase en sortant :</strong> «&nbsp;C'est une chaîne d'information : acquérir (les pixels), traiter (les filtres), communiquer (la décision).&nbsp;»</p>
+    <p>Prudence : sur ce petit réseau, la 1<sup>re</sup> couche montre surtout des zones claires ou sombres et quelques contours. «&nbsp;Des traits, puis des formes&nbsp;» se voit nettement dans les grands réseaux : le dire ainsi. Avec l'image du rectangle (étape 6), les vignettes montrent bien des bords horizontaux.</p>
+    <p><strong>Si un élève demande</strong> (une phrase suffit) :</p>
+    <ul>
+      <li>Pourquoi 64 devient 62 ? Le carré de 3 × 3 ne peut pas déborder du bord : on perd 1 pixel de chaque côté. Après la 2<sup>e</sup> convolution, 60.</li>
+      <li>Pourquoi 10 vignettes par colonne ? 10 filtres différents par couche, chacun cherche autre chose.</li>
+      <li><span lang="en">Bias</span> : un nombre ajouté à la fin du calcul, comme un réglage de seuil.</li>
+      <li><span lang="en">Softmax</span> : transforme les scores de sortie en pourcentages dont la somme fait 100&nbsp;%.</li>
+    </ul>
+    <p>Dépannage : une fenêtre ouverte par erreur se ferme avec sa croix. Site trop lent ou absent : version tableau ci-dessous.</p>
     <h4>Version tableau</h4>
     <p>Dessiner une grille 5×5 avec un «&nbsp;7&nbsp;» en cases noircies. Dessiner un filtre 3×3 «&nbsp;trait horizontal&nbsp;» et le faire glisser : la case résultat s'allume là où il y a un trait horizontal. Puis la chaîne : pixels → traits → formes → «&nbsp;7&nbsp;».</p>
   </div>
