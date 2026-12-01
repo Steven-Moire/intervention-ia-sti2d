@@ -722,7 +722,12 @@
           <li>on recommence des milliers de fois.</li>
         </ol>
         <p><a data-lien="tensorflow-playground-demo" href="#">Essayer TensorFlow Playground</a></p>
-        <p class="discret">Sur le site, regarde 4 choses : le fond coloré = ce que le réseau devine (1) · <span lang="en">Loss</span> = sa note d'erreur, plus elle est basse, mieux c'est (2) · l'épaisseur des traits = les poids (3) · <span lang="en">Epoch</span> = le compteur de révisions : 1 epoch, il a revu tous les exemples une fois (4)</p>
+        <ul class="discret">
+          <li>Fond coloré : ce que le réseau devine (1)</li>
+          <li><span lang="en">Loss</span> : sa note d'erreur, plus bas = mieux (2)</li>
+          <li>Traits : les poids, épais = important (3)</li>
+          <li><span lang="en">Epoch</span> : nombre de révisions de tous les exemples (4)</li>
+        </ul>
         <p class="credit">Projet de D. Smilkov et S. Carter (TensorFlow)</p>
       </div>
     </div>
@@ -735,7 +740,7 @@
     <h4>Démo Playground (parcours 2 h, environ 4 min)</h4>
     <p>Le lien ouvre déjà le bon réglage : cercle, X₁ et X₂, <strong>0 couche cachée</strong>, Tanh, learning rate 0.03. <strong>Tous les réglages techniques sont masqués</strong> : learning rate, activation, régularisation, batch, ratio, bruit, type de problème, choix des données, autres entrées. Restent : ▶, ↺, Epoch, les boutons + et −, X₁ et X₂, la sortie et sa «&nbsp;Training loss&nbsp;». Site en ligne : ouvrir l'onglet avant le cours.</p>
     <p><strong>Fil rouge : la couverture wifi.</strong> «&nbsp;Chaque point est une mesure prise dans une salle. Bleu : le wifi passe. Orange : pas de réseau. La box est au centre, mais le réseau ne le sait pas.&nbsp;» Il reçoit seulement deux nombres par mesure : <strong>X₁ = la position de gauche à droite, X₂ = la position de bas en haut</strong>. Ce sont ses <span lang="en">features</span>, ses indices, comme «&nbsp;ciel gris&nbsp;» pour le parapluie. Les vignettes X₁ et X₂ montrent ce que «&nbsp;voit&nbsp;» chaque indice seul : un dégradé gauche-droite, un dégradé bas-haut.</p>
-    <p><strong>Avant de cliquer, lire la légende de la diapositive à voix haute</strong> et montrer chaque repère du doigt. Fond = ce que le réseau devine pour chaque endroit de la salle (1). Loss = sa note d'erreur (2). Traits = poids : épais = important, bleu = positif, orange = négatif, comme le −1 du «&nbsp;trajet court&nbsp;» (3). Epoch = le compteur de révisions (4).</p>
+    <p><strong>Avant de cliquer, lire les 4 lignes de la diapositive à voix haute</strong> et montrer chaque repère du doigt. Fond = ce que le réseau devine pour chaque endroit de la salle (1). Loss = sa note d'erreur (2). Traits = poids : épais = important, bleu = positif, orange = négatif, comme le −1 du «&nbsp;trajet court&nbsp;» (3). Epoch = le compteur de révisions (4).</p>
     <p><strong>Cœur de la démo (2 étapes, ne pas aller plus loin) :</strong></p>
     <ol>
       <li>«&nbsp;À votre avis, il va trouver la zone couverte&nbsp;?&nbsp;» ▶ avec 0 couche cachée. «&nbsp;0 couche cachée, c'est un seul neurone : exactement celui du parapluie. Et un neurone seul ne sait tracer qu'une droite.&nbsp;» Le fond reste coupé en deux, la Loss reste vers 0,5.</li>
