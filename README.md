@@ -25,7 +25,7 @@ intervention-ia-sti2d/
 ├── assets/
 │   ├── favicon.svg
 │   └── qr/                     QR codes SVG générés par scripts/generate_qr.py
-├── docs/aller-plus-loin/       support facultatif, en autonomie (fiches 1 à 6)
+├── docs/aller-plus-loin/       support facultatif, en autonomie (fiches 1 à 7)
 │   └── kit/                    garde-fous pour assistant de code : AGENTS.md, consignes, hook pre-commit
 ├── scripts/
 │   ├── generate_qr.py          génère assets/qr/*.svg depuis js/config.js

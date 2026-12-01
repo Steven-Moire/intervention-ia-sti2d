@@ -92,4 +92,4 @@ Quel que soit l'outil, **tu restes responsable de ce que tu publies.** Avant d'a
 
 ---
 
-Précédent : [1. Défi réseau de neurones](01-defi-reseau-de-neurones.md) · [Sommaire](README.md) · Suivant : [4. Bonnes pratiques](04-bonnes-pratiques.md)
+Précédent : [2. Enjeux et débouchés](02-enjeux-et-debouches.md) · [Sommaire](README.md) · Suivant : [4. Bonnes pratiques](04-bonnes-pratiques.md)

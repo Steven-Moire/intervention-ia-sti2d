@@ -11,6 +11,9 @@ Tu peux lire les fiches dans l'ordre, ou seulement celle qui t'intéresse : les 
 1. [Défi : dompter un réseau de neurones](01-defi-reseau-de-neurones.md) 📱 *sans compte*
    Reprendre la démo du wifi dans un simulateur en ligne : une forme plus tordue, de meilleurs indices, et le piège de l'apprentissage par cœur.
 
+2. [Enjeux et débouchés : qu'est-ce que l'IA change, et pour toi ?](02-enjeux-et-debouches.md) 📱 *sans compte*
+   Ce que l'IA apporte et ce qui peut coincer, dans l'usine, dans la société et pour la planète. Puis les métiers et les formations après un bac STI2D.
+
 3. [Comment fonctionne un agent d'IA ?](03-comment-fonctionne-un-agent.md) 📱
    Ce qu'il y a derrière les assistants qui « font des choses » : un modèle de langage, des outils et une boucle d'actions. Et pourquoi il faut toujours relire et tester ce qu'ils produisent.
 
