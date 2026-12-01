@@ -140,3 +140,8 @@
 .bouton.choisi:disabled:not(.juste):not(.faux) {
   opacity: 1;
 }
+
+/* L'attribut hidden doit l'emporter sur display: grid de .choix (écran « surprise »). */
+.choix[hidden] {
+  display: none;
+}

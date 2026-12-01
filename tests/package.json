@@ -1,9 +1,9 @@
 {
   "name": "intervention-ia-sti2d-tests",
   "private": true,
-  "description": "Test d'affichage sur téléphone (outil de développement, inutile pour la présentation)",
+  "description": "Tests d'affichage sur téléphone et de logique des jeux (outil de développement, inutile pour la présentation)",
   "scripts": {
-    "test": "node telephones.js"
+    "test": "node telephones.js && node jeux.js"
   },
   "devDependencies": {
     "playwright-core": "1.48.2"
